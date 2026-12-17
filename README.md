@@ -4,8 +4,35 @@ Builds the Termux bootstrap archive that the Soundness app
 (`ym2632600/soundness-termux`, package id `dev.soundness.harness`) needs, and
 measures it.
 
-Status: build pipeline in place, first run pending. Results land in
-`dist/` (`dist/bootstrap-aarch64.zip`, `dist/evidence/`).
+Status: the pipeline works end to end. Run 7 (2026-12-17) produced
+`dist/bootstrap-aarch64.zip`, 36,743,204 bytes, sha256
+`2d6ea942919c9341485aa557e1c7c2c54a0e73ecb6390afa36551cf71165ddfc`, with no
+`com.termux` left in any ELF section or symlink target. What the build measures
+is in `dist/evidence/`.
+
+## Result of the first complete build
+
+Measured on the produced zip, against the upstream zip the app uses today:
+
+| | upstream (`com.termux`) | rebuilt (`dev.soundness.harness`) |
+|---|---|---|
+| zip size | 30,542,758 B | 36,743,204 B |
+| entries | 3,368 | 3,688 |
+| ELF files | 326 | 342 |
+| `com.termux` in ELF `.rodata` | 443 (122 files) | 0 |
+| `com.termux` in ELF `.dynstr` | 355 (325 files) | 0 |
+| `com.termux` in symlink targets | 20 | 0 |
+| `com.termux` in text files | 9,190 (344 files) | 107 (24 files) |
+| packages installed | 79 | 84 |
+
+The 107 text hits are not ELF and not templated: `termux-tools` (and one
+`termux-exec` header and one `termux-core` test script) hardcode literal
+`/data/data/com.termux` paths in their own sources, so building with a different
+prefix does not move them. `bin/pkg` was the worst: it sources
+`/data/data/com.termux/files/usr/bin/termux-setup-package-manager`, which does
+not exist in this app, so `pkg` would exit immediately. `patches/0001-rewrite-hardcoded-upstream-prefix.patch`
+rewrites the old prefix in each package's extracted source before it is built;
+the next build applies it and the expectation is zero.
 
 ## The problem
 
