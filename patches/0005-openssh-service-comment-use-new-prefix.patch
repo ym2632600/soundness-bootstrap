@@ -1,0 +1,21 @@
+# The openssh recipe installs packages/openssh/sv/ssh-agent.run.in into the
+# prefix as var/service/ssh-agent/run, so this file is installed verbatim and
+# patch 0001 (which rewrites extracted upstream source trees) never sees it.
+# The line below is a comment in that script that names the old app's socket
+# path. It is not a path the script uses, but it is a path in the shipped
+# package that points at /data/data/com.termux, and the measurement in
+# scripts/check_repo.py counts every one of those. Rewritten to the Soundness
+# prefix so the closure carries none.
+diff --git a/packages/openssh/sv/ssh-agent.run.in b/packages/openssh/sv/ssh-agent.run.in
+index 0000000..1111111 100644
+--- a/packages/openssh/sv/ssh-agent.run.in
++++ b/packages/openssh/sv/ssh-agent.run.in
+@@ -9,7 +9,7 @@
+ service_agent() {
+ 	# If agent is not turned off before device is rebooted or
+ 	# termux force-stopped, then it fails to start with:
+-	#   unix_listener: cannot bind to path /data/data/com.termux/files/usr/var/run/ssh-agent.socket: Address already in use
++	#   unix_listener: cannot bind to path /data/data/dev.soundness.harness/files/usr/var/run/ssh-agent.socket: Address already in use
+ 	# Therefore unlink socket file before trying to use it
+ 	if [ -S "$1" ]; then
+ 		unlink "$1"
