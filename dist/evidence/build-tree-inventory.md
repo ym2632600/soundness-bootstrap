@@ -66,9 +66,9 @@
 
 ## files under scripts/ mentioning com.termux: 4
 ```
-scripts/test-runner.sh
 scripts/build/termux_step_setup_cgct_environment.sh
 scripts/build-bootstraps.sh
+scripts/test-runner.sh
 scripts/properties.sh
 ```
 
