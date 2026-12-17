@@ -151,7 +151,7 @@ jobs:
               fi
             fi
             if [ -f "$src" ]; then
-              dest="termux-packages/output/termux-build/$rel"
+              dest="build-state/top/$rel"
               mkdir -p "$(dirname "$dest")"
               cp -f "$src" "$dest"
               seeded=$((seeded + 1))
@@ -395,16 +395,25 @@ jobs:
               echo "=== no GNU mirror answered; building anyway, vendored sources need none ==="
               echo "attempt ${attempt}: none" >> ../dist/evidence/gnu-mirror.txt
             fi
-            # The build scripts record a finished package in /data/data/.built-packages
-            # inside the container, which dies with the runner. Mounting a host directory
-            # there is what lets a restored marker make a package skip instead of compile.
-            # The variable has to be set on the host side: run-docker.sh reads it when it
-            # creates the container, and setting it through `env` would only reach the
-            # inside of the container, after the mount decision was already made.
-            mkdir -p "$(cd .. && pwd)/build-state/data"
-            if TERMUX_DOCKER_RUN_EXTRA_ARGS="--volume $(cd .. && pwd)/build-state/data:/data" \
-                 ./scripts/run-docker.sh env TERMUX_TOPDIR=/home/builder/termux-packages/output/termux-build \
-                 ./scripts/build-bootstraps.sh --architectures aarch64 \
+            # Two host directories are mounted into the container so build state survives
+            # the runner:
+            #   build-state -> /data   the build scripts record a finished package in
+            #                          /data/data/.built-packages, and a restored marker is
+            #                          what makes a package skip instead of compile.
+            #   build-state/top -> ~/.termux-build
+            #                          the per-package source cache, so vendored tarballs
+            #                          can be put in place before the build.
+            # ~/.termux-build has to stay where it is: the AppArmor profile the build runs
+            # under only permits the toolchain's fuse-overlayfs mount there
+            # (scripts/profile-restricted.apparmor: "mount fstype=fuse.fuse-overlayfs ->
+            # /home/builder/.termux-build/**"). Moving TERMUX_TOPDIR elsewhere makes the
+            # toolchain setup fail with "fuse-overlayfs: cannot mount: Permission denied",
+            # which is what run 17 died of.
+            # The mount variables must be set on the host side: run-docker.sh reads them
+            # when it creates the container.
+            mkdir -p "$(cd .. && pwd)/build-state/data" "$(cd .. && pwd)/build-state/top"
+            if TERMUX_DOCKER_RUN_EXTRA_ARGS="--volume $(cd .. && pwd)/build-state:/data --volume $(cd .. && pwd)/build-state/top:/home/builder/.termux-build" \
+                 ./scripts/run-docker.sh ./scripts/build-bootstraps.sh --architectures aarch64 \
                  --add libcurl --add liblzma 2>&1 | tee -a ../build.log \
                 && [ -n "$(ls output/*.deb 2>/dev/null)" ]; then
               [ -n "$mirror" ] && swap_mirror "$mirror" "$PLACEHOLDER"
@@ -449,10 +458,9 @@ jobs:
               echo "=== no GNU mirror answered; building anyway, vendored sources need none ==="
               echo "packages.list attempt ${attempt}: none" >> ../dist/evidence/gnu-mirror.txt
             fi
-            mkdir -p "$(cd .. && pwd)/build-state/data"
-            if TERMUX_DOCKER_RUN_EXTRA_ARGS="--volume $(cd .. && pwd)/build-state/data:/data" \
-                 ./scripts/run-docker.sh env TERMUX_TOPDIR=/home/builder/termux-packages/output/termux-build \
-                 ./build-package.sh -a aarch64 "${pkgs[@]}" 2>&1 | tee -a ../build.log; then
+            mkdir -p "$(cd .. && pwd)/build-state/data" "$(cd .. && pwd)/build-state/top"
+            if TERMUX_DOCKER_RUN_EXTRA_ARGS="--volume $(cd .. && pwd)/build-state:/data --volume $(cd .. && pwd)/build-state/top:/home/builder/.termux-build" \
+                 ./scripts/run-docker.sh ./build-package.sh -a aarch64 "${pkgs[@]}" 2>&1 | tee -a ../build.log; then
               [ -n "$mirror" ] && swap_mirror "$mirror" "$PLACEHOLDER"
               ok=1
               break
@@ -515,7 +523,7 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -uo pipefail
-          LOG=termux-packages/output/termux-build/sources-downloaded.tsv
+          LOG=build-state/top/sources-downloaded.tsv
           TAG=sources-v1
           API="https://api.github.com/repos/${GITHUB_REPOSITORY}"
           if [ ! -f "$LOG" ]; then
@@ -529,8 +537,8 @@ jobs:
           : > /tmp/unverified.tsv
           checked=0; unverified=0; mismatched=0; absent=0
           while IFS=$'\t' read -r sum dest url; do
-            rel=${dest#/home/builder/termux-packages/output/termux-build/}
-            host="termux-packages/output/termux-build/$rel"
+            rel=${dest#/home/builder/.termux-build/}
+            host="build-state/top/$rel"
             if [ ! -f "$host" ]; then
               echo "no file at $host for $url"
               absent=$((absent + 1)); continue
@@ -649,7 +657,7 @@ jobs:
           {
             echo "# How this build got its sources"
             echo
-            echo "- source requests recorded by the downloader: $(wc -l < termux-packages/output/termux-build/sources-downloaded.tsv 2>/dev/null || echo 0)"
+            echo "- source requests recorded by the downloader: $(wc -l < build-state/top/sources-downloaded.tsv 2>/dev/null || echo 0)"
             echo "- vendored sources in the manifest: $(grep -c . dist/evidence/source-manifest.tsv 2>/dev/null || echo 0)"
             echo "- network downloads during the build: $(grep -c '^Downloading http' build.log 2>/dev/null || echo 0)"
             echo
