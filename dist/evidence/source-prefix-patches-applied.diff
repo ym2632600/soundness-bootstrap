@@ -19,6 +19,19 @@ index 173c846..deedb92 100644
  	} > $TERMUX_PREFIX/etc/apt/sources.list
  
  	# apt-transport-tor
+diff --git a/packages/openssh/sv/ssh-agent.run.in b/packages/openssh/sv/ssh-agent.run.in
+index a875913..7c1b74e 100644
+--- a/packages/openssh/sv/ssh-agent.run.in
++++ b/packages/openssh/sv/ssh-agent.run.in
+@@ -9,7 +9,7 @@
+ service_agent() {
+ 	# If agent is not turned off before device is rebooted or
+ 	# termux force-stopped, then it fails to start with:
+-	#   unix_listener: cannot bind to path /data/data/com.termux/files/usr/var/run/ssh-agent.socket: Address already in use
++	#   unix_listener: cannot bind to path /data/data/dev.soundness.harness/files/usr/var/run/ssh-agent.socket: Address already in use
+ 	# Therefore unlink socket file before trying to use it
+ 	if [ -S "$1" ]; then
+ 		unlink "$1"
 diff --git a/packages/termux-keyring/build.sh b/packages/termux-keyring/build.sh
 index 730eaad..2aed6ad 100644
 --- a/packages/termux-keyring/build.sh
