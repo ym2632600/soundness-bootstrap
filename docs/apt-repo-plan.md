@@ -1,0 +1,126 @@
+# Scoped plan: an apt repository for the Soundness prefix
+
+Status: plan only. Nothing here is built. Written 2026-12-17.
+
+## What is wrong today
+
+The bootstrap zip carries an apt configuration that points at the Termux
+repositories. That is generated at build time by the `apt` package itself:
+
+- `packages/apt/build.sh:77`, inside `termux_step_post_make_install()`:
+
+  ```sh
+  echo "deb https://packages-cf.termux.dev/apt/termux-main/ stable main"
+  ```
+
+  which lands in the bootstrap as `etc/apt/sources.list` (measured: the file in
+  the zip is exactly those two `deb` lines, one active and one commented out).
+
+- The same pattern in `packages/root-repo/build.sh:17`,
+  `packages/x11-repo/build.sh:17`, `packages/glibc-repo/build.sh:14`, and
+  `scripts/generate-bootstraps.sh:27` (which is only used when bootstraps are
+  assembled from published debs rather than built from source).
+- `etc/termux/mirrors/**` inside the zip lists the same hosts, and
+  `bin/termux-change-repo` lets the user pick among them.
+
+Every package in those repositories is compiled with
+`TERMUX_PREFIX=/data/data/com.termux/files/usr`. So `pkg install <anything>`
+in this app would unpack binaries whose compiled-in prefix belongs to the other
+Termux app: `apt` would report success and the shell would then have programs
+looking in `/data/data/com.termux/files/usr` for their data, libraries and
+subprocesses. That is worse than an error, so the source must not point there.
+
+Trust: `packages/termux-keyring/build.sh` installs eight public keys into
+`share/termux-keyring/` and symlinks each into `etc/apt/trusted.gpg.d/`. Any
+repository we publish needs its own key in that set, otherwise `apt update`
+fails with `NO_PUBKEY`.
+
+## Options
+
+1. **Publish our own apt repository.** Rebuild packages with the new prefix,
+   publish `Packages`/`Release` signed with our key, ship that key in the
+   bootstrap, and rewrite `packages/apt/build.sh:77` to point at it. This is the
+   only option where `pkg install` works. Cost below.
+2. **Ship apt with no usable source.** Rewrite the `sources.list` line to a
+   comment and say so in the terminal. `pkg install` then fails immediately with
+   a clear error instead of corrupting the prefix. Cheap (one line, already
+   reproducible in this workflow), but the app then has only the ~40 packages in
+   the bootstrap.
+3. **Vendor packages into the bootstrap instead of using apt.** Add whatever the
+   app needs to `--add` when building the zip, and leave apt unused. Works
+   offline, no hosting, no signing, but every added package is a full rebuild of
+   the zip and the user cannot install anything themselves.
+
+Recommendation: 2 now (it is honest and costs nothing), 1 when a curated package
+set is worth hosting. 3 is only for a fixed appliance image.
+
+## Scope of option 1
+
+### Packages
+
+- Floor: the bootstrap set this repo already builds, 40 recipes (30 named in
+  `scripts/build-bootstraps.sh` plus dependencies), measured at
+  **BUILD_MINUTES** minutes of runner time for aarch64.
+- Curated set: adding a package is one word on the build list, and each package
+  pulls its own dependency tree. A set like `git python nodejs ripgrep` is
+  tens of packages, so tens of minutes per rebuild.
+- Full mirror: `packages/` holds 2258 recipes, `x11-packages/` 983,
+  `root-packages/` 74, and each recipe can produce several `.deb` files. That is
+  not one job; it is a nightly matrix, and it is what upstream's own CI does.
+
+### Repository layout and metadata
+
+`repo.json` upstream describes the shape we would copy:
+
+```json
+{"packages": {"name": "termux-main", "distribution": "stable", "component": "main"}}
+```
+
+A static Debian repo needs, per distribution: `Packages` (and `.gz`), `Release`
+with checksums, and `InRelease` or `Release.gpg`. `apt-ftparchive` from the
+`apt-utils` package generates all of it from a directory of `.deb` files, which
+is enough for a single-component repo and avoids aptly's API server that
+upstream uses (`scripts/aptly_api.sh`).
+
+### Signing
+
+- One dedicated RSA-4096 key, no expiry, generated once:
+  `gpg --batch --gen-key` with `%no-protection` only inside CI; the private key
+  and passphrase go in repository secrets (`APT_GPG_PRIVATE_KEY`,
+  `APT_GPG_PASSPHRASE`).
+- Sign `Release` with `gpg --batch --detach-sign --armor` (and optionally
+  `--clearsign` for `InRelease`).
+- Ship the public key in the bootstrap: add it to
+  `packages/termux-keyring/` and one line in `termux_step_make_install()`
+  (`install -Dm600 "$TERMUX_PKG_BUILDER_DIR/soundness.gpg" "$GPG_SHARE_DIR"`).
+  The existing loop then symlinks it into `etc/apt/trusted.gpg.d/` by itself,
+  and the symlink is recorded in the zip's `SYMLINKS.txt` like the others.
+- Rotation caveat: the key is compiled into every installed app, so a key change
+  needs an app update. Use one long-lived key, or a long-lived offline primary
+  key with rotating signing subkeys.
+
+### Hosting without spending money
+
+- **GitHub Pages** on a public repo: free, no card, static files, HTTPS, custom
+  domain optional. Limits that matter: 1 GB published site, 100 GB/month soft
+  bandwidth, 100 MB per file. The bootstrap set is ~40 debs, tens of MB, well
+  inside it. A full mirror would approach the 1 GB limit.
+- **Cloudflare Pages** (his Cloudflare account exists): free, no card, unlimited
+  bandwidth and requests, 20 000 files per deployment, 25 MB per file. Also
+  fine for a curated repo, and better if bandwidth matters.
+- Both are plain HTTPS with no range-request or auth requirements, which is what
+  `apt` needs.
+
+### Work to add to this repo
+
+1. A second workflow that builds the curated package set (same image, same
+   prefix patch) and keeps the `.deb` files as artifacts.
+2. A publish job: `apt-ftparchive packages . > Packages`, `Release`, sign, and
+   push to the pages repository.
+3. A patch to `packages/apt/build.sh:77` and `packages/termux-keyring/build.sh`
+   in the ephemeral clone (never upstream), so the next bootstrap points at our
+   repository and trusts our key.
+4. A rebuild of the bootstrap zip so it carries the new sources and key. That
+   rebuild is the same run as today, **BUILD_MINUTES** minutes.
+
+Money: zero. The only cost is CI minutes and the maintenance of a signing key.
