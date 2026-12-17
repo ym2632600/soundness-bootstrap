@@ -142,46 +142,31 @@ jobs:
           sha256sum termux-packages/packages/termux-keyring/soundness-archive-keyring.gpg \
             | tee dist/evidence/repository-key.sha256
 
-      - name: Point GNU package downloads at a reachable mirror
+      - name: Point GNU package downloads at a placeholder mirror
         run: |
           set -euo pipefail
           cd termux-packages
           # 104 recipes in this tree download from mirrors.kernel.org, which stopped
-          # answering for /gnu on 2026-12-17. ftp.gnu.org answered for a while and then
-          # timed out too, so the rewrite target is probed instead of assumed: take the
-          # first GNU mirror that serves a real file, then point every recipe at it.
-          # Checksums are unchanged because every mirror serves the same tarballs.
-          MIRRORS=(
-            "https://ftp.gnu.org/gnu"
-            "https://ftpmirror.gnu.org/gnu"
-            "https://mirrors.dotsrc.org/gnu"
-            "https://mirror.dogado.de/gnu"
-            "https://ftp.nluug.nl/pub/gnu"
-            "https://mirrors.ocf.berkeley.edu/gnu"
-            "https://mirror.us.leaseweb.net/gnu"
-            "https://mirrors.kernel.org/gnu"
-          )
-          chosen=""
-          for m in "${MIRRORS[@]}"; do
-            code=$(curl -s -m 20 -r 0-0 -o /dev/null -w '%{http_code}' "$m/gmp/gmp-6.3.0.tar.xz" || true)
-            echo "probe $m -> $code"
-            if [ "$code" = "200" ] || [ "$code" = "206" ]; then
-              chosen="$m"
-              break
-            fi
+          # answering for /gnu on 2026-12-17, and the rest use ftp.gnu.org, which
+          # answered a one-byte range probe and then timed out on the full tarball
+          # minutes later. Both are rewritten to a placeholder here; every build
+          # attempt swaps the placeholder for whichever mirror can deliver a real file
+          # at that moment (scripts/pick_gnu_mirror.sh). Checksums are unchanged: every
+          # mirror serves the same tarballs.
+          PLACEHOLDER='https://GNU_MIRROR_PLACEHOLDER/gnu'
+          mapfile -t files < <(grep -rlE 'https?://(mirrors\.kernel\.org|ftp\.gnu\.org)/gnu/' packages/ root-packages/ x11-packages/ 2>/dev/null || true)
+          echo "recipes with a hardcoded GNU host: ${#files[@]}"
+          for f in "${files[@]}"; do
+            sed -i -E "s#https?://(mirrors\.kernel\.org|ftp\.gnu\.org)/gnu/#${PLACEHOLDER}/#g" "$f"
           done
-          if [ -z "$chosen" ]; then
-            echo "no GNU mirror answered; refusing to start a build that cannot fetch sources"
+          if grep -rnE 'https?://(mirrors\.kernel\.org|ftp\.gnu\.org)/gnu/' packages/ root-packages/ x11-packages/ 2>/dev/null | head -5; then
+            echo "a recipe still points at a hardcoded GNU host"
             exit 1
           fi
-          echo "using GNU mirror: $chosen"
-          echo "$chosen" > ../dist/evidence/gnu-mirror.txt
-          mapfile -t files < <(grep -rl 'mirrors\.kernel\.org/gnu/' packages/ root-packages/ x11-packages/ 2>/dev/null || true)
-          echo "recipes rewritten: ${#files[@]}"
-          for f in "${files[@]}"; do
-            sed -i "s|https\?://mirrors\.kernel\.org/gnu/|${chosen}/|g" "$f"
-          done
-          grep -rn 'mirrors\.kernel\.org' packages/ root-packages/ x11-packages/ 2>/dev/null | head -5 || true
+          echo "placeholder occurrences: $(grep -rlF "$PLACEHOLDER" packages/ root-packages/ x11-packages/ 2>/dev/null | wc -l) recipes"
+          # Fail now, not twenty minutes into the build, if nothing can deliver today.
+          bash ../scripts/pick_gnu_mirror.sh | tee ../dist/evidence/gnu-mirror-preflight.txt
+          : > ../dist/evidence/gnu-mirror.txt
 
           # build-bootstraps.sh moves the finished zip to the mount root, but the
           # restricted AppArmor profile the build runs under only allows writes under
@@ -216,22 +201,41 @@ jobs:
           # build-bootstraps.sh's. They are subpackages, not package directories: curl comes
           # from libcurl, xz-utils from liblzma, and bzip2 from libbz2 (already on the list),
           # so the parent packages are what gets built here.
+          PLACEHOLDER='https://GNU_MIRROR_PLACEHOLDER/gnu'
+          swap_mirror() {
+            local from="$1" to="$2" f
+            mapfile -t files < <(grep -rlF -- "$from" packages/ root-packages/ x11-packages/ 2>/dev/null || true)
+            for f in "${files[@]}"; do sed -i "s|${from}|${to}|g" "$f"; done
+            echo "rewrote ${#files[@]} recipes: ${from} -> ${to}"
+          }
           ok=0
           for attempt in 1 2 3 4; do
             echo "=== build attempt ${attempt} of 4 ==="
+            # A mirror that worked an hour ago may not work now, so every attempt picks
+            # again instead of retrying a host that has stopped delivering.
+            if ! mirror=$(bash ../scripts/pick_gnu_mirror.sh); then
+              echo "=== no GNU mirror is delivering files; waiting before attempt ${attempt} again ==="
+              sleep 180
+              continue
+            fi
+            echo "mirror for attempt ${attempt}: $mirror"
+            echo "attempt ${attempt}: $mirror" >> ../dist/evidence/gnu-mirror.txt
+            swap_mirror "$PLACEHOLDER" "$mirror"
             if ./scripts/run-docker.sh ./scripts/build-bootstraps.sh --architectures aarch64 \
                  --add libcurl --add liblzma 2>&1 | tee -a ../build.log \
                 && [ -n "$(ls output/*.deb 2>/dev/null)" ]; then
+              swap_mirror "$mirror" "$PLACEHOLDER"
               ok=1
               break
             fi
+            swap_mirror "$mirror" "$PLACEHOLDER"
             echo "=== attempt ${attempt} failed or produced no debs; retrying with the packages already built ==="
             # Long enough for a registry rate limit to clear: apt's build pulls Gradle
             # artifacts from Maven Central, which answers 429 on shared runner IPs.
             sleep 180
           done
           if [ "$ok" != 1 ]; then
-            echo "package build failed after 3 attempts"
+            echo "package build failed after 4 attempts"
             exit 1
           fi
           ls -1 output/*.deb | wc -l
@@ -242,13 +246,30 @@ jobs:
           cd termux-packages
           mapfile -t pkgs < <(grep -vE '^[[:space:]]*(#|$)' ../packages.list)
           echo "packages from packages.list: ${pkgs[*]}"
+          PLACEHOLDER='https://GNU_MIRROR_PLACEHOLDER/gnu'
+          swap_mirror() {
+            local from="$1" to="$2" f
+            mapfile -t files < <(grep -rlF -- "$from" packages/ root-packages/ x11-packages/ 2>/dev/null || true)
+            for f in "${files[@]}"; do sed -i "s|${from}|${to}|g" "$f"; done
+            echo "rewrote ${#files[@]} recipes: ${from} -> ${to}"
+          }
           ok=0
           for attempt in 1 2 3; do
             echo "=== packages.list build attempt ${attempt} of 3 ==="
+            if ! mirror=$(bash ../scripts/pick_gnu_mirror.sh); then
+              echo "=== no GNU mirror is delivering files; waiting before attempt ${attempt} again ==="
+              sleep 180
+              continue
+            fi
+            echo "mirror for packages.list attempt ${attempt}: $mirror"
+            echo "packages.list attempt ${attempt}: $mirror" >> ../dist/evidence/gnu-mirror.txt
+            swap_mirror "$PLACEHOLDER" "$mirror"
             if ./scripts/run-docker.sh ./build-package.sh -a aarch64 "${pkgs[@]}" 2>&1 | tee -a ../build.log; then
+              swap_mirror "$mirror" "$PLACEHOLDER"
               ok=1
               break
             fi
+            swap_mirror "$mirror" "$PLACEHOLDER"
             sleep 180
           done
           if [ "$ok" != 1 ]; then
