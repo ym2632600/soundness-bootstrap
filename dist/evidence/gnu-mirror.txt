@@ -1,1 +1,2 @@
-https://ftp.gnu.org/gnu
+attempt 1: https://mirrors.ocf.berkeley.edu/gnu
+packages.list attempt 1: https://mirrors.ocf.berkeley.edu/gnu

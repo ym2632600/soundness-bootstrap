@@ -2,6 +2,6 @@ packages in index: 288
 requested: termux-tools git openssh rsync wget tree htop tmux jq vim
 dependency closure: 79 packages
 every dependency in the closure is present in the index
-  openssh: 1 old-prefix occurrences in 39 files, e.g. ['./data/data/dev.soundness.harness/files/usr/var/service/ssh-agent/run']
-old-prefix occurrences across the closure: 1
+old-prefix occurrences across the closure: 0
 problems: 0
+RESULT: PASS - every package in the closure matches the index and carries only the new prefix

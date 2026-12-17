@@ -1,6 +1,6 @@
 {
   "zip": "dist/bootstrap-aarch64.zip",
-  "zip_size_bytes": 36744826,
+  "zip_size_bytes": 36744986,
   "entries": 3689,
   "elf_files": 342,
   "text_files": 1726,

@@ -20,7 +20,7 @@ index 173c846..deedb92 100644
  
  	# apt-transport-tor
 diff --git a/packages/aspell-de/build.sh b/packages/aspell-de/build.sh
-index eaf7dd7..2c4a487 100644
+index eaf7dd7..c32aa6e 100644
 --- a/packages/aspell-de/build.sh
 +++ b/packages/aspell-de/build.sh
 @@ -3,7 +3,7 @@ TERMUX_PKG_DESCRIPTION="German dictionary for aspell"
@@ -28,12 +28,12 @@ index eaf7dd7..2c4a487 100644
  TERMUX_PKG_MAINTAINER="@termux"
  TERMUX_PKG_VERSION="1:20161207.7.0"
 -TERMUX_PKG_SRCURL="https://mirrors.kernel.org/gnu/aspell/dict/de/aspell6-de-$(sed 's/\./-/g' <<< ${TERMUX_PKG_VERSION:2}).tar.bz2"
-+TERMUX_PKG_SRCURL="https://ftp.gnu.org/gnu/aspell/dict/de/aspell6-de-$(sed 's/\./-/g' <<< ${TERMUX_PKG_VERSION:2}).tar.bz2"
++TERMUX_PKG_SRCURL="https://GNU_MIRROR_PLACEHOLDER/gnu/aspell/dict/de/aspell6-de-$(sed 's/\./-/g' <<< ${TERMUX_PKG_VERSION:2}).tar.bz2"
  TERMUX_PKG_SHA256=c2125d1fafb1d4effbe6c88d4e9127db59da9ed92639c7cbaeae1b7337655571
  TERMUX_PKG_DEPENDS="aspell"
  TERMUX_PKG_BUILD_IN_SRC=true
 diff --git a/packages/aspell-en/build.sh b/packages/aspell-en/build.sh
-index 4e2230d..8bedf2c 100644
+index 4e2230d..db00b94 100644
 --- a/packages/aspell-en/build.sh
 +++ b/packages/aspell-en/build.sh
 @@ -4,7 +4,7 @@ TERMUX_PKG_LICENSE="custom"
@@ -41,12 +41,12 @@ index 4e2230d..8bedf2c 100644
  TERMUX_PKG_MAINTAINER="@termux"
  TERMUX_PKG_VERSION="1:2026.02.25"
 -TERMUX_PKG_SRCURL="https://mirrors.kernel.org/gnu/aspell/dict/en/aspell6-en-${TERMUX_PKG_VERSION:2}-0.tar.bz2"
-+TERMUX_PKG_SRCURL="https://ftp.gnu.org/gnu/aspell/dict/en/aspell6-en-${TERMUX_PKG_VERSION:2}-0.tar.bz2"
++TERMUX_PKG_SRCURL="https://GNU_MIRROR_PLACEHOLDER/gnu/aspell/dict/en/aspell6-en-${TERMUX_PKG_VERSION:2}-0.tar.bz2"
  TERMUX_PKG_SHA256=77a5cb437c45d1115f3b593802c20651d8c93803ed1073278dc1a1240016f10d
  TERMUX_PKG_DEPENDS="aspell"
  TERMUX_PKG_BUILD_IN_SRC=true
 diff --git a/packages/aspell-es/build.sh b/packages/aspell-es/build.sh
-index 5764464..f21e0c7 100644
+index 5764464..c55b418 100644
 --- a/packages/aspell-es/build.sh
 +++ b/packages/aspell-es/build.sh
 @@ -4,7 +4,7 @@ TERMUX_PKG_LICENSE="custom"
@@ -54,12 +54,12 @@ index 5764464..f21e0c7 100644
  TERMUX_PKG_MAINTAINER="@termux"
  TERMUX_PKG_VERSION=2:1.11-2
 -TERMUX_PKG_SRCURL="https://mirrors.kernel.org/gnu/aspell/dict/es/aspell6-es-${TERMUX_PKG_VERSION:2}.tar.bz2"
-+TERMUX_PKG_SRCURL="https://ftp.gnu.org/gnu/aspell/dict/es/aspell6-es-${TERMUX_PKG_VERSION:2}.tar.bz2"
++TERMUX_PKG_SRCURL="https://GNU_MIRROR_PLACEHOLDER/gnu/aspell/dict/es/aspell6-es-${TERMUX_PKG_VERSION:2}.tar.bz2"
  TERMUX_PKG_SHA256=ad367fa1e7069c72eb7ae37e4d39c30a44d32a6aa73cedccbd0d06a69018afcc
  TERMUX_PKG_DEPENDS="aspell"
  TERMUX_PKG_BUILD_IN_SRC=true
 diff --git a/packages/aspell-fr/build.sh b/packages/aspell-fr/build.sh
-index b8078d4..2541df4 100644
+index b8078d4..f1e79f7 100644
 --- a/packages/aspell-fr/build.sh
 +++ b/packages/aspell-fr/build.sh
 @@ -4,7 +4,7 @@ TERMUX_PKG_LICENSE="GPL-2.0"
@@ -67,12 +67,12 @@ index b8078d4..2541df4 100644
  TERMUX_PKG_VERSION=2:0.50-3
  TERMUX_PKG_REVISION=1
 -TERMUX_PKG_SRCURL="https://mirrors.kernel.org/gnu/aspell/dict/fr/aspell-fr-${TERMUX_PKG_VERSION:2}.tar.bz2"
-+TERMUX_PKG_SRCURL="https://ftp.gnu.org/gnu/aspell/dict/fr/aspell-fr-${TERMUX_PKG_VERSION:2}.tar.bz2"
++TERMUX_PKG_SRCURL="https://GNU_MIRROR_PLACEHOLDER/gnu/aspell/dict/fr/aspell-fr-${TERMUX_PKG_VERSION:2}.tar.bz2"
  TERMUX_PKG_SHA256=f9421047519d2af9a7a466e4336f6e6ea55206b356cd33c8bd18cb626bf2ce91
  TERMUX_PKG_DEPENDS="aspell"
  TERMUX_PKG_BUILD_IN_SRC=true
 diff --git a/packages/aspell/build.sh b/packages/aspell/build.sh
-index 83e84df..b742aa1 100644
+index 83e84df..a10ee3c 100644
 --- a/packages/aspell/build.sh
 +++ b/packages/aspell/build.sh
 @@ -3,7 +3,7 @@ TERMUX_PKG_DESCRIPTION="A free and open source spell checker designed to replace
@@ -80,12 +80,12 @@ index 83e84df..b742aa1 100644
  TERMUX_PKG_MAINTAINER="@termux"
  TERMUX_PKG_VERSION="0.60.8.3"
 -TERMUX_PKG_SRCURL="https://mirrors.kernel.org/gnu/aspell/aspell-${TERMUX_PKG_VERSION}.tar.gz"
-+TERMUX_PKG_SRCURL="https://ftp.gnu.org/gnu/aspell/aspell-${TERMUX_PKG_VERSION}.tar.gz"
++TERMUX_PKG_SRCURL="https://GNU_MIRROR_PLACEHOLDER/gnu/aspell/aspell-${TERMUX_PKG_VERSION}.tar.gz"
  TERMUX_PKG_SHA256=0534eae11132405120d11e46bf595bd5dd189bc124ba77a5dd6aae861b48a162
  TERMUX_PKG_AUTO_UPDATE=true
  TERMUX_PKG_DEPENDS="libc++"
 diff --git a/packages/autoconf-archive/build.sh b/packages/autoconf-archive/build.sh
-index 3e534ba..1ff4efd 100644
+index 3e534ba..602a95d 100644
 --- a/packages/autoconf-archive/build.sh
 +++ b/packages/autoconf-archive/build.sh
 @@ -4,7 +4,7 @@ TERMUX_PKG_LICENSE="GPL-3.0"
@@ -93,12 +93,12 @@ index 3e534ba..1ff4efd 100644
  TERMUX_PKG_MAINTAINER="@termux"
  TERMUX_PKG_VERSION="2026.11.11"
 -TERMUX_PKG_SRCURL="https://mirrors.kernel.org/gnu/autoconf-archive/autoconf-archive-${TERMUX_PKG_VERSION}.tar.xz"
-+TERMUX_PKG_SRCURL="https://ftp.gnu.org/gnu/autoconf-archive/autoconf-archive-${TERMUX_PKG_VERSION}.tar.xz"
++TERMUX_PKG_SRCURL="https://GNU_MIRROR_PLACEHOLDER/gnu/autoconf-archive/autoconf-archive-${TERMUX_PKG_VERSION}.tar.xz"
  TERMUX_PKG_SHA256=2c18f15e2b3bb79e09622b27391df07d8608ce9f07fbfc7c1143fa683891ab26
  TERMUX_PKG_PLATFORM_INDEPENDENT=true
  TERMUX_PKG_AUTO_UPDATE=true
 diff --git a/packages/autoconf/build.sh b/packages/autoconf/build.sh
-index fb2f7bf..d53e878 100644
+index fb2f7bf..0bde325 100644
 --- a/packages/autoconf/build.sh
 +++ b/packages/autoconf/build.sh
 @@ -3,7 +3,7 @@ TERMUX_PKG_DESCRIPTION="Creator of shell scripts to configure source code packag
@@ -106,12 +106,12 @@ index fb2f7bf..d53e878 100644
  TERMUX_PKG_MAINTAINER="@termux"
  TERMUX_PKG_VERSION="2.73"
 -TERMUX_PKG_SRCURL="https://mirrors.kernel.org/gnu/autoconf/autoconf-${TERMUX_PKG_VERSION}.tar.xz"
-+TERMUX_PKG_SRCURL="https://ftp.gnu.org/gnu/autoconf/autoconf-${TERMUX_PKG_VERSION}.tar.xz"
++TERMUX_PKG_SRCURL="https://GNU_MIRROR_PLACEHOLDER/gnu/autoconf/autoconf-${TERMUX_PKG_VERSION}.tar.xz"
  TERMUX_PKG_SHA256=9fd672b1c8425fac2fa67fa0477b990987268b90ff36d5f016dae57be0d6b52e
  TERMUX_PKG_AUTO_UPDATE=true
  TERMUX_PKG_DEPENDS="m4, make, perl"
 diff --git a/packages/automake/build.sh b/packages/automake/build.sh
-index 8839366..39b80ad 100644
+index 8839366..19576bc 100644
 --- a/packages/automake/build.sh
 +++ b/packages/automake/build.sh
 @@ -3,7 +3,7 @@ TERMUX_PKG_DESCRIPTION="Tool for automatically generating Makefile.in files"
@@ -119,12 +119,12 @@ index 8839366..39b80ad 100644
  TERMUX_PKG_MAINTAINER="@termux"
  TERMUX_PKG_VERSION="1.20"
 -TERMUX_PKG_SRCURL="https://mirrors.kernel.org/gnu/automake/automake-${TERMUX_PKG_VERSION}.tar.xz"
-+TERMUX_PKG_SRCURL="https://ftp.gnu.org/gnu/automake/automake-${TERMUX_PKG_VERSION}.tar.xz"
++TERMUX_PKG_SRCURL="https://GNU_MIRROR_PLACEHOLDER/gnu/automake/automake-${TERMUX_PKG_VERSION}.tar.xz"
  TERMUX_PKG_SHA256=f6f34dad4cbe395715762b0710f7c511e39bd5cf777e6b95818ccbecf7714248
  TERMUX_PKG_DEPENDS="autoconf"
  TERMUX_PKG_PLATFORM_INDEPENDENT=true
 diff --git a/packages/barcode/build.sh b/packages/barcode/build.sh
-index d58b5fe..a4bea05 100644
+index d58b5fe..6dd92e7 100644
 --- a/packages/barcode/build.sh
 +++ b/packages/barcode/build.sh
 @@ -4,7 +4,7 @@ TERMUX_PKG_LICENSE="GPL-2.0"
@@ -132,12 +132,12 @@ index d58b5fe..a4bea05 100644
  TERMUX_PKG_VERSION=0.99
  TERMUX_PKG_REVISION=5
 -TERMUX_PKG_SRCURL="http://mirrors.kernel.org/gnu/barcode/barcode-$TERMUX_PKG_VERSION.tar.xz"
-+TERMUX_PKG_SRCURL="https://ftp.gnu.org/gnu/barcode/barcode-$TERMUX_PKG_VERSION.tar.xz"
++TERMUX_PKG_SRCURL="https://GNU_MIRROR_PLACEHOLDER/gnu/barcode/barcode-$TERMUX_PKG_VERSION.tar.xz"
  TERMUX_PKG_SHA256=e87ecf6421573e17ce35879db8328617795258650831affd025fba42f155cdc6
  TERMUX_PKG_BUILD_DEPENDS="gettext"
  
 diff --git a/packages/bash/build.sh b/packages/bash/build.sh
-index 4fe660c..bcd0b4f 100644
+index 4fe660c..0e1db9c 100644
 --- a/packages/bash/build.sh
 +++ b/packages/bash/build.sh
 @@ -3,7 +3,7 @@ TERMUX_PKG_DESCRIPTION="A sh-compatible shell that incorporates useful features
@@ -145,7 +145,7 @@ index 4fe660c..bcd0b4f 100644
  TERMUX_PKG_MAINTAINER="Joshua Kahn <tom@termux.dev>"
  TERMUX_PKG_VERSION=5.3.20
 -TERMUX_PKG_SRCURL="https://mirrors.kernel.org/gnu/bash/bash-${TERMUX_PKG_VERSION%.*}.tar.gz"
-+TERMUX_PKG_SRCURL="https://ftp.gnu.org/gnu/bash/bash-${TERMUX_PKG_VERSION%.*}.tar.gz"
++TERMUX_PKG_SRCURL="https://GNU_MIRROR_PLACEHOLDER/gnu/bash/bash-${TERMUX_PKG_VERSION%.*}.tar.gz"
  TERMUX_PKG_SHA256=0d5cd86965f869a26cf64f4b71be7b96f90a3ba8b3d74e27e8e9d9d5550f31ba
  TERMUX_PKG_DEPENDS="libandroid-support, libiconv, readline (>= 8.3), termux-tools"
  TERMUX_PKG_RECOMMENDS="command-not-found, bash-completion"
@@ -154,12 +154,12 @@ index 4fe660c..bcd0b4f 100644
  		PATCHFILE=$TERMUX_PKG_CACHEDIR/bash_patch_${PATCH_NUM}.patch
  		termux_download \
 -			"https://mirrors.kernel.org/gnu/bash/bash-${_MAIN_VERSION}-patches/bash${_MAIN_VERSION/./}-$PATCH_NUM" \
-+			"https://ftp.gnu.org/gnu/bash/bash-${_MAIN_VERSION}-patches/bash${_MAIN_VERSION/./}-$PATCH_NUM" \
++			"https://GNU_MIRROR_PLACEHOLDER/gnu/bash/bash-${_MAIN_VERSION}-patches/bash${_MAIN_VERSION/./}-$PATCH_NUM" \
  			"$PATCHFILE" \
  			"${PATCH_CHECKSUMS[$PATCH_NUM]}"
  		patch -p0 -i "$PATCHFILE"
 diff --git a/packages/bc/build.sh b/packages/bc/build.sh
-index 386ea92..f8ab89c 100644
+index 386ea92..a4f5186 100644
 --- a/packages/bc/build.sh
 +++ b/packages/bc/build.sh
 @@ -4,7 +4,7 @@ TERMUX_PKG_LICENSE="GPL-2.0"
@@ -167,12 +167,12 @@ index 386ea92..f8ab89c 100644
  TERMUX_PKG_VERSION="1.08.2"
  TERMUX_PKG_REVISION=1
 -TERMUX_PKG_SRCURL="https://mirrors.kernel.org/gnu/bc/bc-${TERMUX_PKG_VERSION}.tar.gz"
-+TERMUX_PKG_SRCURL="https://ftp.gnu.org/gnu/bc/bc-${TERMUX_PKG_VERSION}.tar.gz"
++TERMUX_PKG_SRCURL="https://GNU_MIRROR_PLACEHOLDER/gnu/bc/bc-${TERMUX_PKG_VERSION}.tar.gz"
  TERMUX_PKG_SHA256=ae470fec429775653e042015edc928d07c8c3b2fc59765172a330d3d87785f86
  TERMUX_PKG_AUTO_UPDATE=true
  TERMUX_PKG_DEPENDS="readline,flex"
 diff --git a/packages/binutils/build.sh b/packages/binutils/build.sh
-index b434f7d..7276e86 100644
+index b434f7d..305daaa 100644
 --- a/packages/binutils/build.sh
 +++ b/packages/binutils/build.sh
 @@ -5,7 +5,7 @@ TERMUX_PKG_MAINTAINER="@termux"
@@ -180,12 +180,12 @@ index b434f7d..7276e86 100644
  # remember to rebuild it when updating `binutils`.
  TERMUX_PKG_VERSION="2.47"
 -TERMUX_PKG_SRCURL="https://mirrors.kernel.org/gnu/binutils/binutils-${TERMUX_PKG_VERSION}.tar.xz"
-+TERMUX_PKG_SRCURL="https://ftp.gnu.org/gnu/binutils/binutils-${TERMUX_PKG_VERSION}.tar.xz"
++TERMUX_PKG_SRCURL="https://GNU_MIRROR_PLACEHOLDER/gnu/binutils/binutils-${TERMUX_PKG_VERSION}.tar.xz"
  TERMUX_PKG_SHA256=154ab23b60070e8f27013c22977f1129425d67d1e8acd6e13010e617811e4cff
  TERMUX_PKG_DEPENDS="libc++, zlib, zstd"
  TERMUX_PKG_BREAKS="binutils (<< 2.46), binutils-bin, binutils-libs, binutils-dev"
 diff --git a/packages/bison/build.sh b/packages/bison/build.sh
-index 7ca6cae..94ec762 100644
+index 7ca6cae..0d6b9e4 100644
 --- a/packages/bison/build.sh
 +++ b/packages/bison/build.sh
 @@ -4,7 +4,7 @@ TERMUX_PKG_LICENSE="GPL-3.0"
@@ -193,12 +193,12 @@ index 7ca6cae..94ec762 100644
  TERMUX_PKG_VERSION=3.8.2
  TERMUX_PKG_REVISION=4
 -TERMUX_PKG_SRCURL="https://mirrors.kernel.org/gnu/bison/bison-${TERMUX_PKG_VERSION}.tar.xz"
-+TERMUX_PKG_SRCURL="https://ftp.gnu.org/gnu/bison/bison-${TERMUX_PKG_VERSION}.tar.xz"
++TERMUX_PKG_SRCURL="https://GNU_MIRROR_PLACEHOLDER/gnu/bison/bison-${TERMUX_PKG_VERSION}.tar.xz"
  TERMUX_PKG_SHA256=9bba0214ccf7f1079c5d59210045227bcf619519840ebfa80cd3849cff5a5bf2
  TERMUX_PKG_DEPENDS="m4"
  TERMUX_PKG_BUILD_IN_SRC=true
 diff --git a/packages/coreutils/build.sh b/packages/coreutils/build.sh
-index 47dc418..60317dc 100644
+index 47dc418..b2a81c9 100644
 --- a/packages/coreutils/build.sh
 +++ b/packages/coreutils/build.sh
 @@ -4,7 +4,7 @@ TERMUX_PKG_LICENSE="GPL-3.0"
@@ -206,12 +206,12 @@ index 47dc418..60317dc 100644
  TERMUX_PKG_VERSION=9.12
  TERMUX_PKG_REVISION=1
 -TERMUX_PKG_SRCURL="https://mirrors.kernel.org/gnu/coreutils/coreutils-${TERMUX_PKG_VERSION}.tar.xz"
-+TERMUX_PKG_SRCURL="https://ftp.gnu.org/gnu/coreutils/coreutils-${TERMUX_PKG_VERSION}.tar.xz"
++TERMUX_PKG_SRCURL="https://GNU_MIRROR_PLACEHOLDER/gnu/coreutils/coreutils-${TERMUX_PKG_VERSION}.tar.xz"
  TERMUX_PKG_SHA256=a480198559733e9b3da999e90543ac6f888a2caa544d8d664c5a1f17e528e210
  TERMUX_PKG_DEPENDS="libandroid-selinux, libandroid-support, libgmp, libiconv, openssl (>= 1:4.1.1)"
  TERMUX_PKG_PRE_DEPENDS="openssl (>= 1:4.1.1)"
 diff --git a/packages/cpio/build.sh b/packages/cpio/build.sh
-index 243625f..480f4e7 100644
+index 243625f..00929b2 100644
 --- a/packages/cpio/build.sh
 +++ b/packages/cpio/build.sh
 @@ -4,7 +4,7 @@ TERMUX_PKG_LICENSE="GPL-3.0"
@@ -219,12 +219,12 @@ index 243625f..480f4e7 100644
  TERMUX_PKG_VERSION="2.15"
  TERMUX_PKG_REVISION=1
 -TERMUX_PKG_SRCURL="https://mirrors.kernel.org/gnu/cpio/cpio-$TERMUX_PKG_VERSION.tar.bz2"
-+TERMUX_PKG_SRCURL="https://ftp.gnu.org/gnu/cpio/cpio-$TERMUX_PKG_VERSION.tar.bz2"
++TERMUX_PKG_SRCURL="https://GNU_MIRROR_PLACEHOLDER/gnu/cpio/cpio-$TERMUX_PKG_VERSION.tar.bz2"
  TERMUX_PKG_SHA256=937610b97c329a1ec9268553fb780037bcfff0dcffe9725ebc4fd9c1aa9075db
  TERMUX_PKG_DEPENDS="tar"
  TERMUX_PKG_EXTRA_CONFIGURE_ARGS="--with-rmt=$TERMUX_PREFIX/libexec/rmt"
 diff --git a/packages/cppi/build.sh b/packages/cppi/build.sh
-index 301d9be..87abfe2 100644
+index 301d9be..0c4086a 100644
 --- a/packages/cppi/build.sh
 +++ b/packages/cppi/build.sh
 @@ -4,5 +4,5 @@ TERMUX_PKG_LICENSE="GPL-3.0"
@@ -232,10 +232,10 @@ index 301d9be..87abfe2 100644
  TERMUX_PKG_VERSION=1.18
  TERMUX_PKG_REVISION=2
 -TERMUX_PKG_SRCURL="https://mirrors.kernel.org/gnu/cppi/cppi-${TERMUX_PKG_VERSION}.tar.xz"
-+TERMUX_PKG_SRCURL="https://ftp.gnu.org/gnu/cppi/cppi-${TERMUX_PKG_VERSION}.tar.xz"
++TERMUX_PKG_SRCURL="https://GNU_MIRROR_PLACEHOLDER/gnu/cppi/cppi-${TERMUX_PKG_VERSION}.tar.xz"
  TERMUX_PKG_SHA256=12a505b98863f6c5cf1f749f9080be3b42b3eac5a35b59630e67bea7241364ca
 diff --git a/packages/datamash/build.sh b/packages/datamash/build.sh
-index a683638..0759268 100644
+index a683638..6a7b37a 100644
 --- a/packages/datamash/build.sh
 +++ b/packages/datamash/build.sh
 @@ -4,7 +4,7 @@ TERMUX_PKG_LICENSE="GPL-3.0"
@@ -243,12 +243,12 @@ index a683638..0759268 100644
  TERMUX_PKG_VERSION="1.9"
  TERMUX_PKG_REVISION=1
 -TERMUX_PKG_SRCURL="https://mirrors.kernel.org/gnu/datamash/datamash-${TERMUX_PKG_VERSION}.tar.gz"
-+TERMUX_PKG_SRCURL="https://ftp.gnu.org/gnu/datamash/datamash-${TERMUX_PKG_VERSION}.tar.gz"
++TERMUX_PKG_SRCURL="https://GNU_MIRROR_PLACEHOLDER/gnu/datamash/datamash-${TERMUX_PKG_VERSION}.tar.gz"
  TERMUX_PKG_SHA256=f382ebda03650dd679161f758f9c0a6cc9293213438d4a77a8eda325aacb87d2
  TERMUX_PKG_AUTO_UPDATE=true
  TERMUX_PKG_BUILD_IN_SRC=true
 diff --git a/packages/ddrescue/build.sh b/packages/ddrescue/build.sh
-index 8f8a6cc..d5d8f85 100644
+index 8f8a6cc..717624a 100644
 --- a/packages/ddrescue/build.sh
 +++ b/packages/ddrescue/build.sh
 @@ -3,7 +3,7 @@ TERMUX_PKG_DESCRIPTION="GNU data recovery tool"
@@ -256,12 +256,12 @@ index 8f8a6cc..d5d8f85 100644
  TERMUX_PKG_MAINTAINER="@termux"
  TERMUX_PKG_VERSION="1.30"
 -TERMUX_PKG_SRCURL="https://mirrors.kernel.org/gnu/ddrescue/ddrescue-${TERMUX_PKG_VERSION}.tar.lz"
-+TERMUX_PKG_SRCURL="https://ftp.gnu.org/gnu/ddrescue/ddrescue-${TERMUX_PKG_VERSION}.tar.lz"
++TERMUX_PKG_SRCURL="https://GNU_MIRROR_PLACEHOLDER/gnu/ddrescue/ddrescue-${TERMUX_PKG_VERSION}.tar.lz"
  TERMUX_PKG_SHA256=2264622d309d6c87a1cfc19148292b8859a688e9bc02d4702f5cd4f288745542
  TERMUX_PKG_AUTO_UPDATE=true
  TERMUX_PKG_DEPENDS="libc++"
 diff --git a/packages/diffutils/build.sh b/packages/diffutils/build.sh
-index 779c5a6..7e779d6 100644
+index 779c5a6..b9ba42b 100644
 --- a/packages/diffutils/build.sh
 +++ b/packages/diffutils/build.sh
 @@ -4,7 +4,7 @@ TERMUX_PKG_LICENSE="GPL-3.0"
@@ -269,12 +269,12 @@ index 779c5a6..7e779d6 100644
  TERMUX_PKG_VERSION="3.12"
  TERMUX_PKG_REVISION=2
 -TERMUX_PKG_SRCURL="https://mirrors.kernel.org/gnu/diffutils/diffutils-${TERMUX_PKG_VERSION}.tar.xz"
-+TERMUX_PKG_SRCURL="https://ftp.gnu.org/gnu/diffutils/diffutils-${TERMUX_PKG_VERSION}.tar.xz"
++TERMUX_PKG_SRCURL="https://GNU_MIRROR_PLACEHOLDER/gnu/diffutils/diffutils-${TERMUX_PKG_VERSION}.tar.xz"
  TERMUX_PKG_SHA256=7c8b7f9fc8609141fdea9cece85249d308624391ff61dedaf528fcb337727dfd
  TERMUX_PKG_DEPENDS="libiconv"
  TERMUX_PKG_ESSENTIAL=true
 diff --git a/packages/direvent/build.sh b/packages/direvent/build.sh
-index 48a1572..103636a 100644
+index 48a1572..1b37eed 100644
 --- a/packages/direvent/build.sh
 +++ b/packages/direvent/build.sh
 @@ -3,7 +3,7 @@ TERMUX_PKG_DESCRIPTION="Monitor of events in file system directories"
@@ -282,12 +282,12 @@ index 48a1572..103636a 100644
  TERMUX_PKG_MAINTAINER="@termux"
  TERMUX_PKG_VERSION="5.5"
 -TERMUX_PKG_SRCURL="https://mirrors.kernel.org/gnu/direvent/direvent-${TERMUX_PKG_VERSION}.tar.gz"
-+TERMUX_PKG_SRCURL="https://ftp.gnu.org/gnu/direvent/direvent-${TERMUX_PKG_VERSION}.tar.gz"
++TERMUX_PKG_SRCURL="https://GNU_MIRROR_PLACEHOLDER/gnu/direvent/direvent-${TERMUX_PKG_VERSION}.tar.gz"
  TERMUX_PKG_SHA256=0e16c0b4b3e6f7673e9b4f31d81ab01236ad22f83538512f3b2f58f9f96fdcb7
  TERMUX_PKG_AUTO_UPDATE=true
  TERMUX_PKG_DEPENDS="libandroid-glob"
 diff --git a/packages/ed/build.sh b/packages/ed/build.sh
-index 7fd9b4b..e9ee892 100644
+index 7fd9b4b..b7dfdf2 100644
 --- a/packages/ed/build.sh
 +++ b/packages/ed/build.sh
 @@ -4,6 +4,6 @@ TERMUX_PKG_DESCRIPTION="Classic UNIX line editor"
@@ -295,11 +295,11 @@ index 7fd9b4b..e9ee892 100644
  TERMUX_PKG_MAINTAINER="Oliver Schmidhauser @Neo-Oli"
  TERMUX_PKG_VERSION="1.22.6"
 -TERMUX_PKG_SRCURL="https://mirrors.kernel.org/gnu/ed/ed-${TERMUX_PKG_VERSION}.tar.lz"
-+TERMUX_PKG_SRCURL="https://ftp.gnu.org/gnu/ed/ed-${TERMUX_PKG_VERSION}.tar.lz"
++TERMUX_PKG_SRCURL="https://GNU_MIRROR_PLACEHOLDER/gnu/ed/ed-${TERMUX_PKG_VERSION}.tar.lz"
  TERMUX_PKG_SHA256=3f33b22135219c39c3c695f7b7171c2567d3e2a17c798c0a90607320cbb268f2
  TERMUX_PKG_AUTO_UPDATE=true
 diff --git a/packages/emacs/build.sh b/packages/emacs/build.sh
-index c1353f7..7d79194 100644
+index c1353f7..cfa1893 100644
 --- a/packages/emacs/build.sh
 +++ b/packages/emacs/build.sh
 @@ -5,7 +5,7 @@ TERMUX_PKG_MAINTAINER="@termux"
@@ -307,12 +307,12 @@ index c1353f7..7d79194 100644
  TERMUX_PKG_VERSION="31.1"
  TERMUX_PKG_REVISION=3
 -TERMUX_PKG_SRCURL="https://mirrors.kernel.org/gnu/emacs/emacs-${TERMUX_PKG_VERSION}.tar.xz"
-+TERMUX_PKG_SRCURL="https://ftp.gnu.org/gnu/emacs/emacs-${TERMUX_PKG_VERSION}.tar.xz"
++TERMUX_PKG_SRCURL="https://GNU_MIRROR_PLACEHOLDER/gnu/emacs/emacs-${TERMUX_PKG_VERSION}.tar.xz"
  TERMUX_PKG_SHA256=1da5790d9580c81932b5bf700633114468da7b3412d69faa767daebf974f4586
  TERMUX_PKG_DEPENDS="libacl, libgmp, libgnutls, libsqlite, libxml2, ncurses, tree-sitter, zlib"
  TERMUX_PKG_BREAKS="emacs-dev"
 diff --git a/packages/enscript/build.sh b/packages/enscript/build.sh
-index a439b8c..3c622d9 100644
+index a439b8c..53f92df 100644
 --- a/packages/enscript/build.sh
 +++ b/packages/enscript/build.sh
 @@ -4,7 +4,7 @@ TERMUX_PKG_LICENSE="GPL-3.0"
@@ -320,12 +320,12 @@ index a439b8c..3c622d9 100644
  TERMUX_PKG_VERSION=1.6.6
  TERMUX_PKG_REVISION=13
 -TERMUX_PKG_SRCURL="https://mirrors.kernel.org/gnu/enscript/enscript-$TERMUX_PKG_VERSION.tar.gz"
-+TERMUX_PKG_SRCURL="https://ftp.gnu.org/gnu/enscript/enscript-$TERMUX_PKG_VERSION.tar.gz"
++TERMUX_PKG_SRCURL="https://GNU_MIRROR_PLACEHOLDER/gnu/enscript/enscript-$TERMUX_PKG_VERSION.tar.gz"
  TERMUX_PKG_SHA256=6d56bada6934d055b34b6c90399aa85975e66457ac5bf513427ae7fc77f5c0bb
  TERMUX_PKG_DEPENDS="cups, perl"
  TERMUX_PKG_EXTRA_CONFIGURE_ARGS=" --sysconfdir=$TERMUX_PREFIX/etc/enscript"
 diff --git a/packages/findutils/build.sh b/packages/findutils/build.sh
-index bc65d2f..a1d8db8 100644
+index bc65d2f..a03e6ac 100644
 --- a/packages/findutils/build.sh
 +++ b/packages/findutils/build.sh
 @@ -3,7 +3,7 @@ TERMUX_PKG_DESCRIPTION="Utilities to find files meeting specified criteria and p
@@ -333,12 +333,12 @@ index bc65d2f..a1d8db8 100644
  TERMUX_PKG_MAINTAINER="@termux"
  TERMUX_PKG_VERSION=4.11.0
 -TERMUX_PKG_SRCURL="https://mirrors.kernel.org/gnu/findutils/findutils-${TERMUX_PKG_VERSION}.tar.xz"
-+TERMUX_PKG_SRCURL="https://ftp.gnu.org/gnu/findutils/findutils-${TERMUX_PKG_VERSION}.tar.xz"
++TERMUX_PKG_SRCURL="https://GNU_MIRROR_PLACEHOLDER/gnu/findutils/findutils-${TERMUX_PKG_VERSION}.tar.xz"
  TERMUX_PKG_SHA256=bfd19cb06cc71f3352d567e90284d8cdac02ac89774bbeadf0b533b0c11432fd
  TERMUX_PKG_DEPENDS="libandroid-support"
  TERMUX_PKG_ESSENTIAL=true
 diff --git a/packages/gawk/build.sh b/packages/gawk/build.sh
-index 1121778..6175b57 100644
+index 1121778..b5dd596 100644
 --- a/packages/gawk/build.sh
 +++ b/packages/gawk/build.sh
 @@ -3,7 +3,7 @@ TERMUX_PKG_DESCRIPTION="Programming language designed for text processing"
@@ -346,12 +346,12 @@ index 1121778..6175b57 100644
  TERMUX_PKG_MAINTAINER="@termux"
  TERMUX_PKG_VERSION="5.4.2"
 -TERMUX_PKG_SRCURL="https://mirrors.kernel.org/gnu/gawk/gawk-${TERMUX_PKG_VERSION}.tar.xz"
-+TERMUX_PKG_SRCURL="https://ftp.gnu.org/gnu/gawk/gawk-${TERMUX_PKG_VERSION}.tar.xz"
++TERMUX_PKG_SRCURL="https://GNU_MIRROR_PLACEHOLDER/gnu/gawk/gawk-${TERMUX_PKG_VERSION}.tar.xz"
  TERMUX_PKG_SHA256=b95e4909533b5f988c6b5e5539b3b3ddf76e7d7df02ca2e5b5b7d6f62db78e6a
  TERMUX_PKG_AUTO_UPDATE=false
  TERMUX_PKG_DEPENDS="libandroid-support, libgmp, libmpfr, readline"
 diff --git a/packages/gdb/build.sh b/packages/gdb/build.sh
-index aea8845..11e49e0 100644
+index aea8845..c2d0f09 100644
 --- a/packages/gdb/build.sh
 +++ b/packages/gdb/build.sh
 @@ -6,7 +6,7 @@ TERMUX_PKG_MAINTAINER="@termux"
@@ -359,12 +359,12 @@ index aea8845..11e49e0 100644
  TERMUX_PKG_VERSION="18.1"
  TERMUX_PKG_REVISION=1
 -TERMUX_PKG_SRCURL="https://mirrors.kernel.org/gnu/gdb/gdb-${TERMUX_PKG_VERSION}.tar.xz"
-+TERMUX_PKG_SRCURL="https://ftp.gnu.org/gnu/gdb/gdb-${TERMUX_PKG_VERSION}.tar.xz"
++TERMUX_PKG_SRCURL="https://GNU_MIRROR_PLACEHOLDER/gnu/gdb/gdb-${TERMUX_PKG_VERSION}.tar.xz"
  TERMUX_PKG_SHA256=cd9fc3fe2b47743840e42c1592d3d87f8302eb18639c0b8b4ba0898002e2348f
  TERMUX_PKG_DEPENDS="guile, libc++, libexpat, libgmp, libiconv, liblzma, libmpfr, libthread-db, ncurses, python, readline, zlib, zstd"
  TERMUX_PKG_BREAKS="gdb-dev"
 diff --git a/packages/gdbm/build.sh b/packages/gdbm/build.sh
-index 612b136..c07a187 100644
+index 612b136..9b6c8c4 100644
 --- a/packages/gdbm/build.sh
 +++ b/packages/gdbm/build.sh
 @@ -4,7 +4,7 @@ TERMUX_PKG_LICENSE="GPL-3.0"
@@ -372,12 +372,12 @@ index 612b136..c07a187 100644
  TERMUX_PKG_VERSION="1.26"
  TERMUX_PKG_REVISION=1
 -TERMUX_PKG_SRCURL="https://mirrors.kernel.org/gnu/gdbm/gdbm-${TERMUX_PKG_VERSION}.tar.gz"
-+TERMUX_PKG_SRCURL="https://ftp.gnu.org/gnu/gdbm/gdbm-${TERMUX_PKG_VERSION}.tar.gz"
++TERMUX_PKG_SRCURL="https://GNU_MIRROR_PLACEHOLDER/gnu/gdbm/gdbm-${TERMUX_PKG_VERSION}.tar.gz"
  TERMUX_PKG_SHA256=6a24504a14de4a744103dcb936be976df6fbe88ccff26065e54c1c47946f4a5e
  TERMUX_PKG_AUTO_UPDATE=true
  TERMUX_PKG_DEPENDS="readline"
 diff --git a/packages/gengetopt/build.sh b/packages/gengetopt/build.sh
-index 257d97d..fccdc66 100644
+index 257d97d..6080f0c 100644
 --- a/packages/gengetopt/build.sh
 +++ b/packages/gengetopt/build.sh
 @@ -3,7 +3,7 @@ TERMUX_PKG_DESCRIPTION="gengetopt is a tool to write command line option parsing
@@ -385,12 +385,12 @@ index 257d97d..fccdc66 100644
  TERMUX_PKG_MAINTAINER="@termux"
  TERMUX_PKG_VERSION=2.23.1
 -TERMUX_PKG_SRCURL="https://mirrors.kernel.org/gnu/gengetopt/gengetopt-${TERMUX_PKG_VERSION}.tar.xz"
-+TERMUX_PKG_SRCURL="https://ftp.gnu.org/gnu/gengetopt/gengetopt-${TERMUX_PKG_VERSION}.tar.xz"
++TERMUX_PKG_SRCURL="https://GNU_MIRROR_PLACEHOLDER/gnu/gengetopt/gengetopt-${TERMUX_PKG_VERSION}.tar.xz"
  TERMUX_PKG_SHA256=3b9def48422bd45f78af95936200b7f9287369a3db76c4907c42fe10f4922ab6
  TERMUX_PKG_AUTO_UPDATE=true
  TERMUX_PKG_DEPENDS="libc++"
 diff --git a/packages/gettext/build.sh b/packages/gettext/build.sh
-index 2beaa4d..a81f321 100644
+index 2beaa4d..e1969bd 100644
 --- a/packages/gettext/build.sh
 +++ b/packages/gettext/build.sh
 @@ -3,7 +3,7 @@ TERMUX_PKG_DESCRIPTION="GNU Internationalization utilities"
@@ -398,12 +398,12 @@ index 2beaa4d..a81f321 100644
  TERMUX_PKG_MAINTAINER="@termux"
  TERMUX_PKG_VERSION="1.0"
 -TERMUX_PKG_SRCURL="https://mirrors.kernel.org/gnu/gettext/gettext-${TERMUX_PKG_VERSION}.tar.xz"
-+TERMUX_PKG_SRCURL="https://ftp.gnu.org/gnu/gettext/gettext-${TERMUX_PKG_VERSION}.tar.xz"
++TERMUX_PKG_SRCURL="https://GNU_MIRROR_PLACEHOLDER/gnu/gettext/gettext-${TERMUX_PKG_VERSION}.tar.xz"
  TERMUX_PKG_SHA256=71132a3fb71e68245b8f2ac4e9e97137d3e5c02f415636eb508ae607bc01add7
  TERMUX_PKG_AUTO_UPDATE=true
  TERMUX_PKG_DEPENDS="attr, libc++, libiconv, libunistring, libxml2, ncurses"
 diff --git a/packages/gforth/build.sh b/packages/gforth/build.sh
-index c41def1..80c1c04 100644
+index c41def1..d51fee7 100644
 --- a/packages/gforth/build.sh
 +++ b/packages/gforth/build.sh
 @@ -4,7 +4,7 @@ TERMUX_PKG_LICENSE="GPL-3.0"
@@ -411,12 +411,12 @@ index c41def1..80c1c04 100644
  TERMUX_PKG_VERSION=0.7.3
  TERMUX_PKG_REVISION=3
 -TERMUX_PKG_SRCURL="https://mirrors.kernel.org/gnu/gforth/gforth-${TERMUX_PKG_VERSION}.tar.gz"
-+TERMUX_PKG_SRCURL="https://ftp.gnu.org/gnu/gforth/gforth-${TERMUX_PKG_VERSION}.tar.gz"
++TERMUX_PKG_SRCURL="https://GNU_MIRROR_PLACEHOLDER/gnu/gforth/gforth-${TERMUX_PKG_VERSION}.tar.gz"
  TERMUX_PKG_SHA256=2f62f2233bf022c23d01c920b1556aa13eab168e3236b13352ac5e9f18542bb0
  TERMUX_PKG_BUILD_IN_SRC=true
  TERMUX_PKG_EXTRA_CONFIGURE_ARGS="
 diff --git a/packages/global/build.sh b/packages/global/build.sh
-index a27a852..a3691b1 100644
+index a27a852..04a7db4 100644
 --- a/packages/global/build.sh
 +++ b/packages/global/build.sh
 @@ -3,7 +3,7 @@ TERMUX_PKG_DESCRIPTION="Source code search and browse tools"
@@ -424,12 +424,12 @@ index a27a852..a3691b1 100644
  TERMUX_PKG_MAINTAINER="@termux"
  TERMUX_PKG_VERSION="6.7"
 -TERMUX_PKG_SRCURL="https://mirrors.kernel.org/gnu/global/global-${TERMUX_PKG_VERSION}.tar.gz"
-+TERMUX_PKG_SRCURL="https://ftp.gnu.org/gnu/global/global-${TERMUX_PKG_VERSION}.tar.gz"
++TERMUX_PKG_SRCURL="https://GNU_MIRROR_PLACEHOLDER/gnu/global/global-${TERMUX_PKG_VERSION}.tar.gz"
  TERMUX_PKG_SHA256=fdab590c9bda2d68d55e99c51c7e60c2c8595ae4dcebab9bbbb0795f2a5c8bf7
  TERMUX_PKG_AUTO_UPDATE=true
  TERMUX_PKG_EXTRA_CONFIGURE_ARGS="
 diff --git a/packages/glpk/build.sh b/packages/glpk/build.sh
-index 9fe4b56..a82f2bf 100644
+index 9fe4b56..be971f1 100644
 --- a/packages/glpk/build.sh
 +++ b/packages/glpk/build.sh
 @@ -4,7 +4,7 @@ TERMUX_PKG_LICENSE="GPL-3.0"
@@ -437,12 +437,12 @@ index 9fe4b56..a82f2bf 100644
  TERMUX_PKG_VERSION=5.0
  TERMUX_PKG_REVISION=2
 -TERMUX_PKG_SRCURL="https://mirrors.kernel.org/gnu/glpk/glpk-${TERMUX_PKG_VERSION}.tar.gz"
-+TERMUX_PKG_SRCURL="https://ftp.gnu.org/gnu/glpk/glpk-${TERMUX_PKG_VERSION}.tar.gz"
++TERMUX_PKG_SRCURL="https://GNU_MIRROR_PLACEHOLDER/gnu/glpk/glpk-${TERMUX_PKG_VERSION}.tar.gz"
  TERMUX_PKG_SHA256=4a1013eebb50f728fc601bdd833b0b2870333c3b3e5a816eeba921d95bec6f15
  TERMUX_PKG_DEPENDS=libgmp
  TERMUX_PKG_GROUPS="science"
 diff --git a/packages/gnuchess/build.sh b/packages/gnuchess/build.sh
-index cc10551..a4912b5 100644
+index cc10551..c1f9ce6 100644
 --- a/packages/gnuchess/build.sh
 +++ b/packages/gnuchess/build.sh
 @@ -3,7 +3,7 @@ TERMUX_PKG_DESCRIPTION="Chess-playing program"
@@ -450,12 +450,12 @@ index cc10551..a4912b5 100644
  TERMUX_PKG_MAINTAINER="@termux"
  TERMUX_PKG_VERSION="6.3.0"
 -TERMUX_PKG_SRCURL="https://mirrors.kernel.org/gnu/chess/gnuchess-${TERMUX_PKG_VERSION}.tar.gz"
-+TERMUX_PKG_SRCURL="https://ftp.gnu.org/gnu/chess/gnuchess-${TERMUX_PKG_VERSION}.tar.gz"
++TERMUX_PKG_SRCURL="https://GNU_MIRROR_PLACEHOLDER/gnu/chess/gnuchess-${TERMUX_PKG_VERSION}.tar.gz"
  TERMUX_PKG_SHA256=0b37bec2098c2ad695b7443e5d7944dc6dc8284f8d01fcc30bdb94dd033ca23a
  TERMUX_PKG_AUTO_UPDATE=true
  TERMUX_PKG_DEPENDS="readline"
 diff --git a/packages/gnucobol/build.sh b/packages/gnucobol/build.sh
-index f85fae5..6337846 100644
+index f85fae5..cb78d99 100644
 --- a/packages/gnucobol/build.sh
 +++ b/packages/gnucobol/build.sh
 @@ -4,7 +4,7 @@ TERMUX_PKG_LICENSE="GPL-3.0, LGPL-3.0"
@@ -463,12 +463,12 @@ index f85fae5..6337846 100644
  TERMUX_PKG_VERSION="3.2"
  TERMUX_PKG_REVISION=2
 -TERMUX_PKG_SRCURL="https://mirrors.kernel.org/gnu/gnucobol/gnucobol-${TERMUX_PKG_VERSION}.tar.xz"
-+TERMUX_PKG_SRCURL="https://ftp.gnu.org/gnu/gnucobol/gnucobol-${TERMUX_PKG_VERSION}.tar.xz"
++TERMUX_PKG_SRCURL="https://GNU_MIRROR_PLACEHOLDER/gnu/gnucobol/gnucobol-${TERMUX_PKG_VERSION}.tar.xz"
  TERMUX_PKG_SHA256=3bb48af46ced4779facf41fdc2ee60e4ccb86eaa99d010b36685315df39c2ee2
  TERMUX_PKG_AUTO_UPDATE=true
  TERMUX_PKG_DEPENDS="json-c, libgmp, libvbisam, libxml2, ncurses"
 diff --git a/packages/gnugo/build.sh b/packages/gnugo/build.sh
-index ec2cdc1..c37ef1a 100644
+index ec2cdc1..6f2692c 100644
 --- a/packages/gnugo/build.sh
 +++ b/packages/gnugo/build.sh
 @@ -4,7 +4,7 @@ TERMUX_PKG_LICENSE="GPL-3.0"
@@ -476,12 +476,12 @@ index ec2cdc1..c37ef1a 100644
  TERMUX_PKG_VERSION=3.8
  TERMUX_PKG_REVISION=6
 -TERMUX_PKG_SRCURL="https://mirrors.kernel.org/gnu/gnugo/gnugo-${TERMUX_PKG_VERSION}.tar.gz"
-+TERMUX_PKG_SRCURL="https://ftp.gnu.org/gnu/gnugo/gnugo-${TERMUX_PKG_VERSION}.tar.gz"
++TERMUX_PKG_SRCURL="https://GNU_MIRROR_PLACEHOLDER/gnu/gnugo/gnugo-${TERMUX_PKG_VERSION}.tar.gz"
  TERMUX_PKG_SHA256=da68d7a65f44dcf6ce6e4e630b6f6dd9897249d34425920bfdd4e07ff1866a72
  TERMUX_PKG_DEPENDS="ncurses, readline"
  TERMUX_PKG_EXTRA_CONFIGURE_ARGS="--with-readline"
 diff --git a/packages/gnuit/build.sh b/packages/gnuit/build.sh
-index 795daa7..ef24708 100644
+index 795daa7..c370b50 100644
 --- a/packages/gnuit/build.sh
 +++ b/packages/gnuit/build.sh
 @@ -4,7 +4,7 @@ TERMUX_PKG_LICENSE="GPL-3.0"
@@ -489,12 +489,12 @@ index 795daa7..ef24708 100644
  TERMUX_PKG_VERSION=4.9.5
  TERMUX_PKG_REVISION=1
 -TERMUX_PKG_SRCURL="https://mirrors.kernel.org/gnu/gnuit/gnuit-${TERMUX_PKG_VERSION}.tar.gz"
-+TERMUX_PKG_SRCURL="https://ftp.gnu.org/gnu/gnuit/gnuit-${TERMUX_PKG_VERSION}.tar.gz"
++TERMUX_PKG_SRCURL="https://GNU_MIRROR_PLACEHOLDER/gnu/gnuit/gnuit-${TERMUX_PKG_VERSION}.tar.gz"
  TERMUX_PKG_SHA256=6b6e96db13bafa5ad35c735b2277699d4244088c709a3e134fb1a3e8c8a8557c
  TERMUX_PKG_EXTRA_CONFIGURE_ARGS="--disable-transition"
  TERMUX_PKG_DEPENDS="libandroid-support, ncurses"
 diff --git a/packages/gnunet/build.sh b/packages/gnunet/build.sh
-index 8d943b8..59254c4 100644
+index 8d943b8..13a2a73 100644
 --- a/packages/gnunet/build.sh
 +++ b/packages/gnunet/build.sh
 @@ -3,7 +3,7 @@ TERMUX_PKG_DESCRIPTION="A framework for secure peer-to-peer networking"
@@ -502,12 +502,12 @@ index 8d943b8..59254c4 100644
  TERMUX_PKG_MAINTAINER="@termux"
  TERMUX_PKG_VERSION="0.29.0"
 -TERMUX_PKG_SRCURL="https://mirrors.kernel.org/gnu/gnunet/gnunet-${TERMUX_PKG_VERSION}.tar.gz"
-+TERMUX_PKG_SRCURL="https://ftp.gnu.org/gnu/gnunet/gnunet-${TERMUX_PKG_VERSION}.tar.gz"
++TERMUX_PKG_SRCURL="https://GNU_MIRROR_PLACEHOLDER/gnu/gnunet/gnunet-${TERMUX_PKG_VERSION}.tar.gz"
  TERMUX_PKG_SHA256=c27055165d347388dd487a07d7d131506cae2eeca5ee2d49cfcccada1ac29acc
  TERMUX_PKG_AUTO_UPDATE=true
  TERMUX_PKG_DEPENDS="libcurl, libgcrypt, libgnutls, libgpg-error, libidn2, libjansson, libltdl, libmicrohttpd, libsodium, libsqlite, libunistring, zlib"
 diff --git a/packages/gnurl/build.sh b/packages/gnurl/build.sh
-index 7cddf26..b17193e 100644
+index 7cddf26..8c83e05 100644
 --- a/packages/gnurl/build.sh
 +++ b/packages/gnurl/build.sh
 @@ -4,7 +4,7 @@ TERMUX_PKG_LICENSE="MIT"
@@ -515,12 +515,12 @@ index 7cddf26..b17193e 100644
  TERMUX_PKG_VERSION=7.72.0
  TERMUX_PKG_REVISION=1
 -TERMUX_PKG_SRCURL="https://mirrors.kernel.org/gnu/gnunet/gnurl-$TERMUX_PKG_VERSION.tar.Z"
-+TERMUX_PKG_SRCURL="https://ftp.gnu.org/gnu/gnunet/gnurl-$TERMUX_PKG_VERSION.tar.Z"
++TERMUX_PKG_SRCURL="https://GNU_MIRROR_PLACEHOLDER/gnu/gnunet/gnurl-$TERMUX_PKG_VERSION.tar.Z"
  TERMUX_PKG_SHA256=45b4e3cc1f052b2d56d076c276f65358e6f643b217d72b9a35e7a945f8601668
  TERMUX_PKG_DEPENDS="brotli, libgnutls, libidn2, libnettle, zlib, zstd"
  
 diff --git a/packages/gperf/build.sh b/packages/gperf/build.sh
-index 45308c0..3a15c2b 100644
+index 45308c0..9f8643c 100644
 --- a/packages/gperf/build.sh
 +++ b/packages/gperf/build.sh
 @@ -4,7 +4,7 @@ TERMUX_PKG_LICENSE="GPL-3.0"
@@ -528,12 +528,12 @@ index 45308c0..3a15c2b 100644
  TERMUX_PKG_VERSION="3.3"
  TERMUX_PKG_REVISION=1
 -TERMUX_PKG_SRCURL="https://mirrors.kernel.org/gnu/gperf/gperf-${TERMUX_PKG_VERSION}.tar.gz"
-+TERMUX_PKG_SRCURL="https://ftp.gnu.org/gnu/gperf/gperf-${TERMUX_PKG_VERSION}.tar.gz"
++TERMUX_PKG_SRCURL="https://GNU_MIRROR_PLACEHOLDER/gnu/gperf/gperf-${TERMUX_PKG_VERSION}.tar.gz"
  TERMUX_PKG_SHA256=fd87e0aba7e43ae054837afd6cd4db03a3f2693deb3619085e6ed9d8d9604ad8
  TERMUX_PKG_AUTO_UPDATE=true
  TERMUX_PKG_DEPENDS="libc++"
 diff --git a/packages/grep/build.sh b/packages/grep/build.sh
-index 39e175b..28ad0b4 100644
+index 39e175b..49a94fc 100644
 --- a/packages/grep/build.sh
 +++ b/packages/grep/build.sh
 @@ -4,7 +4,7 @@ TERMUX_PKG_LICENSE="GPL-3.0"
@@ -541,12 +541,12 @@ index 39e175b..28ad0b4 100644
  TERMUX_PKG_VERSION="3.12"
  TERMUX_PKG_REVISION=3
 -TERMUX_PKG_SRCURL="https://mirrors.kernel.org/gnu/grep/grep-${TERMUX_PKG_VERSION}.tar.xz"
-+TERMUX_PKG_SRCURL="https://ftp.gnu.org/gnu/grep/grep-${TERMUX_PKG_VERSION}.tar.xz"
++TERMUX_PKG_SRCURL="https://GNU_MIRROR_PLACEHOLDER/gnu/grep/grep-${TERMUX_PKG_VERSION}.tar.xz"
  TERMUX_PKG_SHA256=2649b27c0e90e632eadcd757be06c6e9a4f48d941de51e7c0f83ff76408a07b9
  TERMUX_PKG_DEPENDS="libandroid-support, pcre2"
  TERMUX_PKG_ESSENTIAL=true
 diff --git a/packages/groff/build.sh b/packages/groff/build.sh
-index 6db70d1..e907da3 100644
+index 6db70d1..abac0c4 100644
 --- a/packages/groff/build.sh
 +++ b/packages/groff/build.sh
 @@ -3,7 +3,7 @@ TERMUX_PKG_DESCRIPTION="typesetting system that reads plain text mixed with form
@@ -554,12 +554,12 @@ index 6db70d1..e907da3 100644
  TERMUX_PKG_MAINTAINER="@termux"
  TERMUX_PKG_VERSION="1.25.0"
 -TERMUX_PKG_SRCURL="https://mirrors.kernel.org/gnu/groff/groff-${TERMUX_PKG_VERSION}.tar.gz"
-+TERMUX_PKG_SRCURL="https://ftp.gnu.org/gnu/groff/groff-${TERMUX_PKG_VERSION}.tar.gz"
++TERMUX_PKG_SRCURL="https://GNU_MIRROR_PLACEHOLDER/gnu/groff/groff-${TERMUX_PKG_VERSION}.tar.gz"
  TERMUX_PKG_SHA256=24d103a07eb79e418963bce206c8771b649871f83bda2fd4c2e65529c1c56921
  TERMUX_PKG_DEPENDS="libc++, mandoc, perl, uchardet"
  TERMUX_PKG_AUTO_UPDATE=true
 diff --git a/packages/gsl/build.sh b/packages/gsl/build.sh
-index a905d02..f636d37 100644
+index a905d02..8cc51f0 100644
 --- a/packages/gsl/build.sh
 +++ b/packages/gsl/build.sh
 @@ -3,7 +3,7 @@ TERMUX_PKG_DESCRIPTION="GNU Scientific Library (GSL) providing a wide range of m
@@ -567,12 +567,12 @@ index a905d02..f636d37 100644
  TERMUX_PKG_MAINTAINER="@termux"
  TERMUX_PKG_VERSION="2.9"
 -TERMUX_PKG_SRCURL="https://mirrors.kernel.org/gnu/gsl/gsl-${TERMUX_PKG_VERSION}.tar.gz"
-+TERMUX_PKG_SRCURL="https://ftp.gnu.org/gnu/gsl/gsl-${TERMUX_PKG_VERSION}.tar.gz"
++TERMUX_PKG_SRCURL="https://GNU_MIRROR_PLACEHOLDER/gnu/gsl/gsl-${TERMUX_PKG_VERSION}.tar.gz"
  TERMUX_PKG_SHA256=9af74cd9f2dde82f36eb9bab12b6c56e408f2f635f56e0b117cb29ba6dd1b31e
  TERMUX_PKG_BREAKS="gsl-dev"
  TERMUX_PKG_REPLACES="gsl-dev"
 diff --git a/packages/gtypist/build.sh b/packages/gtypist/build.sh
-index 9f430c2..3728ebd 100644
+index 9f430c2..e175d8a 100644
 --- a/packages/gtypist/build.sh
 +++ b/packages/gtypist/build.sh
 @@ -4,7 +4,7 @@ TERMUX_PKG_LICENSE="GPL-2.0"
@@ -580,12 +580,12 @@ index 9f430c2..3728ebd 100644
  TERMUX_PKG_VERSION="2.10.1"
  TERMUX_PKG_REVISION=1
 -TERMUX_PKG_SRCURL="https://mirrors.kernel.org/gnu/gtypist/gtypist-${TERMUX_PKG_VERSION}.tar.xz"
-+TERMUX_PKG_SRCURL="https://ftp.gnu.org/gnu/gtypist/gtypist-${TERMUX_PKG_VERSION}.tar.xz"
++TERMUX_PKG_SRCURL="https://GNU_MIRROR_PLACEHOLDER/gnu/gtypist/gtypist-${TERMUX_PKG_VERSION}.tar.xz"
  TERMUX_PKG_SHA256=ca618054e91f1ed5ef043fcc43500bbad701c959c31844d4688ff22849ac252d
  TERMUX_PKG_AUTO_UPDATE=true
  TERMUX_PKG_DEPENDS="libandroid-support, libiconv, ncurses"
 diff --git a/packages/guile/build.sh b/packages/guile/build.sh
-index 4b74191..750c672 100644
+index 4b74191..a4835c5 100644
 --- a/packages/guile/build.sh
 +++ b/packages/guile/build.sh
 @@ -7,7 +7,7 @@ TERMUX_PKG_REVISION=1
@@ -593,12 +593,12 @@ index 4b74191..750c672 100644
  # To build if "$TERMUX_ON_DEVICE_BUILD" == "true", follow a guide like this to prepare for it:
  # https://unix.stackexchange.com/questions/265024/unpacking-tarball-with-hard-links-on-a-file-system-that-doesnt-support-hard-lin
 -TERMUX_PKG_SRCURL="https://mirrors.kernel.org/gnu/guile/guile-$TERMUX_PKG_VERSION.tar.gz"
-+TERMUX_PKG_SRCURL="https://ftp.gnu.org/gnu/guile/guile-$TERMUX_PKG_VERSION.tar.gz"
++TERMUX_PKG_SRCURL="https://GNU_MIRROR_PLACEHOLDER/gnu/guile/guile-$TERMUX_PKG_VERSION.tar.gz"
  TERMUX_PKG_SHA256=3c9c16972a73bb792752f2e4f1cce7212d7638d5494b5f7e8e19f3819dbf3a19
  TERMUX_PKG_DEPENDS="libandroid-spawn, libandroid-support, libffi, libgc, libgmp, libiconv, libunistring, ncurses, readline"
  TERMUX_PKG_BUILD_DEPENDS="libtool"
 diff --git a/packages/gzip/build.sh b/packages/gzip/build.sh
-index 99206bc..8234e13 100644
+index 99206bc..9999c26 100644
 --- a/packages/gzip/build.sh
 +++ b/packages/gzip/build.sh
 @@ -3,7 +3,7 @@ TERMUX_PKG_DESCRIPTION="Standard GNU file compression utilities"
@@ -606,12 +606,12 @@ index 99206bc..8234e13 100644
  TERMUX_PKG_MAINTAINER="@termux"
  TERMUX_PKG_VERSION=1.15
 -TERMUX_PKG_SRCURL="https://mirrors.kernel.org/gnu/gzip/gzip-${TERMUX_PKG_VERSION}.tar.xz"
-+TERMUX_PKG_SRCURL="https://ftp.gnu.org/gnu/gzip/gzip-${TERMUX_PKG_VERSION}.tar.xz"
++TERMUX_PKG_SRCURL="https://GNU_MIRROR_PLACEHOLDER/gnu/gzip/gzip-${TERMUX_PKG_VERSION}.tar.xz"
  TERMUX_PKG_SHA256=9aa0cc780dec156b8282844833b342ab7cb08c25d2cd9a1869cdd0df31deff48
  TERMUX_PKG_ESSENTIAL=true
  TERMUX_PKG_EXTRA_CONFIGURE_ARGS="ac_cv_path_GREP=grep"
 diff --git a/packages/hello/build.sh b/packages/hello/build.sh
-index 0c7fb69..3898dc5 100644
+index 0c7fb69..e93fabd 100644
 --- a/packages/hello/build.sh
 +++ b/packages/hello/build.sh
 @@ -4,7 +4,7 @@ TERMUX_PKG_LICENSE="GPL-3.0"
@@ -619,12 +619,12 @@ index 0c7fb69..3898dc5 100644
  TERMUX_PKG_VERSION="2.12.3"
  TERMUX_PKG_REVISION=1
 -TERMUX_PKG_SRCURL="https://mirrors.kernel.org/gnu/hello/hello-${TERMUX_PKG_VERSION}.tar.gz"
-+TERMUX_PKG_SRCURL="https://ftp.gnu.org/gnu/hello/hello-${TERMUX_PKG_VERSION}.tar.gz"
++TERMUX_PKG_SRCURL="https://GNU_MIRROR_PLACEHOLDER/gnu/hello/hello-${TERMUX_PKG_VERSION}.tar.gz"
  TERMUX_PKG_SHA256=0d5f60154382fee10b114a1c34e785d8b1f492073ae2d3a6f7b147687b366aa0
  TERMUX_PKG_DEPENDS="libiconv"
  TERMUX_PKG_AUTO_UPDATE=true
 diff --git a/packages/help2man/build.sh b/packages/help2man/build.sh
-index 817a2dc..1d30090 100644
+index 817a2dc..2eaa675 100644
 --- a/packages/help2man/build.sh
 +++ b/packages/help2man/build.sh
 @@ -3,7 +3,7 @@ TERMUX_PKG_DESCRIPTION="Conversion tool to create man files"
@@ -632,12 +632,12 @@ index 817a2dc..1d30090 100644
  TERMUX_PKG_MAINTAINER="@termux"
  TERMUX_PKG_VERSION=1.49.3
 -TERMUX_PKG_SRCURL="http://mirrors.kernel.org/gnu/help2man/help2man-${TERMUX_PKG_VERSION}.tar.xz"
-+TERMUX_PKG_SRCURL="https://ftp.gnu.org/gnu/help2man/help2man-${TERMUX_PKG_VERSION}.tar.xz"
++TERMUX_PKG_SRCURL="https://GNU_MIRROR_PLACEHOLDER/gnu/help2man/help2man-${TERMUX_PKG_VERSION}.tar.xz"
  TERMUX_PKG_SHA256=4d7e4fdef2eca6afe07a2682151cea78781e0a4e8f9622142d9f70c083a2fd4f
  TERMUX_PKG_DEPENDS="perl"
  TERMUX_PKG_PLATFORM_INDEPENDENT=true
 diff --git a/packages/indent/build.sh b/packages/indent/build.sh
-index 2a265b8..0318da5 100644
+index 2a265b8..a47f431 100644
 --- a/packages/indent/build.sh
 +++ b/packages/indent/build.sh
 @@ -4,7 +4,7 @@ TERMUX_PKG_LICENSE="GPL-3.0"
@@ -645,12 +645,12 @@ index 2a265b8..0318da5 100644
  TERMUX_PKG_VERSION=2.2.13
  TERMUX_PKG_REVISION=1
 -TERMUX_PKG_SRCURL="https://mirrors.kernel.org/gnu/indent/indent-$TERMUX_PKG_VERSION.tar.xz"
-+TERMUX_PKG_SRCURL="https://ftp.gnu.org/gnu/indent/indent-$TERMUX_PKG_VERSION.tar.xz"
++TERMUX_PKG_SRCURL="https://GNU_MIRROR_PLACEHOLDER/gnu/indent/indent-$TERMUX_PKG_VERSION.tar.xz"
  TERMUX_PKG_SHA256=1b81ba4e9a006ca8e6eb5cbbe4cf4f75dfc1fc9301b459aa0d40393e85590a0b
  TERMUX_PKG_DEPENDS="libandroid-support"
  TERMUX_PKG_EXTRA_CONFIGURE_ARGS="ac_cv_func_setlocale=no"
 diff --git a/packages/inetutils/build.sh b/packages/inetutils/build.sh
-index 9dc2601..0dd1921 100644
+index 9dc2601..e1b970f 100644
 --- a/packages/inetutils/build.sh
 +++ b/packages/inetutils/build.sh
 @@ -4,7 +4,7 @@ TERMUX_PKG_LICENSE="GPL-3.0"
@@ -658,12 +658,12 @@ index 9dc2601..0dd1921 100644
  TERMUX_PKG_VERSION="2.8"
  TERMUX_PKG_REVISION=1
 -TERMUX_PKG_SRCURL="https://mirrors.kernel.org/gnu/inetutils/inetutils-${TERMUX_PKG_VERSION}.tar.gz"
-+TERMUX_PKG_SRCURL="https://ftp.gnu.org/gnu/inetutils/inetutils-${TERMUX_PKG_VERSION}.tar.gz"
++TERMUX_PKG_SRCURL="https://GNU_MIRROR_PLACEHOLDER/gnu/inetutils/inetutils-${TERMUX_PKG_VERSION}.tar.gz"
  TERMUX_PKG_SHA256=57b3cf4f77555992881e5ba2a09a63b05aa2c56342a60ed4305b5f45938390b5
  TERMUX_PKG_DEPENDS="readline"
  TERMUX_PKG_AUTO_UPDATE=true
 diff --git a/packages/libgmp/build.sh b/packages/libgmp/build.sh
-index 748c233..29eae3d 100644
+index 748c233..b47c5ff 100644
 --- a/packages/libgmp/build.sh
 +++ b/packages/libgmp/build.sh
 @@ -4,7 +4,7 @@ TERMUX_PKG_LICENSE="LGPL-3.0"
@@ -671,12 +671,12 @@ index 748c233..29eae3d 100644
  TERMUX_PKG_VERSION="6.3.0"
  TERMUX_PKG_REVISION=2
 -TERMUX_PKG_SRCURL="https://mirrors.kernel.org/gnu/gmp/gmp-${TERMUX_PKG_VERSION}.tar.xz"
-+TERMUX_PKG_SRCURL="https://ftp.gnu.org/gnu/gmp/gmp-${TERMUX_PKG_VERSION}.tar.xz"
++TERMUX_PKG_SRCURL="https://GNU_MIRROR_PLACEHOLDER/gnu/gmp/gmp-${TERMUX_PKG_VERSION}.tar.xz"
  TERMUX_PKG_SHA256=a3c2b80201b89e68616f4ad30bc66aee4927c3ce50e33929ca819d5c43538898
  TERMUX_PKG_DEPENDS="libc++"
  TERMUX_PKG_BREAKS="libgmp-dev"
 diff --git a/packages/libgsasl/build.sh b/packages/libgsasl/build.sh
-index 7a0550a..6209413 100644
+index 7a0550a..cc4f001 100644
 --- a/packages/libgsasl/build.sh
 +++ b/packages/libgsasl/build.sh
 @@ -3,7 +3,7 @@ TERMUX_PKG_DESCRIPTION="GNU SASL library"
@@ -684,12 +684,12 @@ index 7a0550a..6209413 100644
  TERMUX_PKG_MAINTAINER="@termux"
  TERMUX_PKG_VERSION="2.2.5"
 -TERMUX_PKG_SRCURL="https://mirrors.kernel.org/gnu/gsasl/gsasl-$TERMUX_PKG_VERSION.tar.gz"
-+TERMUX_PKG_SRCURL="https://ftp.gnu.org/gnu/gsasl/gsasl-$TERMUX_PKG_VERSION.tar.gz"
++TERMUX_PKG_SRCURL="https://GNU_MIRROR_PLACEHOLDER/gnu/gsasl/gsasl-$TERMUX_PKG_VERSION.tar.gz"
  TERMUX_PKG_SHA256=df945124890583b92d7d3b9703f2cfa9a7ee6c48118352a4009b5165f6216dbe
  TERMUX_PKG_AUTO_UPDATE=true
  TERMUX_PKG_DEPENDS="libidn"
 diff --git a/packages/libiconv/build.sh b/packages/libiconv/build.sh
-index d8c6302..3ab13c5 100644
+index d8c6302..0528d06 100644
 --- a/packages/libiconv/build.sh
 +++ b/packages/libiconv/build.sh
 @@ -3,7 +3,7 @@ TERMUX_PKG_DESCRIPTION="An implementation of iconv()"
@@ -697,12 +697,12 @@ index d8c6302..3ab13c5 100644
  TERMUX_PKG_MAINTAINER="@termux"
  TERMUX_PKG_VERSION="1.19.1"
 -TERMUX_PKG_SRCURL="https://mirrors.kernel.org/gnu/libiconv/libiconv-$TERMUX_PKG_VERSION.tar.gz"
-+TERMUX_PKG_SRCURL="https://ftp.gnu.org/gnu/libiconv/libiconv-$TERMUX_PKG_VERSION.tar.gz"
++TERMUX_PKG_SRCURL="https://GNU_MIRROR_PLACEHOLDER/gnu/libiconv/libiconv-$TERMUX_PKG_VERSION.tar.gz"
  TERMUX_PKG_SHA256=9a06844846d664d7122161700c10a64480d7c7bcead3091925a785b38c91edab
  TERMUX_PKG_BREAKS="libandroid-support (<= 24), libiconv-dev, libandroid-support-dev"
  TERMUX_PKG_REPLACES="libandroid-support (<= 24), libiconv-dev, libandroid-support-dev"
 diff --git a/packages/libidn/build.sh b/packages/libidn/build.sh
-index 41f2f91..17084b7 100644
+index 41f2f91..3f89f6e 100644
 --- a/packages/libidn/build.sh
 +++ b/packages/libidn/build.sh
 @@ -3,7 +3,7 @@ TERMUX_PKG_DESCRIPTION="GNU Libidn library, implementation of IETF IDN specifica
@@ -710,12 +710,12 @@ index 41f2f91..17084b7 100644
  TERMUX_PKG_MAINTAINER="@termux"
  TERMUX_PKG_VERSION="1.44"
 -TERMUX_PKG_SRCURL="https://mirrors.kernel.org/gnu/libidn/libidn-${TERMUX_PKG_VERSION}.tar.gz"
-+TERMUX_PKG_SRCURL="https://ftp.gnu.org/gnu/libidn/libidn-${TERMUX_PKG_VERSION}.tar.gz"
++TERMUX_PKG_SRCURL="https://GNU_MIRROR_PLACEHOLDER/gnu/libidn/libidn-${TERMUX_PKG_VERSION}.tar.gz"
  TERMUX_PKG_SHA256=499608bab3a65650a0ea52888c13a8deebe3f71408e319acd9ec52e02eb13959
  TERMUX_PKG_AUTO_UPDATE=true
  TERMUX_PKG_DEPENDS="libiconv"
 diff --git a/packages/libidn2/build.sh b/packages/libidn2/build.sh
-index 43a172a..f4975e1 100644
+index 43a172a..d236272 100644
 --- a/packages/libidn2/build.sh
 +++ b/packages/libidn2/build.sh
 @@ -4,7 +4,7 @@ TERMUX_PKG_LICENSE="LGPL-3.0, GPL-2.0, GPL-3.0"
@@ -723,12 +723,12 @@ index 43a172a..f4975e1 100644
  TERMUX_PKG_VERSION="2.3.8"
  TERMUX_PKG_REVISION=1
 -TERMUX_PKG_SRCURL="https://mirrors.kernel.org/gnu/libidn/libidn2-$TERMUX_PKG_VERSION.tar.gz"
-+TERMUX_PKG_SRCURL="https://ftp.gnu.org/gnu/libidn/libidn2-$TERMUX_PKG_VERSION.tar.gz"
++TERMUX_PKG_SRCURL="https://GNU_MIRROR_PLACEHOLDER/gnu/libidn/libidn2-$TERMUX_PKG_VERSION.tar.gz"
  TERMUX_PKG_SHA256=f557911bf6171621e1f72ff35f5b1825bb35b52ed45325dcdee931e5d3c0787a
  TERMUX_PKG_AUTO_UPDATE=true
  TERMUX_PKG_DEPENDS="libandroid-support, libiconv, libunistring"
 diff --git a/packages/liblightning/build.sh b/packages/liblightning/build.sh
-index 8c1da0b..6f9e044 100644
+index 8c1da0b..e6335a0 100644
 --- a/packages/liblightning/build.sh
 +++ b/packages/liblightning/build.sh
 @@ -4,7 +4,7 @@ TERMUX_PKG_LICENSE="GPL-3.0, LGPL-3.0"
@@ -736,12 +736,12 @@ index 8c1da0b..6f9e044 100644
  TERMUX_PKG_VERSION="2.2.3"
  TERMUX_PKG_REVISION=1
 -TERMUX_PKG_SRCURL="https://mirrors.kernel.org/gnu/lightning/lightning-${TERMUX_PKG_VERSION}.tar.gz"
-+TERMUX_PKG_SRCURL="https://ftp.gnu.org/gnu/lightning/lightning-${TERMUX_PKG_VERSION}.tar.gz"
++TERMUX_PKG_SRCURL="https://GNU_MIRROR_PLACEHOLDER/gnu/lightning/lightning-${TERMUX_PKG_VERSION}.tar.gz"
  TERMUX_PKG_SHA256=c045c7a33a00affbfeb11066fa502c03992e474a62ba95977aad06dbc14c6829
  TERMUX_PKG_AUTO_UPDATE=true
  TERMUX_PKG_DEPENDS="zlib"
 diff --git a/packages/libmicrohttpd/build.sh b/packages/libmicrohttpd/build.sh
-index 8b82461..7b816b8 100644
+index 8b82461..4177d38 100644
 --- a/packages/libmicrohttpd/build.sh
 +++ b/packages/libmicrohttpd/build.sh
 @@ -3,7 +3,7 @@ TERMUX_PKG_DESCRIPTION="A small C library that is supposed to make it easy to ru
@@ -749,12 +749,12 @@ index 8b82461..7b816b8 100644
  TERMUX_PKG_MAINTAINER="@termux"
  TERMUX_PKG_VERSION="1.0.11"
 -TERMUX_PKG_SRCURL="https://mirrors.kernel.org/gnu/libmicrohttpd/libmicrohttpd-$TERMUX_PKG_VERSION.tar.gz"
-+TERMUX_PKG_SRCURL="https://ftp.gnu.org/gnu/libmicrohttpd/libmicrohttpd-$TERMUX_PKG_VERSION.tar.gz"
++TERMUX_PKG_SRCURL="https://GNU_MIRROR_PLACEHOLDER/gnu/libmicrohttpd/libmicrohttpd-$TERMUX_PKG_VERSION.tar.gz"
  TERMUX_PKG_SHA256=f227a044b75688e449b58ddedf0582255cc562899ff69f173a8ef76439744b4e
  TERMUX_PKG_AUTO_UPDATE=true
  TERMUX_PKG_DEPENDS="libgnutls"
 diff --git a/packages/libmpc/build.sh b/packages/libmpc/build.sh
-index 56b1825..6f32222 100644
+index 56b1825..c9468c1 100644
 --- a/packages/libmpc/build.sh
 +++ b/packages/libmpc/build.sh
 @@ -3,7 +3,7 @@ TERMUX_PKG_DESCRIPTION="Library for the arithmetic of complex numbers with arbit
@@ -762,12 +762,12 @@ index 56b1825..6f32222 100644
  TERMUX_PKG_MAINTAINER="@termux"
  TERMUX_PKG_VERSION=1.4.1
 -TERMUX_PKG_SRCURL="https://mirrors.kernel.org/gnu/mpc/mpc-$TERMUX_PKG_VERSION.tar.xz"
-+TERMUX_PKG_SRCURL="https://ftp.gnu.org/gnu/mpc/mpc-$TERMUX_PKG_VERSION.tar.xz"
++TERMUX_PKG_SRCURL="https://GNU_MIRROR_PLACEHOLDER/gnu/mpc/mpc-$TERMUX_PKG_VERSION.tar.xz"
  TERMUX_PKG_SHA256=91204cd32f164bd3b7c992d4a6a8ce6519511aadab30f78b6982d0bf8d73e931
  TERMUX_PKG_DEPENDS="libgmp, libmpfr"
  TERMUX_PKG_BREAKS="libmpc-dev"
 diff --git a/packages/libmpfr/build.sh b/packages/libmpfr/build.sh
-index 29fdd5f..02bbf45 100644
+index 29fdd5f..98d9f2d 100644
 --- a/packages/libmpfr/build.sh
 +++ b/packages/libmpfr/build.sh
 @@ -4,7 +4,7 @@ TERMUX_PKG_LICENSE="LGPL-3.0"
@@ -775,12 +775,12 @@ index 29fdd5f..02bbf45 100644
  TERMUX_PKG_VERSION=4.2.2
  _MAIN_VERSION=${TERMUX_PKG_VERSION%-p*}
 -TERMUX_PKG_SRCURL="https://mirrors.kernel.org/gnu/mpfr/mpfr-${_MAIN_VERSION}.tar.xz"
-+TERMUX_PKG_SRCURL="https://ftp.gnu.org/gnu/mpfr/mpfr-${_MAIN_VERSION}.tar.xz"
++TERMUX_PKG_SRCURL="https://GNU_MIRROR_PLACEHOLDER/gnu/mpfr/mpfr-${_MAIN_VERSION}.tar.xz"
  TERMUX_PKG_SHA256=b67ba0383ef7e8a8563734e2e889ef5ec3c3b898a01d00fa0a6869ad81c6ce01
  TERMUX_PKG_AUTO_UPDATE=false
  TERMUX_PKG_DEPENDS="libgmp"
 diff --git a/packages/libnettle/build.sh b/packages/libnettle/build.sh
-index 516f6f4..78ed8ba 100644
+index 516f6f4..4bbe005 100644
 --- a/packages/libnettle/build.sh
 +++ b/packages/libnettle/build.sh
 @@ -3,7 +3,7 @@ TERMUX_PKG_DESCRIPTION="Cryptographic library that is designed to fit easily in
@@ -788,12 +788,12 @@ index 516f6f4..78ed8ba 100644
  TERMUX_PKG_MAINTAINER="@termux"
  TERMUX_PKG_VERSION="4.0+really3.10.2"
 -TERMUX_PKG_SRCURL="https://mirrors.kernel.org/gnu/nettle/nettle-${TERMUX_PKG_VERSION#*really}.tar.gz"
-+TERMUX_PKG_SRCURL="https://ftp.gnu.org/gnu/nettle/nettle-${TERMUX_PKG_VERSION#*really}.tar.gz"
++TERMUX_PKG_SRCURL="https://GNU_MIRROR_PLACEHOLDER/gnu/nettle/nettle-${TERMUX_PKG_VERSION#*really}.tar.gz"
  TERMUX_PKG_SHA256=fe9ff51cb1f2abb5e65a6b8c10a92da0ab5ab6eaf26e7fc2b675c45f1fb519b5
  TERMUX_PKG_AUTO_UPDATE=false
  TERMUX_PKG_DEPENDS="libgmp"
 diff --git a/packages/libsigsegv/build.sh b/packages/libsigsegv/build.sh
-index 9683088..ef1216c 100644
+index 9683088..4282a9e 100644
 --- a/packages/libsigsegv/build.sh
 +++ b/packages/libsigsegv/build.sh
 @@ -3,7 +3,7 @@ TERMUX_PKG_DESCRIPTION="GNU libsigsegv is a library for handling page faults in
@@ -801,12 +801,12 @@ index 9683088..ef1216c 100644
  TERMUX_PKG_MAINTAINER="@termux"
  TERMUX_PKG_VERSION="2.16"
 -TERMUX_PKG_SRCURL="https://mirrors.kernel.org/gnu/libsigsegv/libsigsegv-$TERMUX_PKG_VERSION.tar.gz"
-+TERMUX_PKG_SRCURL="https://ftp.gnu.org/gnu/libsigsegv/libsigsegv-$TERMUX_PKG_VERSION.tar.gz"
++TERMUX_PKG_SRCURL="https://GNU_MIRROR_PLACEHOLDER/gnu/libsigsegv/libsigsegv-$TERMUX_PKG_VERSION.tar.gz"
  TERMUX_PKG_SHA256=f8b2fac06c091fc29d6474733d118dc163ed7cd6be4783240d31ad7af11efa30
  TERMUX_PKG_EXTRA_CONFIGURE_ARGS="
  sv_cv_fault_posix=yes
 diff --git a/packages/libtasn1/build.sh b/packages/libtasn1/build.sh
-index d81eac5..942c3cc 100644
+index d81eac5..8a4d786 100644
 --- a/packages/libtasn1/build.sh
 +++ b/packages/libtasn1/build.sh
 @@ -3,7 +3,7 @@ TERMUX_PKG_DESCRIPTION="This is GNU Libtasn1, a small ASN.1 library"
@@ -814,12 +814,12 @@ index d81eac5..942c3cc 100644
  TERMUX_PKG_MAINTAINER="@termux"
  TERMUX_PKG_VERSION="4.21.0"
 -TERMUX_PKG_SRCURL="https://mirrors.kernel.org/gnu/libtasn1/libtasn1-${TERMUX_PKG_VERSION}.tar.gz"
-+TERMUX_PKG_SRCURL="https://ftp.gnu.org/gnu/libtasn1/libtasn1-${TERMUX_PKG_VERSION}.tar.gz"
++TERMUX_PKG_SRCURL="https://GNU_MIRROR_PLACEHOLDER/gnu/libtasn1/libtasn1-${TERMUX_PKG_VERSION}.tar.gz"
  TERMUX_PKG_SHA256=1d8a444a223cc5464240777346e125de51d8e6abf0b8bac742ac84609167dc87
  TERMUX_PKG_AUTO_UPDATE=true
  
 diff --git a/packages/libtool/build.sh b/packages/libtool/build.sh
-index d0ec22c..f72fa00 100644
+index d0ec22c..46776ba 100644
 --- a/packages/libtool/build.sh
 +++ b/packages/libtool/build.sh
 @@ -3,7 +3,7 @@ TERMUX_PKG_DESCRIPTION="Generic library support script hiding the complexity of
@@ -827,12 +827,12 @@ index d0ec22c..f72fa00 100644
  TERMUX_PKG_MAINTAINER="@termux"
  TERMUX_PKG_VERSION="2.6.2"
 -TERMUX_PKG_SRCURL="https://mirrors.kernel.org/gnu/libtool/libtool-${TERMUX_PKG_VERSION}.tar.gz"
-+TERMUX_PKG_SRCURL="https://ftp.gnu.org/gnu/libtool/libtool-${TERMUX_PKG_VERSION}.tar.gz"
++TERMUX_PKG_SRCURL="https://GNU_MIRROR_PLACEHOLDER/gnu/libtool/libtool-${TERMUX_PKG_VERSION}.tar.gz"
  TERMUX_PKG_SHA256=24adb3aa9ae035c70faba344af57d73215eb89281045af6c7ccd307751f8b0bf
  TERMUX_PKG_AUTO_UPDATE=true
  TERMUX_PKG_DEPENDS="bash, grep, sed, libltdl"
 diff --git a/packages/libunistring/build.sh b/packages/libunistring/build.sh
-index 42d8319..c6f5536 100644
+index 42d8319..18e3655 100644
 --- a/packages/libunistring/build.sh
 +++ b/packages/libunistring/build.sh
 @@ -3,7 +3,7 @@ TERMUX_PKG_DESCRIPTION="Library providing functions for manipulating Unicode str
@@ -840,12 +840,12 @@ index 42d8319..c6f5536 100644
  TERMUX_PKG_MAINTAINER="@termux"
  TERMUX_PKG_VERSION="1.5"
 -TERMUX_PKG_SRCURL="https://mirrors.kernel.org/gnu/libunistring/libunistring-${TERMUX_PKG_VERSION}.tar.xz"
-+TERMUX_PKG_SRCURL="https://ftp.gnu.org/gnu/libunistring/libunistring-${TERMUX_PKG_VERSION}.tar.xz"
++TERMUX_PKG_SRCURL="https://GNU_MIRROR_PLACEHOLDER/gnu/libunistring/libunistring-${TERMUX_PKG_VERSION}.tar.xz"
  TERMUX_PKG_SHA256=fe89007a8a414ae4790b816b86859e877d3ab135db3c37f06541ff7e85ac344b
  TERMUX_PKG_DEPENDS="libandroid-support, libiconv"
  TERMUX_PKG_BREAKS="libunistring-dev"
 diff --git a/packages/m4/build.sh b/packages/m4/build.sh
-index 3cbf894..44bdaae 100644
+index 3cbf894..49529cf 100644
 --- a/packages/m4/build.sh
 +++ b/packages/m4/build.sh
 @@ -3,7 +3,7 @@ TERMUX_PKG_DESCRIPTION="Traditional Unix macro processor"
@@ -853,12 +853,12 @@ index 3cbf894..44bdaae 100644
  TERMUX_PKG_MAINTAINER="@termux"
  TERMUX_PKG_VERSION=1.4.21
 -TERMUX_PKG_SRCURL="https://mirrors.kernel.org/gnu/m4/m4-${TERMUX_PKG_VERSION}.tar.xz"
-+TERMUX_PKG_SRCURL="https://ftp.gnu.org/gnu/m4/m4-${TERMUX_PKG_VERSION}.tar.xz"
++TERMUX_PKG_SRCURL="https://GNU_MIRROR_PLACEHOLDER/gnu/m4/m4-${TERMUX_PKG_VERSION}.tar.xz"
  TERMUX_PKG_SHA256=f25c6ab51548a73a75558742fb031e0625d6485fe5f9155949d6486a2408ab66
  TERMUX_PKG_BUILD_DEPENDS="libandroid-spawn"
  TERMUX_PKG_GROUPS="base-devel"
 diff --git a/packages/mailutils/build.sh b/packages/mailutils/build.sh
-index 6fa4b77..ed1fbfa 100644
+index 6fa4b77..f638a66 100644
 --- a/packages/mailutils/build.sh
 +++ b/packages/mailutils/build.sh
 @@ -3,7 +3,7 @@ TERMUX_PKG_DESCRIPTION="Mailutils is a swiss army knife of electronic mail handl
@@ -866,12 +866,12 @@ index 6fa4b77..ed1fbfa 100644
  TERMUX_PKG_MAINTAINER="@termux"
  TERMUX_PKG_VERSION="3.21"
 -TERMUX_PKG_SRCURL="https://mirrors.kernel.org/gnu/mailutils/mailutils-$TERMUX_PKG_VERSION.tar.xz"
-+TERMUX_PKG_SRCURL="https://ftp.gnu.org/gnu/mailutils/mailutils-$TERMUX_PKG_VERSION.tar.xz"
++TERMUX_PKG_SRCURL="https://GNU_MIRROR_PLACEHOLDER/gnu/mailutils/mailutils-$TERMUX_PKG_VERSION.tar.xz"
  TERMUX_PKG_SHA256=e47c1edc699b8d6675fdbc77db3a84ae837f18e1f2094fe29d48bb58a97ef5e9
  TERMUX_PKG_AUTO_UPDATE=true
  TERMUX_PKG_DEPENDS="gdbm, libandroid-glob, libcrypt, libiconv, libltdl, libunistring, ncurses, readline"
 diff --git a/packages/make-guile/build.sh b/packages/make-guile/build.sh
-index ce0ae2c..d47b606 100644
+index ce0ae2c..c22c819 100644
 --- a/packages/make-guile/build.sh
 +++ b/packages/make-guile/build.sh
 @@ -5,7 +5,7 @@ TERMUX_PKG_MAINTAINER="@termux"
@@ -879,12 +879,12 @@ index ce0ae2c..d47b606 100644
  TERMUX_PKG_VERSION=4.4.1
  TERMUX_PKG_REVISION=2
 -TERMUX_PKG_SRCURL="https://mirrors.kernel.org/gnu/make/make-${TERMUX_PKG_VERSION}.tar.gz"
-+TERMUX_PKG_SRCURL="https://ftp.gnu.org/gnu/make/make-${TERMUX_PKG_VERSION}.tar.gz"
++TERMUX_PKG_SRCURL="https://GNU_MIRROR_PLACEHOLDER/gnu/make/make-${TERMUX_PKG_VERSION}.tar.gz"
  TERMUX_PKG_SHA256=dd16fb1d67bfab79a72f5e8390735c49e3e8e70b4945a15ab1f81ddb78658fb3
  TERMUX_PKG_DEPENDS="guile"
  TERMUX_PKG_BREAKS="make-dev"
 diff --git a/packages/make/build.sh b/packages/make/build.sh
-index 0b75642..8ff9dfb 100644
+index 0b75642..7b87bfb 100644
 --- a/packages/make/build.sh
 +++ b/packages/make/build.sh
 @@ -5,7 +5,7 @@ TERMUX_PKG_MAINTAINER="@termux"
@@ -892,12 +892,12 @@ index 0b75642..8ff9dfb 100644
  TERMUX_PKG_VERSION=4.4.1
  TERMUX_PKG_REVISION=1
 -TERMUX_PKG_SRCURL="https://mirrors.kernel.org/gnu/make/make-${TERMUX_PKG_VERSION}.tar.gz"
-+TERMUX_PKG_SRCURL="https://ftp.gnu.org/gnu/make/make-${TERMUX_PKG_VERSION}.tar.gz"
++TERMUX_PKG_SRCURL="https://GNU_MIRROR_PLACEHOLDER/gnu/make/make-${TERMUX_PKG_VERSION}.tar.gz"
  TERMUX_PKG_SHA256=dd16fb1d67bfab79a72f5e8390735c49e3e8e70b4945a15ab1f81ddb78658fb3
  TERMUX_PKG_BREAKS="make-dev"
  TERMUX_PKG_REPLACES="make-dev"
 diff --git a/packages/mtools/build.sh b/packages/mtools/build.sh
-index abfe366..9689e3b 100644
+index abfe366..9261537 100644
 --- a/packages/mtools/build.sh
 +++ b/packages/mtools/build.sh
 @@ -3,7 +3,7 @@ TERMUX_PKG_DESCRIPTION="Tool for manipulating FAT images"
@@ -905,12 +905,12 @@ index abfe366..9689e3b 100644
  TERMUX_PKG_MAINTAINER="@termux"
  TERMUX_PKG_VERSION="4.0.50"
 -TERMUX_PKG_SRCURL="https://mirrors.kernel.org/gnu/mtools/mtools-${TERMUX_PKG_VERSION}.tar.lz"
-+TERMUX_PKG_SRCURL="https://ftp.gnu.org/gnu/mtools/mtools-${TERMUX_PKG_VERSION}.tar.lz"
++TERMUX_PKG_SRCURL="https://GNU_MIRROR_PLACEHOLDER/gnu/mtools/mtools-${TERMUX_PKG_VERSION}.tar.lz"
  TERMUX_PKG_SHA256=6adccaf371081efb6cf2fe687c88746c0978bafeb9deed5c2b03992704a1a6ab
  TERMUX_PKG_AUTO_UPDATE=true
  TERMUX_PKG_DEPENDS="libandroid-support, libiconv"
 diff --git a/packages/notmuch/build.sh b/packages/notmuch/build.sh
-index 91cd0d0..3871751 100644
+index 91cd0d0..857d02b 100644
 --- a/packages/notmuch/build.sh
 +++ b/packages/notmuch/build.sh
 @@ -20,7 +20,7 @@ termux_step_host_build() {
@@ -918,12 +918,12 @@ index 91cd0d0..3871751 100644
  	fi
  
 -	EMACS_SRCURL=https://mirrors.kernel.org/gnu/emacs/emacs-30.2.tar.xz
-+	EMACS_SRCURL=https://ftp.gnu.org/gnu/emacs/emacs-30.2.tar.xz
++	EMACS_SRCURL=https://GNU_MIRROR_PLACEHOLDER/gnu/emacs/emacs-30.2.tar.xz
  	EMACS_SHA256=b3f36f18a6dd2715713370166257de2fae01f9d38cfe878ced9b1e6ded5befd9
  	EMACS_ARCHIVE="${TERMUX_PKG_CACHEDIR}/EMACS.tar.xz"
  	EMACS_WORKDIR="${TERMUX_PKG_TMPDIR}/EMACS"
 diff --git a/packages/ocrad/build.sh b/packages/ocrad/build.sh
-index dde54c2..8bc5259 100644
+index dde54c2..6d8fb66 100644
 --- a/packages/ocrad/build.sh
 +++ b/packages/ocrad/build.sh
 @@ -4,7 +4,7 @@ TERMUX_PKG_LICENSE="GPL-2.0"
@@ -931,12 +931,12 @@ index dde54c2..8bc5259 100644
  TERMUX_PKG_VERSION="0.29"
  TERMUX_PKG_REVISION=1
 -TERMUX_PKG_SRCURL="https://mirrors.kernel.org/gnu/ocrad/ocrad-${TERMUX_PKG_VERSION}.tar.lz"
-+TERMUX_PKG_SRCURL="https://ftp.gnu.org/gnu/ocrad/ocrad-${TERMUX_PKG_VERSION}.tar.lz"
++TERMUX_PKG_SRCURL="https://GNU_MIRROR_PLACEHOLDER/gnu/ocrad/ocrad-${TERMUX_PKG_VERSION}.tar.lz"
  TERMUX_PKG_SHA256=11200cc6b0b7ba16884a72dccb58ef694f7aa26cd2b2041e555580f064d2d9e9
  TERMUX_PKG_AUTO_UPDATE=true
  TERMUX_PKG_DEPENDS="libc++, libpng"
 diff --git a/packages/oleo/build.sh b/packages/oleo/build.sh
-index bdc6fd9..a28e70a 100644
+index bdc6fd9..473e430 100644
 --- a/packages/oleo/build.sh
 +++ b/packages/oleo/build.sh
 @@ -4,7 +4,7 @@ TERMUX_PKG_LICENSE="GPL-2.0"
@@ -944,7 +944,7 @@ index bdc6fd9..a28e70a 100644
  TERMUX_PKG_VERSION="1.99.16"
  TERMUX_PKG_REVISION=10
 -TERMUX_PKG_SRCURL="https://mirrors.kernel.org/gnu/oleo/oleo-$TERMUX_PKG_VERSION.tar.gz"
-+TERMUX_PKG_SRCURL="https://ftp.gnu.org/gnu/oleo/oleo-$TERMUX_PKG_VERSION.tar.gz"
++TERMUX_PKG_SRCURL="https://GNU_MIRROR_PLACEHOLDER/gnu/oleo/oleo-$TERMUX_PKG_VERSION.tar.gz"
  TERMUX_PKG_SHA256=6598df85d06ff2534ec08ed0657508f17dbbc58dd02d419160989de7c487bc86
  TERMUX_PKG_DEPENDS="ncurses"
  TERMUX_PKG_EXTRA_CONFIGURE_ARGS="--without-x --infodir=$TERMUX_PREFIX/share/info"
@@ -962,7 +962,7 @@ index a875913..7c1b74e 100644
  	if [ -S "$1" ]; then
  		unlink "$1"
 diff --git a/packages/parallel/build.sh b/packages/parallel/build.sh
-index e663e87..825a9da 100644
+index e663e87..eca78d1 100644
 --- a/packages/parallel/build.sh
 +++ b/packages/parallel/build.sh
 @@ -3,7 +3,7 @@ TERMUX_PKG_DESCRIPTION="GNU Parallel is a shell tool for executing jobs in paral
@@ -970,7 +970,7 @@ index e663e87..825a9da 100644
  TERMUX_PKG_MAINTAINER="@termux"
  TERMUX_PKG_VERSION="20261122"
 -TERMUX_PKG_SRCURL="https://mirrors.kernel.org/gnu/parallel/parallel-${TERMUX_PKG_VERSION}.tar.bz2"
-+TERMUX_PKG_SRCURL="https://ftp.gnu.org/gnu/parallel/parallel-${TERMUX_PKG_VERSION}.tar.bz2"
++TERMUX_PKG_SRCURL="https://GNU_MIRROR_PLACEHOLDER/gnu/parallel/parallel-${TERMUX_PKG_VERSION}.tar.bz2"
  TERMUX_PKG_SHA256=95d3f68a482561c68fbc1a136b7e10098b7068493451b53380b322388403aa6f
  TERMUX_PKG_DEPENDS="perl"
  TERMUX_PKG_PLATFORM_INDEPENDENT=true
@@ -979,12 +979,12 @@ index e663e87..825a9da 100644
  termux_pkg_auto_update() {
  	local e=0
 -	local api_url="https://mirrors.kernel.org/gnu/parallel"
-+	local api_url="https://ftp.gnu.org/gnu/parallel"
++	local api_url="https://GNU_MIRROR_PLACEHOLDER/gnu/parallel"
  	local api_url_r=$(curl -s "${api_url}/")
  	local r1=$(echo "${api_url_r}" | sed -nE 's|<.*>parallel-(.*).tar.bz2<.*>.*|\1|p')
  	local latest_version=$(echo "${r1}" | sed -nE 's|([0-9]+)|\1|p' | tail -n1)
 diff --git a/packages/parted/build.sh b/packages/parted/build.sh
-index 4500098..e242387 100644
+index 4500098..4b8a9b0 100644
 --- a/packages/parted/build.sh
 +++ b/packages/parted/build.sh
 @@ -3,7 +3,7 @@ TERMUX_PKG_DESCRIPTION="Versatile partition editor"
@@ -992,12 +992,12 @@ index 4500098..e242387 100644
  TERMUX_PKG_MAINTAINER="@termux"
  TERMUX_PKG_VERSION="3.8"
 -TERMUX_PKG_SRCURL="https://mirrors.kernel.org/gnu/parted/parted-${TERMUX_PKG_VERSION}.tar.xz"
-+TERMUX_PKG_SRCURL="https://ftp.gnu.org/gnu/parted/parted-${TERMUX_PKG_VERSION}.tar.xz"
++TERMUX_PKG_SRCURL="https://GNU_MIRROR_PLACEHOLDER/gnu/parted/parted-${TERMUX_PKG_VERSION}.tar.xz"
  TERMUX_PKG_SHA256=a2b7811f47b0ddb1f7b1d0aa456f7c1270da70708ce231c2fe054c7199eafa63
  TERMUX_PKG_DEPENDS="libblkid, libiconv, libuuid, ncurses, readline"
  TERMUX_PKG_AUTO_UPDATE=true
 diff --git a/packages/patch/build.sh b/packages/patch/build.sh
-index 70b19c9..cd26afb 100644
+index 70b19c9..30b34c3 100644
 --- a/packages/patch/build.sh
 +++ b/packages/patch/build.sh
 @@ -3,7 +3,7 @@ TERMUX_PKG_DESCRIPTION="GNU patch which applies diff files to create patched fil
@@ -1005,12 +1005,12 @@ index 70b19c9..cd26afb 100644
  TERMUX_PKG_MAINTAINER="@termux"
  TERMUX_PKG_VERSION="2.8.1"
 -TERMUX_PKG_SRCURL="https://mirrors.kernel.org/gnu/patch/patch-${TERMUX_PKG_VERSION}.tar.xz"
-+TERMUX_PKG_SRCURL="https://ftp.gnu.org/gnu/patch/patch-${TERMUX_PKG_VERSION}.tar.xz"
++TERMUX_PKG_SRCURL="https://GNU_MIRROR_PLACEHOLDER/gnu/patch/patch-${TERMUX_PKG_VERSION}.tar.xz"
  TERMUX_PKG_SHA256=3240c7959c5347c8ed347e3c4201c0337bf4240d5cf09d68889e58eeaba30e17
  TERMUX_PKG_AUTO_UPDATE=true
  TERMUX_PKG_EXTRA_CONFIGURE_ARGS="--disable-xattr ac_cv_path_ED=$TERMUX_PREFIX/bin/ed"
 diff --git a/packages/poke/build.sh b/packages/poke/build.sh
-index f7fba42..eeec66b 100644
+index f7fba42..030fbd5 100644
 --- a/packages/poke/build.sh
 +++ b/packages/poke/build.sh
 @@ -3,7 +3,7 @@ TERMUX_PKG_DESCRIPTION="Interactive, extensible editor for binary data."
@@ -1018,12 +1018,12 @@ index f7fba42..eeec66b 100644
  TERMUX_PKG_MAINTAINER="@termux"
  TERMUX_PKG_VERSION="5.0"
 -TERMUX_PKG_SRCURL="https://mirrors.kernel.org/gnu/poke/poke-${TERMUX_PKG_VERSION}.tar.gz"
-+TERMUX_PKG_SRCURL="https://ftp.gnu.org/gnu/poke/poke-${TERMUX_PKG_VERSION}.tar.gz"
++TERMUX_PKG_SRCURL="https://GNU_MIRROR_PLACEHOLDER/gnu/poke/poke-${TERMUX_PKG_VERSION}.tar.gz"
  TERMUX_PKG_SHA256=6873d59abe821c8111b88623ea7ad9e090892fa95c75562606dd88374e2f5b8f
  TERMUX_PKG_AUTO_UPDATE=true
  TERMUX_PKG_DEPENDS="gettext, libgc, ncurses, readline"
 diff --git a/packages/rcs/build.sh b/packages/rcs/build.sh
-index c355d75..36f9a58 100644
+index c355d75..0681ffc 100644
 --- a/packages/rcs/build.sh
 +++ b/packages/rcs/build.sh
 @@ -4,7 +4,7 @@ TERMUX_PKG_LICENSE="GPL-3.0"
@@ -1031,12 +1031,12 @@ index c355d75..36f9a58 100644
  TERMUX_PKG_VERSION=5.10.1
  TERMUX_PKG_REVISION=1
 -TERMUX_PKG_SRCURL="https://mirrors.kernel.org/gnu/rcs/rcs-${TERMUX_PKG_VERSION}.tar.lz"
-+TERMUX_PKG_SRCURL="https://ftp.gnu.org/gnu/rcs/rcs-${TERMUX_PKG_VERSION}.tar.lz"
++TERMUX_PKG_SRCURL="https://GNU_MIRROR_PLACEHOLDER/gnu/rcs/rcs-${TERMUX_PKG_VERSION}.tar.lz"
  TERMUX_PKG_SHA256=43ddfe10724a8b85e2468f6403b6000737186f01e60e0bd62fde69d842234cc5
  TERMUX_PKG_DEPENDS="diffutils"
  TERMUX_PKG_BUILD_IN_SRC=true
 diff --git a/packages/readline/build.sh b/packages/readline/build.sh
-index a215da9..22bfc56 100644
+index a215da9..5b3e158 100644
 --- a/packages/readline/build.sh
 +++ b/packages/readline/build.sh
 @@ -6,7 +6,7 @@ TERMUX_PKG_DEPENDS="libandroid-support, ncurses"
@@ -1044,7 +1044,7 @@ index a215da9..22bfc56 100644
  TERMUX_PKG_REPLACES="readline-dev"
  TERMUX_PKG_VERSION=8.3.6
 -TERMUX_PKG_SRCURL="https://mirrors.kernel.org/gnu/readline/readline-${TERMUX_PKG_VERSION%.*}.tar.gz"
-+TERMUX_PKG_SRCURL="https://ftp.gnu.org/gnu/readline/readline-${TERMUX_PKG_VERSION%.*}.tar.gz"
++TERMUX_PKG_SRCURL="https://GNU_MIRROR_PLACEHOLDER/gnu/readline/readline-${TERMUX_PKG_VERSION%.*}.tar.gz"
  TERMUX_PKG_SHA256=fe5383204467828cd495ee8d1d3c037a7eba1389c22bc6a041f627976f9061cc
  TERMUX_PKG_EXTRA_CONFIGURE_ARGS="--with-curses --enable-multibyte bash_cv_wcwidth_broken=no"
  TERMUX_PKG_EXTRA_MAKE_ARGS="SHLIB_LIBS=-lncursesw"
@@ -1053,12 +1053,12 @@ index a215da9..22bfc56 100644
  		PATCHFILE=$TERMUX_PKG_CACHEDIR/readline_patch_${PATCH_NUM}.patch
  		termux_download \
 -			"https://mirrors.kernel.org/gnu/readline/readline-${_MAIN_VERSION}-patches/readline${_MAIN_VERSION/./}-$PATCH_NUM" \
-+			"https://ftp.gnu.org/gnu/readline/readline-${_MAIN_VERSION}-patches/readline${_MAIN_VERSION/./}-$PATCH_NUM" \
++			"https://GNU_MIRROR_PLACEHOLDER/gnu/readline/readline-${_MAIN_VERSION}-patches/readline${_MAIN_VERSION/./}-$PATCH_NUM" \
  			"$PATCHFILE" \
  			"${PATCH_CHECKSUMS[$PATCH_NUM]}"
  		patch -p0 -i "$PATCHFILE"
 diff --git a/packages/recutils/build.sh b/packages/recutils/build.sh
-index 7301088..4b221b4 100644
+index 7301088..bb77c39 100644
 --- a/packages/recutils/build.sh
 +++ b/packages/recutils/build.sh
 @@ -4,7 +4,7 @@ TERMUX_PKG_LICENSE="GPL-3.0"
@@ -1066,12 +1066,12 @@ index 7301088..4b221b4 100644
  TERMUX_PKG_VERSION=1.9
  TERMUX_PKG_REVISION=1
 -TERMUX_PKG_SRCURL="https://mirrors.kernel.org/gnu/recutils/recutils-${TERMUX_PKG_VERSION}.tar.gz"
-+TERMUX_PKG_SRCURL="https://ftp.gnu.org/gnu/recutils/recutils-${TERMUX_PKG_VERSION}.tar.gz"
++TERMUX_PKG_SRCURL="https://GNU_MIRROR_PLACEHOLDER/gnu/recutils/recutils-${TERMUX_PKG_VERSION}.tar.gz"
  TERMUX_PKG_SHA256=6301592b0020c14b456757ef5d434d49f6027b8e5f3a499d13362f205c486e0e
  # Prevent libandroid-spawn from being picked up
  TERMUX_PKG_EXTRA_CONFIGURE_ARGS="ac_cv_header_spawn_h=no"
 diff --git a/packages/screen/build.sh b/packages/screen/build.sh
-index 5e9f086..7881078 100644
+index 5e9f086..6f150a3 100644
 --- a/packages/screen/build.sh
 +++ b/packages/screen/build.sh
 @@ -3,7 +3,7 @@ TERMUX_PKG_DESCRIPTION="Terminal multiplexer with VT100/ANSI terminal emulation"
@@ -1079,7 +1079,7 @@ index 5e9f086..7881078 100644
  TERMUX_PKG_MAINTAINER="@termux"
  TERMUX_PKG_VERSION="5.0.3"
 -TERMUX_PKG_SRCURL="https://mirrors.kernel.org/gnu/screen/screen-${TERMUX_PKG_VERSION}.tar.gz"
-+TERMUX_PKG_SRCURL="https://ftp.gnu.org/gnu/screen/screen-${TERMUX_PKG_VERSION}.tar.gz"
++TERMUX_PKG_SRCURL="https://GNU_MIRROR_PLACEHOLDER/gnu/screen/screen-${TERMUX_PKG_VERSION}.tar.gz"
  TERMUX_PKG_SHA256=941c98ffecdca4bff4bbd1cd6f08fbd18967353affc46521040a999dafbd39a2
  # libandroid-support is necessary as screen uses `wcwidth`, see #22688
  TERMUX_PKG_DEPENDS="libandroid-support, ncurses, termux-auth"
@@ -1089,13 +1089,13 @@ index 5e9f086..7881078 100644
  termux_pkg_auto_update() {
 -	read -r latest < <(curl -fsSL --retry 3 --retry-all-errors "https://mirrors.kernel.org/gnu/screen" | sed -rn 's/.*screen-([0-9]+(\.[0-9]+)*).*/\1/p' | sort -Vr);
 -	[[ -n "${latest}" ]] || termux_error_exit "Unable to get the latest version from https://mirrors.kernel.org/gnu/screen"
-+	read -r latest < <(curl -fsSL --retry 3 --retry-all-errors "https://ftp.gnu.org/gnu/screen" | sed -rn 's/.*screen-([0-9]+(\.[0-9]+)*).*/\1/p' | sort -Vr);
-+	[[ -n "${latest}" ]] || termux_error_exit "Unable to get the latest version from https://ftp.gnu.org/gnu/screen"
++	read -r latest < <(curl -fsSL --retry 3 --retry-all-errors "https://GNU_MIRROR_PLACEHOLDER/gnu/screen" | sed -rn 's/.*screen-([0-9]+(\.[0-9]+)*).*/\1/p' | sort -Vr);
++	[[ -n "${latest}" ]] || termux_error_exit "Unable to get the latest version from https://GNU_MIRROR_PLACEHOLDER/gnu/screen"
  	termux_pkg_upgrade_version "${latest}"
  }
  
 diff --git a/packages/sed/build.sh b/packages/sed/build.sh
-index bc3852b..cad6b50 100644
+index bc3852b..26da456 100644
 --- a/packages/sed/build.sh
 +++ b/packages/sed/build.sh
 @@ -3,7 +3,7 @@ TERMUX_PKG_DESCRIPTION="GNU stream editor for filtering/transforming text"
@@ -1103,12 +1103,12 @@ index bc3852b..cad6b50 100644
  TERMUX_PKG_MAINTAINER="@termux"
  TERMUX_PKG_VERSION=4.10
 -TERMUX_PKG_SRCURL="https://mirrors.kernel.org/gnu/sed/sed-${TERMUX_PKG_VERSION}.tar.xz"
-+TERMUX_PKG_SRCURL="https://ftp.gnu.org/gnu/sed/sed-${TERMUX_PKG_VERSION}.tar.xz"
++TERMUX_PKG_SRCURL="https://GNU_MIRROR_PLACEHOLDER/gnu/sed/sed-${TERMUX_PKG_VERSION}.tar.xz"
  TERMUX_PKG_SHA256=b8e72182b2ec96a3574e2998c47b7aaa64cc20ce000d8e9ac313cc07cecf28c7
  TERMUX_PKG_ESSENTIAL=true
  TERMUX_PKG_BUILD_IN_SRC=true
 diff --git a/packages/sharutils/build.sh b/packages/sharutils/build.sh
-index 1c1255d..f2f8da1 100644
+index 1c1255d..ced672c 100644
 --- a/packages/sharutils/build.sh
 +++ b/packages/sharutils/build.sh
 @@ -4,7 +4,7 @@ TERMUX_PKG_LICENSE="GPL-3.0"
@@ -1116,12 +1116,12 @@ index 1c1255d..f2f8da1 100644
  TERMUX_PKG_VERSION=4.15.2
  TERMUX_PKG_REVISION=4
 -TERMUX_PKG_SRCURL="https://mirrors.kernel.org/gnu/sharutils/sharutils-${TERMUX_PKG_VERSION}.tar.xz"
-+TERMUX_PKG_SRCURL="https://ftp.gnu.org/gnu/sharutils/sharutils-${TERMUX_PKG_VERSION}.tar.xz"
++TERMUX_PKG_SRCURL="https://GNU_MIRROR_PLACEHOLDER/gnu/sharutils/sharutils-${TERMUX_PKG_VERSION}.tar.xz"
  TERMUX_PKG_SHA256=2b05cff7de5d7b646dc1669bc36c35fdac02ac6ae4b6c19cb3340d87ec553a9a
  TERMUX_PKG_DEPENDS="libandroid-support"
  TERMUX_PKG_EXTRA_CONFIGURE_ARGS="
 diff --git a/packages/shtool/build.sh b/packages/shtool/build.sh
-index 28e368d..91a8866 100644
+index 28e368d..c7f0954 100644
 --- a/packages/shtool/build.sh
 +++ b/packages/shtool/build.sh
 @@ -4,7 +4,7 @@ TERMUX_PKG_LICENSE="GPL-2.0"
@@ -1129,12 +1129,12 @@ index 28e368d..91a8866 100644
  TERMUX_PKG_VERSION=2.0.8
  TERMUX_PKG_REVISION=10
 -TERMUX_PKG_SRCURL="http://mirrors.kernel.org/gnu/shtool/shtool-$TERMUX_PKG_VERSION.tar.gz"
-+TERMUX_PKG_SRCURL="https://ftp.gnu.org/gnu/shtool/shtool-$TERMUX_PKG_VERSION.tar.gz"
++TERMUX_PKG_SRCURL="https://GNU_MIRROR_PLACEHOLDER/gnu/shtool/shtool-$TERMUX_PKG_VERSION.tar.gz"
  TERMUX_PKG_SHA256=1298a549416d12af239e9f4e787e6e6509210afb49d5cf28eb6ec4015046ae19
  TERMUX_PKG_PLATFORM_INDEPENDENT=true
  TERMUX_PKG_DEPENDS="perl"
 diff --git a/packages/stow/build.sh b/packages/stow/build.sh
-index 23ae243..b36038d 100644
+index 23ae243..288b3e7 100644
 --- a/packages/stow/build.sh
 +++ b/packages/stow/build.sh
 @@ -3,7 +3,7 @@ TERMUX_PKG_DESCRIPTION="Tool for managing the installation of multiple software
@@ -1142,12 +1142,12 @@ index 23ae243..b36038d 100644
  TERMUX_PKG_MAINTAINER="@termux"
  TERMUX_PKG_VERSION="2.4.1"
 -TERMUX_PKG_SRCURL="https://mirrors.kernel.org/gnu/stow/stow-${TERMUX_PKG_VERSION}.tar.gz"
-+TERMUX_PKG_SRCURL="https://ftp.gnu.org/gnu/stow/stow-${TERMUX_PKG_VERSION}.tar.gz"
++TERMUX_PKG_SRCURL="https://GNU_MIRROR_PLACEHOLDER/gnu/stow/stow-${TERMUX_PKG_VERSION}.tar.gz"
  TERMUX_PKG_SHA256=2a671e75fc207303bfe86a9a7223169c7669df0a8108ebdf1a7fe8cd2b88780b
  TERMUX_PKG_AUTO_UPDATE=true
  TERMUX_PKG_DEPENDS="perl"
 diff --git a/packages/tar/build.sh b/packages/tar/build.sh
-index 400bcdd..c58ce1c 100644
+index 400bcdd..acc5a83 100644
 --- a/packages/tar/build.sh
 +++ b/packages/tar/build.sh
 @@ -4,7 +4,7 @@ TERMUX_PKG_LICENSE="GPL-3.0"
@@ -1155,7 +1155,7 @@ index 400bcdd..c58ce1c 100644
  TERMUX_PKG_VERSION="1.35"
  TERMUX_PKG_REVISION=3
 -TERMUX_PKG_SRCURL="https://mirrors.kernel.org/gnu/tar/tar-${TERMUX_PKG_VERSION}.tar.xz"
-+TERMUX_PKG_SRCURL="https://ftp.gnu.org/gnu/tar/tar-${TERMUX_PKG_VERSION}.tar.xz"
++TERMUX_PKG_SRCURL="https://GNU_MIRROR_PLACEHOLDER/gnu/tar/tar-${TERMUX_PKG_VERSION}.tar.xz"
  TERMUX_PKG_SHA256=4d62ff37342ec7aed748535323930c7cf94acf71c3591882b26a7ea50f3edc16
  TERMUX_PKG_DEPENDS="libacl, libandroid-glob, libandroid-selinux, libiconv"
  TERMUX_PKG_ESSENTIAL=true
@@ -1176,7 +1176,7 @@ index 730eaad..2aed6ad 100644
  	for GPG_DIR in "$TERMUX_PREFIX/etc/apt/trusted.gpg.d" "$TERMUX_PREFIX/share/pacman/keyrings"; do
  		mkdir -p "$GPG_DIR"
 diff --git a/packages/teseq/build.sh b/packages/teseq/build.sh
-index 977adc4..56874b5 100644
+index 977adc4..4bc591b 100644
 --- a/packages/teseq/build.sh
 +++ b/packages/teseq/build.sh
 @@ -4,6 +4,6 @@ TERMUX_PKG_LICENSE="GPL-3.0"
@@ -1184,11 +1184,11 @@ index 977adc4..56874b5 100644
  TERMUX_PKG_VERSION=1.1.1
  TERMUX_PKG_REVISION=2
 -TERMUX_PKG_SRCURL="https://mirrors.kernel.org/gnu/teseq/teseq-${TERMUX_PKG_VERSION}.tar.xz"
-+TERMUX_PKG_SRCURL="https://ftp.gnu.org/gnu/teseq/teseq-${TERMUX_PKG_VERSION}.tar.xz"
++TERMUX_PKG_SRCURL="https://GNU_MIRROR_PLACEHOLDER/gnu/teseq/teseq-${TERMUX_PKG_VERSION}.tar.xz"
  TERMUX_PKG_SHA256=230d2b4a587542284c415b33557a27774f5ad1580ed9db272bcd1e2034ea0589
  TERMUX_PKG_EXTRA_CONFIGURE_ARGS="teseq_cv_vsnprintf_works=yes"
 diff --git a/packages/texinfo/build.sh b/packages/texinfo/build.sh
-index 31a1e61..b843504 100644
+index 31a1e61..77b19f9 100644
 --- a/packages/texinfo/build.sh
 +++ b/packages/texinfo/build.sh
 @@ -6,7 +6,7 @@ TERMUX_PKG_VERSION="7.3"
@@ -1196,12 +1196,12 @@ index 31a1e61..b843504 100644
  _DEBIAN_REVISION="-1"
  TERMUX_PKG_SRCURL=(
 -	"https://mirrors.kernel.org/gnu/texinfo/texinfo-${TERMUX_PKG_VERSION}.tar.xz"
-+	"https://ftp.gnu.org/gnu/texinfo/texinfo-${TERMUX_PKG_VERSION}.tar.xz"
++	"https://GNU_MIRROR_PLACEHOLDER/gnu/texinfo/texinfo-${TERMUX_PKG_VERSION}.tar.xz"
  	"https://salsa.debian.org/tex-team/texinfo/-/archive/debian/${TERMUX_PKG_VERSION}${_DEBIAN_REVISION}/texinfo-debian-${TERMUX_PKG_VERSION}${_DEBIAN_REVISION}.tar.gz"
  )
  TERMUX_PKG_SHA256=(
 diff --git a/packages/time/build.sh b/packages/time/build.sh
-index 7f0740c..65cb3c2 100644
+index 7f0740c..0d4cd24 100644
 --- a/packages/time/build.sh
 +++ b/packages/time/build.sh
 @@ -3,7 +3,7 @@ TERMUX_PKG_DESCRIPTION="GNU time program for measuring CPU resource usage"
@@ -1209,12 +1209,12 @@ index 7f0740c..65cb3c2 100644
  TERMUX_PKG_MAINTAINER="@termux"
  TERMUX_PKG_VERSION=1.10
 -TERMUX_PKG_SRCURL="https://mirrors.kernel.org/gnu/time/time-$TERMUX_PKG_VERSION.tar.gz"
-+TERMUX_PKG_SRCURL="https://ftp.gnu.org/gnu/time/time-$TERMUX_PKG_VERSION.tar.gz"
++TERMUX_PKG_SRCURL="https://GNU_MIRROR_PLACEHOLDER/gnu/time/time-$TERMUX_PKG_VERSION.tar.gz"
  TERMUX_PKG_SHA256=e8c29fb4ab599d8478e41e8618f50db8aede9c90af27d0d2ef28ae50d5de09c3
  TERMUX_PKG_AUTO_UPDATE=true
  TERMUX_PKG_EXTRA_CONFIGURE_ARGS="ac_cv_func_wait3_rusage=yes"
 diff --git a/packages/units/build.sh b/packages/units/build.sh
-index ae191ea..3244338 100644
+index ae191ea..c28ffe6 100644
 --- a/packages/units/build.sh
 +++ b/packages/units/build.sh
 @@ -3,7 +3,7 @@ TERMUX_PKG_DESCRIPTION="Converts between different systems of units"
@@ -1222,12 +1222,12 @@ index ae191ea..3244338 100644
  TERMUX_PKG_MAINTAINER="@termux"
  TERMUX_PKG_VERSION="2.27"
 -TERMUX_PKG_SRCURL="https://mirrors.kernel.org/gnu/units/units-${TERMUX_PKG_VERSION}.tar.gz"
-+TERMUX_PKG_SRCURL="https://ftp.gnu.org/gnu/units/units-${TERMUX_PKG_VERSION}.tar.gz"
++TERMUX_PKG_SRCURL="https://GNU_MIRROR_PLACEHOLDER/gnu/units/units-${TERMUX_PKG_VERSION}.tar.gz"
  TERMUX_PKG_SHA256=e1bbdb09672e7c08eee986749e7a1629eb84a6bdf41f5a2a79d6804444abbe10
  TERMUX_PKG_DEPENDS="readline, libandroid-support"
  TERMUX_PKG_AUTO_UPDATE=true
 diff --git a/packages/uucp/build.sh b/packages/uucp/build.sh
-index 9d4d66e..9099f22 100644
+index 9d4d66e..09e6076 100644
 --- a/packages/uucp/build.sh
 +++ b/packages/uucp/build.sh
 @@ -4,7 +4,7 @@ TERMUX_PKG_LICENSE="GPL-2.0"
@@ -1235,12 +1235,12 @@ index 9d4d66e..9099f22 100644
  TERMUX_PKG_VERSION=1.07
  TERMUX_PKG_REVISION=2
 -TERMUX_PKG_SRCURL="https://mirrors.kernel.org/gnu/uucp/uucp-${TERMUX_PKG_VERSION}.tar.gz"
-+TERMUX_PKG_SRCURL="https://ftp.gnu.org/gnu/uucp/uucp-${TERMUX_PKG_VERSION}.tar.gz"
++TERMUX_PKG_SRCURL="https://GNU_MIRROR_PLACEHOLDER/gnu/uucp/uucp-${TERMUX_PKG_VERSION}.tar.gz"
  TERMUX_PKG_SHA256=060c15bfba6cfd1171ad81f782789032113e199a5aded8f8e0c1c5bd1385b62c
  TERMUX_PKG_EXTRA_CONFIGURE_ARGS="
  --infodir=$TERMUX_PREFIX/share/info
 diff --git a/packages/wdiff/build.sh b/packages/wdiff/build.sh
-index a53a35d..2580153 100644
+index a53a35d..8863491 100644
 --- a/packages/wdiff/build.sh
 +++ b/packages/wdiff/build.sh
 @@ -3,7 +3,7 @@ TERMUX_PKG_DESCRIPTION="Display word differences between text files"
@@ -1248,12 +1248,12 @@ index a53a35d..2580153 100644
  TERMUX_PKG_MAINTAINER="@termux"
  TERMUX_PKG_VERSION=1.2.3
 -TERMUX_PKG_SRCURL="https://mirrors.kernel.org/gnu/wdiff/wdiff-${TERMUX_PKG_VERSION}.tar.gz"
-+TERMUX_PKG_SRCURL="https://ftp.gnu.org/gnu/wdiff/wdiff-${TERMUX_PKG_VERSION}.tar.gz"
++TERMUX_PKG_SRCURL="https://GNU_MIRROR_PLACEHOLDER/gnu/wdiff/wdiff-${TERMUX_PKG_VERSION}.tar.gz"
  TERMUX_PKG_SHA256=29a4457eb0ed35c902e6732d71f25e1d6c7fe7fa0eda0fb6c371ed6779b49fd6
  TERMUX_PKG_DEPENDS="ncurses"
  TERMUX_PKG_AUTO_UPDATE=true
 diff --git a/packages/wget/build.sh b/packages/wget/build.sh
-index 5775953..7401b21 100644
+index 5775953..672f035 100644
 --- a/packages/wget/build.sh
 +++ b/packages/wget/build.sh
 @@ -4,7 +4,7 @@ TERMUX_PKG_LICENSE="GPL-3.0"
@@ -1261,12 +1261,12 @@ index 5775953..7401b21 100644
  TERMUX_PKG_VERSION="1.25.0"
  TERMUX_PKG_REVISION=2
 -TERMUX_PKG_SRCURL="https://mirrors.kernel.org/gnu/wget/wget-${TERMUX_PKG_VERSION}.tar.lz"
-+TERMUX_PKG_SRCURL="https://ftp.gnu.org/gnu/wget/wget-${TERMUX_PKG_VERSION}.tar.lz"
++TERMUX_PKG_SRCURL="https://GNU_MIRROR_PLACEHOLDER/gnu/wget/wget-${TERMUX_PKG_VERSION}.tar.lz"
  TERMUX_PKG_SHA256=19225cc756b0a088fc81148dc6a40a0c8f329af7fd8483f1c7b2fe50f4e08a1f
  TERMUX_PKG_AUTO_UPDATE=false
  TERMUX_PKG_DEPENDS="libandroid-support, libiconv, libidn2, libuuid, openssl, pcre2, zlib"
 diff --git a/packages/wget2/build.sh b/packages/wget2/build.sh
-index 340cf7c..7834e88 100644
+index 340cf7c..7ff150e 100644
 --- a/packages/wget2/build.sh
 +++ b/packages/wget2/build.sh
 @@ -4,7 +4,7 @@ TERMUX_PKG_LICENSE="GPL-3.0, LGPL-3.0"
@@ -1274,12 +1274,12 @@ index 340cf7c..7834e88 100644
  TERMUX_PKG_VERSION="2.3.0"
  TERMUX_PKG_REVISION=1
 -TERMUX_PKG_SRCURL="https://mirrors.kernel.org/gnu/wget/wget2-${TERMUX_PKG_VERSION}.tar.lz"
-+TERMUX_PKG_SRCURL="https://ftp.gnu.org/gnu/wget/wget2-${TERMUX_PKG_VERSION}.tar.lz"
++TERMUX_PKG_SRCURL="https://GNU_MIRROR_PLACEHOLDER/gnu/wget/wget2-${TERMUX_PKG_VERSION}.tar.lz"
  TERMUX_PKG_SHA256=becf0a06fcfb7760be88db4b29048b31cb7c789e33dc571475071144b0f2caf4
  TERMUX_PKG_AUTO_UPDATE=true
  TERMUX_PKG_DEPENDS="brotli, gpgme, libandroid-glob, openssl, libiconv, libidn2, libnghttp2, pcre2, zlib, zstd"
 diff --git a/packages/which/build.sh b/packages/which/build.sh
-index ba9a9d7..68ff877 100644
+index ba9a9d7..03019ea 100644
 --- a/packages/which/build.sh
 +++ b/packages/which/build.sh
 @@ -3,7 +3,7 @@ TERMUX_PKG_DESCRIPTION="Shows the full path of (shell) commands"
@@ -1287,12 +1287,12 @@ index ba9a9d7..68ff877 100644
  TERMUX_PKG_MAINTAINER="@termux"
  TERMUX_PKG_VERSION="2.26"
 -TERMUX_PKG_SRCURL="https://mirrors.kernel.org/gnu/which/which-${TERMUX_PKG_VERSION}.tar.gz"
-+TERMUX_PKG_SRCURL="https://ftp.gnu.org/gnu/which/which-${TERMUX_PKG_VERSION}.tar.gz"
++TERMUX_PKG_SRCURL="https://GNU_MIRROR_PLACEHOLDER/gnu/which/which-${TERMUX_PKG_VERSION}.tar.gz"
  TERMUX_PKG_SHA256=758dc7d6fb44b9a2812a2884cacc6d19227dd3258d165357381a752cfa94f4b2
  TERMUX_PKG_CONFLICTS="debianutils (<< 5.7-1)"
  TERMUX_PKG_AUTO_UPDATE=true
 diff --git a/packages/zile/build.sh b/packages/zile/build.sh
-index 511447b..d0167f1 100644
+index 511447b..96a1348 100644
 --- a/packages/zile/build.sh
 +++ b/packages/zile/build.sh
 @@ -4,7 +4,7 @@ TERMUX_PKG_LICENSE="GPL-3.0"
@@ -1300,7 +1300,7 @@ index 511447b..d0167f1 100644
  TERMUX_PKG_VERSION="2.6.4"
  TERMUX_PKG_REVISION=3
 -TERMUX_PKG_SRCURL="https://mirrors.kernel.org/gnu/zile/zile-${TERMUX_PKG_VERSION}.tar.gz"
-+TERMUX_PKG_SRCURL="https://ftp.gnu.org/gnu/zile/zile-${TERMUX_PKG_VERSION}.tar.gz"
++TERMUX_PKG_SRCURL="https://GNU_MIRROR_PLACEHOLDER/gnu/zile/zile-${TERMUX_PKG_VERSION}.tar.gz"
  TERMUX_PKG_SHA256=d5d44b85cb490643d0707e1a2186f3a32998c2f6eabaa9481479b65caeee57c0
  TERMUX_PKG_AUTO_UPDATE=true
  TERMUX_PKG_DEPENDS="glib, libgee, ncurses"
@@ -1372,7 +1372,7 @@ index 53b8797..bb324f6 100644
  
  ##
 diff --git a/x11-packages/emacs-exwm/build.sh b/x11-packages/emacs-exwm/build.sh
-index 0c7a46c..eec0026 100644
+index 0c7a46c..8c3bbc5 100644
 --- a/x11-packages/emacs-exwm/build.sh
 +++ b/x11-packages/emacs-exwm/build.sh
 @@ -21,7 +21,7 @@ termux_step_host_build() {
@@ -1380,12 +1380,12 @@ index 0c7a46c..eec0026 100644
  	emacs_version=$(. "$TERMUX_SCRIPTDIR/x11-packages/emacs-x/build.sh"; echo "$TERMUX_PKG_VERSION")
  
 -	EMACS_SRCURL="https://mirrors.kernel.org/gnu/emacs/emacs-$emacs_version.tar.xz"
-+	EMACS_SRCURL="https://ftp.gnu.org/gnu/emacs/emacs-$emacs_version.tar.xz"
++	EMACS_SRCURL="https://GNU_MIRROR_PLACEHOLDER/gnu/emacs/emacs-$emacs_version.tar.xz"
  	EMACS_SHA256=1da5790d9580c81932b5bf700633114468da7b3412d69faa767daebf974f4586
  	EMACS_ARCHIVE="${TERMUX_PKG_CACHEDIR}/EMACS.tar.xz"
  	EMACS_WORKDIR="${TERMUX_PKG_TMPDIR}/EMACS"
 diff --git a/x11-packages/emacs-x/build.sh b/x11-packages/emacs-x/build.sh
-index 08f3a05..0454db5 100644
+index 08f3a05..7daf201 100644
 --- a/x11-packages/emacs-x/build.sh
 +++ b/x11-packages/emacs-x/build.sh
 @@ -5,7 +5,7 @@ TERMUX_PKG_MAINTAINER="@termux"
@@ -1393,12 +1393,12 @@ index 08f3a05..0454db5 100644
  TERMUX_PKG_VERSION="31.1"
  TERMUX_PKG_REVISION=4
 -TERMUX_PKG_SRCURL="https://mirrors.kernel.org/gnu/emacs/emacs-${TERMUX_PKG_VERSION}.tar.xz"
-+TERMUX_PKG_SRCURL="https://ftp.gnu.org/gnu/emacs/emacs-${TERMUX_PKG_VERSION}.tar.xz"
++TERMUX_PKG_SRCURL="https://GNU_MIRROR_PLACEHOLDER/gnu/emacs/emacs-${TERMUX_PKG_VERSION}.tar.xz"
  TERMUX_PKG_SHA256=1da5790d9580c81932b5bf700633114468da7b3412d69faa767daebf974f4586
  TERMUX_PKG_DEPENDS="dbus, fontconfig, freetype, gdk-pixbuf, giflib, glib, harfbuzz, libacl, libcairo, libgmp, libgnutls, libice, libjpeg-turbo, libpng, librsvg, libsm, libsqlite, libtiff, libwebp, libx11, libxaw, libxcb, libxext, libxfixes, libxft, libxinerama, libxml2, libxmu, libxpm, libxrandr, libxrender, libxt, littlecms, ncurses, tree-sitter, zlib"
  TERMUX_PKG_CONFLICTS="emacs"
 diff --git a/x11-packages/emacs-xelb/build.sh b/x11-packages/emacs-xelb/build.sh
-index 3480eb8..a492379 100644
+index 3480eb8..c82e95e 100644
 --- a/x11-packages/emacs-xelb/build.sh
 +++ b/x11-packages/emacs-xelb/build.sh
 @@ -21,7 +21,7 @@ termux_step_host_build() {
@@ -1406,12 +1406,12 @@ index 3480eb8..a492379 100644
  	emacs_version=$(. "$TERMUX_SCRIPTDIR/x11-packages/emacs-x/build.sh"; echo "$TERMUX_PKG_VERSION")
  
 -	EMACS_SRCURL="https://mirrors.kernel.org/gnu/emacs/emacs-$emacs_version.tar.xz"
-+	EMACS_SRCURL="https://ftp.gnu.org/gnu/emacs/emacs-$emacs_version.tar.xz"
++	EMACS_SRCURL="https://GNU_MIRROR_PLACEHOLDER/gnu/emacs/emacs-$emacs_version.tar.xz"
  	EMACS_SHA256=1da5790d9580c81932b5bf700633114468da7b3412d69faa767daebf974f4586
  	EMACS_ARCHIVE="${TERMUX_PKG_CACHEDIR}/EMACS.tar.xz"
  	EMACS_WORKDIR="${TERMUX_PKG_TMPDIR}/EMACS"
 diff --git a/x11-packages/plotutils/build.sh b/x11-packages/plotutils/build.sh
-index 292bf65..a41f574 100644
+index 292bf65..e129c90 100644
 --- a/x11-packages/plotutils/build.sh
 +++ b/x11-packages/plotutils/build.sh
 @@ -4,6 +4,6 @@ TERMUX_PKG_LICENSE="GPL-2.0"
@@ -1419,11 +1419,11 @@ index 292bf65..a41f574 100644
  TERMUX_PKG_VERSION=2.6
  TERMUX_PKG_REVISION=33
 -TERMUX_PKG_SRCURL="https://mirrors.kernel.org/gnu/plotutils/plotutils-${TERMUX_PKG_VERSION}.tar.gz"
-+TERMUX_PKG_SRCURL="https://ftp.gnu.org/gnu/plotutils/plotutils-${TERMUX_PKG_VERSION}.tar.gz"
++TERMUX_PKG_SRCURL="https://GNU_MIRROR_PLACEHOLDER/gnu/plotutils/plotutils-${TERMUX_PKG_VERSION}.tar.gz"
  TERMUX_PKG_SHA256=4f4222820f97ca08c7ea707e4c53e5a3556af4d8f1ab51e0da6ff1627ff433ab
  TERMUX_PKG_DEPENDS="libice, libpng, libsm, libx11, libxaw, libxext, libxmu, libxt, zlib"
 diff --git a/x11-packages/xboard/build.sh b/x11-packages/xboard/build.sh
-index 7813db2..886c216 100644
+index 7813db2..1b42eaa 100644
 --- a/x11-packages/xboard/build.sh
 +++ b/x11-packages/xboard/build.sh
 @@ -4,7 +4,7 @@ TERMUX_PKG_LICENSE="GPL-3.0"
@@ -1431,7 +1431,7 @@ index 7813db2..886c216 100644
  TERMUX_PKG_VERSION=4.9.1
  TERMUX_PKG_REVISION=3
 -TERMUX_PKG_SRCURL="https://mirrors.kernel.org/gnu/xboard/xboard-${TERMUX_PKG_VERSION}.tar.gz"
-+TERMUX_PKG_SRCURL="https://ftp.gnu.org/gnu/xboard/xboard-${TERMUX_PKG_VERSION}.tar.gz"
++TERMUX_PKG_SRCURL="https://GNU_MIRROR_PLACEHOLDER/gnu/xboard/xboard-${TERMUX_PKG_VERSION}.tar.gz"
  TERMUX_PKG_SHA256=2b2e53e8428ad9b6e8dc8a55b3a5183381911a4dae2c0072fa96296bbb1970d6
  TERMUX_PKG_DEPENDS="glib, libcairo, librsvg, libx11, libxaw, libxmu, libxt, pango"
  TERMUX_PKG_EXTRA_CONFIGURE_ARGS="

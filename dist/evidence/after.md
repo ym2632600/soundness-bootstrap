@@ -1,6 +1,6 @@
 # Bootstrap prefix measurement
 
-- zip: `dist/bootstrap-aarch64.zip` (36744826 bytes)
+- zip: `dist/bootstrap-aarch64.zip` (36744986 bytes)
 - entries: 3689 (ELF 342, text 1726, other binary 1620)
 - SYMLINKS.txt lines: 1220
 - needles: com.termux
