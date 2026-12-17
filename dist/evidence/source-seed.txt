@@ -1,0 +1,7 @@
+# Vendored source pre-seed
+
+- manifest entries: 193
+- copied into the build tree before the build: 193
+- downloaded from the release with the runner token: 0
+- unavailable on the release: 0
+- discarded for a failed sha256: 0

@@ -19,7 +19,7 @@ share/termux-keyring/soundness-archive-keyring.gpg
 
 ## Release signature
 ```
-gpg: Signature made Thu Dec 17 19:47:32 2026 UTC
+gpg: Signature made Thu Dec 17 20:07:31 2026 UTC
 gpg:                using RSA key D20C1E96877F4CF30D294E33ED5CEA55707B1E9B
 gpg: Good signature from "Soundness Archive Signing Key <ym2632600@users.noreply.github.com>" [unknown]
 gpg: WARNING: This key is not certified with a trusted signature!
@@ -28,7 +28,7 @@ gpg:          There is no indication that the signature belongs to the owner.
 
 ## build mode
 ```
-- cache was: miss (packages compiled in this run)
+- cache was: hit (packages restored, not compiled)
 ```
 
 ## dependency resolution and payload check

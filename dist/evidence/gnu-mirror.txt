@@ -1,2 +1,2 @@
-attempt 1: https://mirrors.dotsrc.org/gnu
+attempt 1: https://mirror.dogado.de/gnu
 packages.list attempt 1: https://mirrors.ocf.berkeley.edu/gnu

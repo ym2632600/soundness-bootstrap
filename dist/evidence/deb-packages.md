@@ -3,8 +3,8 @@
 - debs in output: 288
 - build markers: 213
 - cache key: debs-c9d14558bb94218886a813621269284b7635de8838657beb2a4a1a1a62f0c408
-- cache was: miss (packages compiled in this run)
-- build steps finished at: 2026-12-17T19:43:05Z
+- cache was: hit (packages restored, not compiled)
+- build steps finished at: 2026-12-17T20:07:20Z
 
 ## packages and versions
 ```
