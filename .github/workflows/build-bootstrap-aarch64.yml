@@ -12,6 +12,9 @@ on:
     branches: [main]
     paths:
       - 'scripts/**'
+      - 'patches/**'
+      - 'keys/**'
+      - 'packages.list'
       - '.github/workflows/**'
   workflow_dispatch:
 
