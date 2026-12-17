@@ -1,0 +1,137 @@
+{
+  "zip": "upstream-bootstrap-aarch64.zip",
+  "zip_size_bytes": 30542758,
+  "entries": 3368,
+  "elf_files": 326,
+  "text_files": 1530,
+  "binary_nonelf_files": 1511,
+  "file_types": {
+    "text": 1531,
+    "elf": 326,
+    "binary": 1511
+  },
+  "symlink_lines": 1160,
+  "needles": [
+    "com.termux"
+  ],
+  "totals_by_bucket": {
+    "symlink_target": 20,
+    "text": 9190,
+    "elf_dynstr": 355,
+    "elf_rodata": 443,
+    "elf_other_section:.debug_line": 10
+  },
+  "totals_per_needle": {
+    "com.termux": {
+      "symlink_target": 20,
+      "text": 9190,
+      "elf_dynstr": 355,
+      "elf_rodata": 443,
+      "elf_other_section:.debug_line": 10
+    }
+  },
+  "total_occurrences": 10018,
+  "files_affected_by_bucket": {
+    "text": 344,
+    "elf_rodata": 122,
+    "elf_dynstr": 325,
+    "elf_other_section:.debug_line": 6,
+    "symlink_target": 1
+  },
+  "files_affected_total": 670,
+  "elf_interp_values": {
+    "/system/bin/linker64": 206
+  },
+  "top_offenders": [
+    {
+      "count": 1034,
+      "file": "var/lib/dpkg/info/ncurses.list",
+      "bucket": "text",
+      "needle": "com.termux"
+    },
+    {
+      "count": 554,
+      "file": "var/lib/dpkg/info/libcurl.list",
+      "bucket": "text",
+      "needle": "com.termux"
+    },
+    {
+      "count": 539,
+      "file": "var/lib/dpkg/info/libcurl.md5sums",
+      "bucket": "text",
+      "needle": "com.termux"
+    },
+    {
+      "count": 245,
+      "file": "var/lib/dpkg/info/util-linux.list",
+      "bucket": "text",
+      "needle": "com.termux"
+    },
+    {
+      "count": 238,
+      "file": "var/lib/dpkg/info/pcre2.list",
+      "bucket": "text",
+      "needle": "com.termux"
+    },
+    {
+      "count": 229,
+      "file": "var/lib/dpkg/info/util-linux.md5sums",
+      "bucket": "text",
+      "needle": "com.termux"
+    },
+    {
+      "count": 224,
+      "file": "var/lib/dpkg/info/pcre2.md5sums",
+      "bucket": "text",
+      "needle": "com.termux"
+    },
+    {
+      "count": 217,
+      "file": "var/lib/dpkg/info/coreutils.list",
+      "bucket": "text",
+      "needle": "com.termux"
+    },
+    {
+      "count": 203,
+      "file": "var/lib/dpkg/info/libssh2.list",
+      "bucket": "text",
+      "needle": "com.termux"
+    },
+    {
+      "count": 192,
+      "file": "var/lib/dpkg/info/libssh2.md5sums",
+      "bucket": "text",
+      "needle": "com.termux"
+    },
+    {
+      "count": 183,
+      "file": "var/lib/dpkg/info/ncurses.md5sums",
+      "bucket": "text",
+      "needle": "com.termux"
+    },
+    {
+      "count": 172,
+      "file": "var/lib/dpkg/info/openssl.list",
+      "bucket": "text",
+      "needle": "com.termux"
+    },
+    {
+      "count": 153,
+      "file": "var/lib/dpkg/info/openssl.md5sums",
+      "bucket": "text",
+      "needle": "com.termux"
+    },
+    {
+      "count": 140,
+      "file": "var/lib/dpkg/info/bash.list",
+      "bucket": "text",
+      "needle": "com.termux"
+    },
+    {
+      "count": 128,
+      "file": "var/lib/dpkg/info/termux-tools.list",
+      "bucket": "text",
+      "needle": "com.termux"
+    }
+  ]
+}
