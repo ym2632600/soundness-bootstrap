@@ -58,6 +58,19 @@ jobs:
           sudo docker image prune -af || true
           df -h /
 
+      - name: Restore the vendored source cache
+        id: srccache
+        if: hashFiles('dist/evidence/source-manifest.tsv') != ''
+        uses: actions/cache@v4
+        with:
+          path: sources-cache
+          key: sources-${{ hashFiles('dist/evidence/source-manifest.tsv') }}
+          # The key is the digest of the manifest, and the manifest lists every
+          # tarball's sha256, so a different set of tarballs is a different cache
+          # entry. Each file is checked against its own sha256 again when it is
+          # copied into the build tree, so a cache entry cannot smuggle a wrong
+          # byte into a build.
+
       - name: Baseline - measure the upstream com.termux bootstrap
         run: |
           set -euo pipefail
@@ -78,6 +91,81 @@ jobs:
           git fetch -q --depth 1 origin "${TERMUX_PACKAGES_COMMIT}"
           git checkout -q FETCH_HEAD
           echo "termux-packages commit: $(git rev-parse HEAD)"
+
+      - name: Pre-seed the vendored sources into the build tree
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -uo pipefail
+          MANIFEST=dist/evidence/source-manifest.tsv
+          if [ ! -f "$MANIFEST" ]; then
+            echo "no vendored-source manifest in the tree yet: this build fetches sources from mirrors and vendors them at the end"
+            exit 0
+          fi
+          TAG=sources-v1
+          API="https://api.github.com/repos/${GITHUB_REPOSITORY}"
+          # Authenticated with the runner token, not an anonymous fetch, so the same
+          # step works if this repository is ever made private.
+          : > /tmp/assets.tsv
+          page=1
+          while :; do
+            body=$(curl -sS -H "Authorization: Bearer ${GH_TOKEN}" -H 'Accept: application/vnd.github+json' \
+                     "${API}/releases/tags/${TAG}/assets?per_page=100&page=${page}")
+            if ! printf '%s' "$body" | jq -e 'type=="array"' > /dev/null 2>&1; then
+              echo "release ${TAG} lookup did not return a list: $(printf '%s' "$body" | head -c 200)"
+              break
+            fi
+            printf '%s' "$body" | jq -r '.[] | [.name, .id] | @tsv' >> /tmp/assets.tsv
+            count=$(printf '%s' "$body" | jq 'length')
+            [ "${count:-0}" -lt 100 ] && break
+            page=$((page + 1))
+          done
+          echo "release ${TAG} lists $(wc -l < /tmp/assets.tsv) assets; downloading with the runner token"
+          mkdir -p sources-cache
+          seeded=0; fetched=0; unavailable=0; badsum=0
+          while IFS=$'\t' read -r sum rel asset url; do
+            [ -n "${sum:-}" ] || continue
+            src="sources-cache/$asset"
+            if [ -f "$src" ] && [ "$(sha256sum "$src" | cut -d' ' -f1)" != "$sum" ]; then
+              echo "cached $asset does not match its sha256; discarding it"
+              rm -f "$src"; badsum=$((badsum + 1))
+            fi
+            if [ ! -f "$src" ]; then
+              id=$(awk -F'\t' -v a="$asset" '$1==a{print $2}' /tmp/assets.tsv)
+              if [ -n "$id" ]; then
+                if curl -sSfL -H "Authorization: Bearer ${GH_TOKEN}" -H 'Accept: application/octet-stream' \
+                     "${API}/releases/assets/${id}" -o "$src.tmp"; then
+                  if [ "$(sha256sum "$src.tmp" | cut -d' ' -f1)" = "$sum" ]; then
+                    mv "$src.tmp" "$src"; fetched=$((fetched + 1))
+                  else
+                    echo "asset $asset failed its sha256; discarding it"
+                    rm -f "$src.tmp"; badsum=$((badsum + 1))
+                  fi
+                else
+                  echo "could not download asset $asset"
+                  rm -f "$src.tmp"; unavailable=$((unavailable + 1))
+                fi
+              else
+                echo "asset $asset is not on release ${TAG}"
+                unavailable=$((unavailable + 1))
+              fi
+            fi
+            if [ -f "$src" ]; then
+              dest="termux-packages/output/termux-build/$rel"
+              mkdir -p "$(dirname "$dest")"
+              cp -f "$src" "$dest"
+              seeded=$((seeded + 1))
+            fi
+          done < "$MANIFEST"
+          {
+            echo "# Vendored source pre-seed"
+            echo
+            echo "- manifest entries: $(grep -c . "$MANIFEST")"
+            echo "- copied into the build tree before the build: $seeded"
+            echo "- downloaded from the release with the runner token: $fetched"
+            echo "- unavailable on the release: $unavailable"
+            echo "- discarded for a failed sha256: $badsum"
+          } | tee dist/evidence/source-seed.txt
 
       - name: Inventory com.termux references in the build tree
         run: |
@@ -221,7 +309,8 @@ jobs:
             echo "mirror for attempt ${attempt}: $mirror"
             echo "attempt ${attempt}: $mirror" >> ../dist/evidence/gnu-mirror.txt
             swap_mirror "$PLACEHOLDER" "$mirror"
-            if ./scripts/run-docker.sh ./scripts/build-bootstraps.sh --architectures aarch64 \
+            if ./scripts/run-docker.sh env TERMUX_TOPDIR=/home/builder/termux-packages/output/termux-build \
+                 ./scripts/build-bootstraps.sh --architectures aarch64 \
                  --add libcurl --add liblzma 2>&1 | tee -a ../build.log \
                 && [ -n "$(ls output/*.deb 2>/dev/null)" ]; then
               swap_mirror "$mirror" "$PLACEHOLDER"
@@ -264,7 +353,8 @@ jobs:
             echo "mirror for packages.list attempt ${attempt}: $mirror"
             echo "packages.list attempt ${attempt}: $mirror" >> ../dist/evidence/gnu-mirror.txt
             swap_mirror "$PLACEHOLDER" "$mirror"
-            if ./scripts/run-docker.sh ./build-package.sh -a aarch64 "${pkgs[@]}" 2>&1 | tee -a ../build.log; then
+            if ./scripts/run-docker.sh env TERMUX_TOPDIR=/home/builder/termux-packages/output/termux-build \
+                 ./build-package.sh -a aarch64 "${pkgs[@]}" 2>&1 | tee -a ../build.log; then
               swap_mirror "$mirror" "$PLACEHOLDER"
               ok=1
               break
@@ -278,6 +368,161 @@ jobs:
           fi
           echo "debs in output: $(ls -1 output/*.deb | wc -l)"
           printf '%s\n' "${pkgs[@]}" > ../dist/evidence/packages-list.txt
+
+      - name: Vendor the sources this build downloaded
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -uo pipefail
+          LOG=termux-packages/output/termux-build/sources-downloaded.tsv
+          TAG=sources-v1
+          API="https://api.github.com/repos/${GITHUB_REPOSITORY}"
+          if [ ! -f "$LOG" ]; then
+            echo "VENDORING SKIPPED: the build recorded no source requests"
+            exit 0
+          fi
+          sort -u "$LOG" -o /tmp/sources-log.tsv
+          echo "source requests recorded by the build: $(wc -l < /tmp/sources-log.tsv)"
+          mkdir -p sources-cache dist/evidence
+          : > /tmp/manifest.new
+          : > /tmp/unverified.tsv
+          checked=0; unverified=0; mismatched=0; absent=0
+          while IFS=$'\t' read -r sum dest url; do
+            rel=${dest#/home/builder/termux-packages/output/termux-build/}
+            host="termux-packages/output/termux-build/$rel"
+            if [ ! -f "$host" ]; then
+              echo "no file at $host for $url"
+              absent=$((absent + 1)); continue
+            fi
+            if [ -z "$sum" ] || [ "$sum" = "SKIP_CHECKSUM" ]; then
+              printf '%s\t%s\n' "$url" "$rel" >> /tmp/unverified.tsv
+              unverified=$((unverified + 1)); continue
+            fi
+            actual=$(sha256sum "$host" | cut -d' ' -f1)
+            if [ "$actual" != "$sum" ]; then
+              echo "CHECKSUM MISMATCH for $url: recipe says $sum, file is $actual"
+              mismatched=$((mismatched + 1)); continue
+            fi
+            asset="$(printf '%s' "$sum" | cut -c1-12)-$(basename "$rel")"
+            cp -f "$host" "sources-cache/$asset"
+            printf '%s\t%s\t%s\t%s\n' "$sum" "$rel" "$asset" "$url" >> /tmp/manifest.new
+            checked=$((checked + 1))
+          done < /tmp/sources-log.tsv
+          echo "verified sources: $checked; without a recipe checksum: $unverified; failed checksum: $mismatched; missing file: $absent"
+          if [ "$mismatched" != 0 ]; then
+            echo "VENDORING FAILED: a source does not match the checksum its recipe pins"
+            exit 1
+          fi
+          cat /tmp/manifest.new > /tmp/manifest.all
+          [ -f dist/evidence/source-manifest.tsv ] && cat dist/evidence/source-manifest.tsv >> /tmp/manifest.all
+          awk -F'\t' 'NF==4 && !seen[$2]++' /tmp/manifest.all | sort -t$'\t' -k2,2 > dist/evidence/source-manifest.tsv
+          echo "manifest now lists $(grep -c . dist/evidence/source-manifest.tsv) sources"
+
+          rel_id=$(curl -sS -H "Authorization: Bearer ${GH_TOKEN}" -H 'Accept: application/vnd.github+json' \
+                     "${API}/releases/tags/${TAG}" | jq -r '.id // empty')
+          if [ -z "$rel_id" ]; then
+            echo "creating release ${TAG}"
+            payload=$(jq -n --arg t "$TAG" \
+              '{tag_name:$t, name:"Vendored upstream sources", body:"Source tarballs the Soundness bootstrap build fetches, one asset per tarball, named by its sha256. Third-party sources only: the bootstrap artifact itself is not published here."}')
+            rel_id=$(curl -sS -X POST -H "Authorization: Bearer ${GH_TOKEN}" -H 'Accept: application/vnd.github+json' \
+                       -d "$payload" "${API}/releases" | jq -r '.id // empty')
+          fi
+          if [ -z "$rel_id" ]; then
+            echo "VENDORING FAILED: could not create or find release ${TAG}; the manifest is written but the assets are not uploaded"
+            exit 0
+          fi
+          : > /tmp/have.tsv
+          page=1
+          while :; do
+            body=$(curl -sS -H "Authorization: Bearer ${GH_TOKEN}" -H 'Accept: application/vnd.github+json' \
+                     "${API}/releases/${rel_id}/assets?per_page=100&page=${page}")
+            if ! printf '%s' "$body" | jq -e 'type=="array"' > /dev/null 2>&1; then
+              echo "asset list for release ${rel_id} did not return a list: $(printf '%s' "$body" | head -c 200)"
+              break
+            fi
+            printf '%s' "$body" | jq -r '.[].name' >> /tmp/have.tsv
+            count=$(printf '%s' "$body" | jq 'length')
+            [ "${count:-0}" -lt 100 ] && break
+            page=$((page + 1))
+          done
+          uploaded=0; already=0; failed=0
+          while IFS=$'\t' read -r sum rel asset url; do
+            [ -n "${asset:-}" ] || continue
+            if grep -qxF "$asset" /tmp/have.tsv; then
+              already=$((already + 1)); continue
+            fi
+            ok=0
+            for try in 1 2 3; do
+              if curl -sS -X POST -H "Authorization: Bearer ${GH_TOKEN}" \
+                   -H 'Content-Type: application/octet-stream' \
+                   --data-binary @"sources-cache/$asset" \
+                   "https://uploads.github.com/repos/${GITHUB_REPOSITORY}/releases/${rel_id}/assets?name=${asset}" \
+                   -o /tmp/up.json && jq -e '.id' /tmp/up.json > /dev/null 2>&1; then
+                ok=1; break
+              fi
+              echo "upload of $asset failed on attempt ${try}: $(head -c 200 /tmp/up.json 2>/dev/null)"
+              sleep 5
+            done
+            if [ "$ok" = 1 ]; then
+              uploaded=$((uploaded + 1)); echo "$asset" >> /tmp/have.tsv
+            else
+              failed=$((failed + 1))
+            fi
+          done < dist/evidence/source-manifest.tsv
+          {
+            echo "# Vendored sources"
+            echo
+            echo "Release: https://github.com/${GITHUB_REPOSITORY}/releases/tag/${TAG}"
+            echo
+            echo "- source requests recorded by the downloader: $(wc -l < /tmp/sources-log.tsv)"
+            echo "- verified against the checksum their recipe pins: $checked"
+            echo "- uploaded to the release in this run: $uploaded"
+            echo "- already on the release: $already"
+            echo "- upload failures: $failed"
+            echo "- sources with no recipe checksum, not vendored: $unverified"
+            echo "- sources whose file was missing: $absent"
+            echo
+            echo "Every asset name starts with the first 12 characters of the tarball's sha256."
+          } | tee dist/evidence/source-vendoring.md
+          if [ "$unverified" != 0 ]; then
+            {
+              echo "# Sources with no checksum in their recipe"
+              echo
+              echo "These are fetched from a mirror on every build, because there is no pinned"
+              echo "checksum to verify them against and an unverified tarball is not worth vendoring."
+              echo
+              sed 's/^/    /' /tmp/unverified.tsv
+            } > dist/evidence/source-unverified.md
+          fi
+
+      - name: Save the vendored source cache
+        if: steps.srccache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: sources-cache
+          key: sources-${{ hashFiles('dist/evidence/source-manifest.tsv') }}
+
+      - name: Record how the build got its sources
+        run: |
+          set -uo pipefail
+          {
+            echo "# How this build got its sources"
+            echo
+            echo "- source requests recorded by the downloader: $(wc -l < termux-packages/output/termux-build/sources-downloaded.tsv 2>/dev/null || echo 0)"
+            echo "- vendored sources in the manifest: $(grep -c . dist/evidence/source-manifest.tsv 2>/dev/null || echo 0)"
+            echo "- network downloads during the build: $(grep -c '^Downloading http' build.log 2>/dev/null || echo 0)"
+            echo
+            echo "## network downloads by host"
+            echo '```'
+            grep '^Downloading http' build.log 2>/dev/null | sed -E 's#^Downloading (https?://[^/]+)/.*#\1#' | sort | uniq -c | sort -rn || echo none
+            echo '```'
+            echo
+            echo "## URLs that still came from the network"
+            echo '```'
+            grep '^Downloading http' build.log 2>/dev/null | sed -E 's/^Downloading //' | sort -u | head -40 || echo none
+            echo '```'
+          } > dist/evidence/source-fetch.md
+          cat dist/evidence/source-fetch.md
 
       - name: Build and sign the apt repository
         env:
