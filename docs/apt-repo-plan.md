@@ -60,9 +60,10 @@ set is worth hosting. 3 is only for a fixed appliance image.
 
 - Floor: the bootstrap set this repo already builds. The first complete run
   compiled 191 `.deb` files for aarch64, and the bootstrap itself installs 84
-  packages. Measured on one `ubuntu-latest` runner: 60 min 31 s for the package
-  build, 11 s to build the local apt index, 24 s to assemble the zip, 64 minutes
-  for the whole job including the image pull and the setup steps.
+  packages. Measured on one `ubuntu-latest` runner, twice: 60 min 31 s and
+  42 min 37 s for the package build, ~14 s for the local apt index, ~20 s to
+  assemble the zip, and 46 to 64 minutes for the whole job including the image
+  pull and the setup steps. Treat 45-65 minutes per ABI as the range.
 - Curated set: adding a package is one word on the build list, and each package
   pulls its own dependency tree. A set like `git python nodejs ripgrep` is
   tens of packages, so tens of minutes per rebuild.
@@ -125,6 +126,6 @@ upstream uses (`scripts/aptly_api.sh`).
    in the ephemeral clone (never upstream), so the next bootstrap points at our
    repository and trusts our key.
 4. A rebuild of the bootstrap zip so it carries the new sources and key. That
-   rebuild is the same run as today, 64 minutes per ABI.
+   rebuild is the same run as today, 45-65 minutes per ABI.
 
 Money: zero. The only cost is CI minutes and the maintenance of a signing key.
