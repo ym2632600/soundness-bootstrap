@@ -1254,6 +1254,19 @@ index 511447b..d0167f1 100644
  TERMUX_PKG_SHA256=d5d44b85cb490643d0707e1a2186f3a32998c2f6eabaa9481479b65caeee57c0
  TERMUX_PKG_AUTO_UPDATE=true
  TERMUX_PKG_DEPENDS="glib, libgee, ncurses"
+diff --git a/scripts/build-bootstraps.sh b/scripts/build-bootstraps.sh
+index ed77176..5a277bf 100755
+--- a/scripts/build-bootstraps.sh
++++ b/scripts/build-bootstraps.sh
+@@ -246,7 +246,7 @@ create_bootstrap_archive() {
+ 		zip -r9 "${BOOTSTRAP_TMPDIR}/bootstrap-${1}.zip" ./*
+ 	)
+ 
+-	mv -f "${BOOTSTRAP_TMPDIR}/bootstrap-${1}.zip" "$TERMUX_PACKAGES_DIRECTORY/"
++	mv -f "${BOOTSTRAP_TMPDIR}/bootstrap-${1}.zip" "$TERMUX_PACKAGES_DIRECTORY/output/"
+ 
+ 	echo "[*] Finished successfully (${1})."
+ 
 diff --git a/scripts/properties.sh b/scripts/properties.sh
 index 53b8797..89e3b81 100644
 --- a/scripts/properties.sh
