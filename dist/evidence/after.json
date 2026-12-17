@@ -1,6 +1,6 @@
 {
   "zip": "dist/bootstrap-aarch64.zip",
-  "zip_size_bytes": 36743213,
+  "zip_size_bytes": 36743191,
   "entries": 3688,
   "elf_files": 342,
   "text_files": 1726,
@@ -15,94 +15,22 @@
     "com.termux"
   ],
   "totals_by_bucket": {
-    "text": 101
+    "text": 4
   },
   "totals_per_needle": {
     "com.termux": {
-      "text": 101
+      "text": 4
     }
   },
-  "total_occurrences": 101,
+  "total_occurrences": 4,
   "files_affected_by_bucket": {
-    "text": 21
+    "text": 3
   },
-  "files_affected_total": 21,
+  "files_affected_total": 3,
   "elf_interp_values": {
     "/system/bin/linker64": 212
   },
   "top_offenders": [
-    {
-      "count": 22,
-      "file": "bin/pkg",
-      "bucket": "text",
-      "needle": "com.termux"
-    },
-    {
-      "count": 14,
-      "file": "bin/login",
-      "bucket": "text",
-      "needle": "com.termux"
-    },
-    {
-      "count": 11,
-      "file": "bin/termux-reset",
-      "bucket": "text",
-      "needle": "com.termux"
-    },
-    {
-      "count": 9,
-      "file": "bin/termux-change-repo",
-      "bucket": "text",
-      "needle": "com.termux"
-    },
-    {
-      "count": 6,
-      "file": "bin/termux-info",
-      "bucket": "text",
-      "needle": "com.termux"
-    },
-    {
-      "count": 5,
-      "file": "etc/profile.d/init-termux-properties.sh",
-      "bucket": "text",
-      "needle": "com.termux"
-    },
-    {
-      "count": 4,
-      "file": "bin/termux-setup-storage",
-      "bucket": "text",
-      "needle": "com.termux"
-    },
-    {
-      "count": 3,
-      "file": "var/lib/dpkg/info/termux-tools.preinst",
-      "bucket": "text",
-      "needle": "com.termux"
-    },
-    {
-      "count": 3,
-      "file": "bin/termux-wake-unlock",
-      "bucket": "text",
-      "needle": "com.termux"
-    },
-    {
-      "count": 3,
-      "file": "bin/termux-wake-lock",
-      "bucket": "text",
-      "needle": "com.termux"
-    },
-    {
-      "count": 3,
-      "file": "bin/termux-restore",
-      "bucket": "text",
-      "needle": "com.termux"
-    },
-    {
-      "count": 3,
-      "file": "bin/termux-backup",
-      "bucket": "text",
-      "needle": "com.termux"
-    },
     {
       "count": 2,
       "file": "libexec/installed-tests/termux-core/app/main/termux-core-tests",
@@ -110,14 +38,14 @@
       "needle": "com.termux"
     },
     {
-      "count": 2,
-      "file": "bin/termux-reload-settings",
+      "count": 1,
+      "file": "bin/termux-reset",
       "bucket": "text",
       "needle": "com.termux"
     },
     {
-      "count": 2,
-      "file": "bin/termux-open",
+      "count": 1,
+      "file": "bin/am",
       "bucket": "text",
       "needle": "com.termux"
     }
