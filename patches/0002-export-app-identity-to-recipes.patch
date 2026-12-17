@@ -1,0 +1,19 @@
+diff --git a/scripts/properties.sh b/scripts/properties.sh
+index 53b8797..1797a88 100644
+--- a/scripts/properties.sh
++++ b/scripts/properties.sh
+@@ -956,6 +956,14 @@ fi
+ 
+ TERMUX_PREFIX="$TERMUX__PREFIX" # Deprecated alternative variable for `TERMUX__PREFIX`
+ 
++# Soundness: packages that take the app identity from the environment rather than from
++# @TERMUX_PREFIX@ (termux-tools' configure.ac reads TERMUX_APP_PACKAGE, TERMUX_BASE_DIR,
++# TERMUX_CACHE_DIR and TERMUX_ANDROID_HOME, and falls back to com.termux when they are not
++# set) only see the new app id if these are exported. properties.sh defines them but does
++# not export them, so a build for another app id leaves those scripts pointing at the other
++# app's data directory.
++export TERMUX_APP_PACKAGE TERMUX_BASE_DIR TERMUX_CACHE_DIR TERMUX_ANDROID_HOME
++
+ 
+ 
+ ##
