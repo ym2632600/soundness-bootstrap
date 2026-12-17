@@ -1,24 +1,24 @@
 Architectures: aarch64
 Codename: stable
 Components: main
-Date: Thu, 17 Dec 2026 17:33:38 +0000
+Date: Thu, 17 Dec 2026 19:47:32 +0000
 Description: Termux packages rebuilt for dev.soundness.harness
 Label: Soundness
 Origin: Soundness
 Suite: stable
 MD5Sum:
- fbb431381f2ff3959f64afc7d55d2503              207 Release
- d754d0820376c7031cf451b048fc5006           176885 main/binary-aarch64/Packages
- 2da1caea68b567c06d8c159ce73ac5b7            69259 main/binary-aarch64/Packages.gz
+ b7fcf22ee64ec6788c829cbc21134347              207 Release
+ b29350b81c9ae68570398f3dc3ab29bc           176885 main/binary-aarch64/Packages
+ 2aed716caf13f8c718ef3f66802742cf            69274 main/binary-aarch64/Packages.gz
 SHA1:
- b14226dd1c5ad31d3142c0ed13a5b616a0aa66a3              207 Release
- c5427ce3e963a573b16785288dfb7fd48fcd6a69           176885 main/binary-aarch64/Packages
- 57e75d2515fa32692e89f0578543d803feb786a6            69259 main/binary-aarch64/Packages.gz
+ 032dc61790ecfca0c9ee1cc087b276ac14843ff2              207 Release
+ f4f6036f31fc8090d007ec5c60adaff714a74777           176885 main/binary-aarch64/Packages
+ b12efe2fa4152154e022d0910de2b2d3e46b6cba            69274 main/binary-aarch64/Packages.gz
 SHA256:
- ed75f8cbc5fd9f48e39708153ebbc7ff0614c9bffa6fa496eafc486ff8913274              207 Release
- 95eb5b9b63b2a3c5734ef4f8d4f7af37ccd71844344b0077e62df1a2d8f8398e           176885 main/binary-aarch64/Packages
- 37773edcf40bb785ba23365745ed8bee884d06a3c1e2e64f66bbf0cc2630f344            69259 main/binary-aarch64/Packages.gz
+ ec3b7a57bc6039d11e8df411f7a9f33041d2c970aa1571f44706627ef7966dbd              207 Release
+ ccc765d59f215fd2093527ef4ff60701a18def782d6a1f9be0bd1c300acd7c56           176885 main/binary-aarch64/Packages
+ f05d030996207845771cae5816602353067b6a6adc4d7aad65d8983c52651d51            69274 main/binary-aarch64/Packages.gz
 SHA512:
- 20fb6ed956fdde5069f952e345a609eb5b4348334e821145f1836d0c3514e780b5ddb5d5446a9847f04f4e3f797672064deab807169cac5387fdd19fa64f32bb              207 Release
- 1184959574422728e5aa1f492a8f48f06abcf13b843499c07d0d0a938cfb9a00a7fe6d5bb4d64cb1da706358d3172acb7139ba741386446ab17bfcc95fecbc2a           176885 main/binary-aarch64/Packages
- cdc711c213c9b54c8d5be63cd9ad0008a07b2120318a40edd467832fb13ec061fc7023b7c7aa279374bdfcc45dd4b44536f3839dcc83012c1e4c790a3a02f6f3            69259 main/binary-aarch64/Packages.gz
+ 38d658e544498e7d173881bc8c2c5b06fe9d5fc9fd4671d2ab0054b1a4797b46c73fdfb5b93c44d6d36fa13bdf10c2c6cb9e485fde48200cea26fb63146a3f9a              207 Release
+ 10966d03e0cfd897b3afcd784197860a050080afcbaa911161b4e14c02aa879abed9399e56a59e7d8c865eb296ae1e735bffd8f7012b007e091f8dbce2aad16a           176885 main/binary-aarch64/Packages
+ 7a877a950fbf93ddc0c2f22959eb6bef65aed29297ccd98567d406366fcb6b34ef0da84ee61807f8fb2aa76964d0f8140438a350a0abe55743711fb3239944a0            69274 main/binary-aarch64/Packages.gz

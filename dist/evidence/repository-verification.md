@@ -13,17 +13,22 @@ deb https://ym2632600.github.io/soundness-bootstrap/ stable main
 ## repository key inside the bootstrap
 ```
 share/termux-keyring/soundness-archive-keyring.gpg
-/data/data/dev.soundness.harness/files/usr/share/termux-keyring/soundness-archive-keyring.gpg←./etc/apt/trusted.gpg.d/soundness-archive-keyring.gpg
 /data/data/dev.soundness.harness/files/usr/share/termux-keyring/soundness-archive-keyring.gpg←./share/pacman/keyrings/soundness-archive-keyring.gpg
+/data/data/dev.soundness.harness/files/usr/share/termux-keyring/soundness-archive-keyring.gpg←./etc/apt/trusted.gpg.d/soundness-archive-keyring.gpg
 ```
 
 ## Release signature
 ```
-gpg: Signature made Thu Dec 17 17:33:38 2026 UTC
+gpg: Signature made Thu Dec 17 19:47:32 2026 UTC
 gpg:                using RSA key D20C1E96877F4CF30D294E33ED5CEA55707B1E9B
 gpg: Good signature from "Soundness Archive Signing Key <ym2632600@users.noreply.github.com>" [unknown]
 gpg: WARNING: This key is not certified with a trusted signature!
 gpg:          There is no indication that the signature belongs to the owner.
+```
+
+## build mode
+```
+- cache was: miss (packages compiled in this run)
 ```
 
 ## dependency resolution and payload check

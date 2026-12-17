@@ -1,1 +1,1 @@
-https://mirrors.ocf.berkeley.edu/gnu
+https://mirror.dogado.de/gnu

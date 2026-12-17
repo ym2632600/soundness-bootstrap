@@ -264,11 +264,11 @@ Maintainer: @termux
 Installed-Size: 168
 Depends: ca-certificates (= 1:2026.12.03)
 Filename: pool/ca-certificates-java_1:2026.12.03_all.deb
-Size: 89268
-MD5sum: fee53fb8e3d6b642b7a6a71d5c6921ac
-SHA1: ae925800d5e3a87559611bfaf5c9f5a34c92933e
-SHA256: 80fb0897534eb0836f91c8129e463418c6210f43a1bf6c472dbf5a42defbddf6
-SHA512: cd04d39791b2e72dfa08bc345abab734f230c9823dc7dc0ea1d3db8643932487ab7a6a8c98d913c66b8475d08c64a4c8092f8f07e2bd1023dc103a73d7298bbe
+Size: 89300
+MD5sum: 26a365402b93f6ef74b6ad1ff62d7be1
+SHA1: 9301748a02f9b4bc4f45cfebdb049050fd360ea2
+SHA256: 3804b3969987710025e8d33ce07b9cf2d98e6dded478b5a4a21ccaacd5c5ecd4
+SHA512: 939c09cf11ef3ec58fc8b6b795d58c86d3a516a828bde693d4d89a4000af7d51e21b6cfe6fb7af530a3656c8effb38d2fa09be092012a73cf3c906fd34b95f12
 Homepage: https://curl.se/docs/caextract.html
 Description: Common CA certificates (java keystore format)
 
@@ -1565,7 +1565,7 @@ Architecture: aarch64
 Version: 8.24.0-1
 Essential: yes
 Maintainer: @termux
-Installed-Size: 3588
+Installed-Size: 3584
 Pre-Depends: openssl (>= 1:4.1.1)
 Depends: libnghttp2, libnghttp3, libngtcp2 (>= 1.26.0-1), libssh2, openssl (>= 1:4.1.1), zlib, zstd
 Conflicts: apt (<< 1.4.8-8)
@@ -1573,10 +1573,10 @@ Breaks: libcurl-dev
 Replaces: libcurl-dev
 Filename: pool/libcurl_8.24.0-1_aarch64.deb
 Size: 1057180
-MD5sum: a4ba90a5b62b6eb13eeef360beddf566
-SHA1: 0e69fa8dd3d8294a30b96be3e6624dff70bf7906
-SHA256: cb638a803836aec9ef2cc33458a2a33a33b989f56426f5c5daad97f04ac10e0f
-SHA512: 251503fe2e75ed249fa20f1c8068c8ddd0fc2d7ef36e6f428fd581a3b5533d0b6597b87afc4c5619577f6d712fc3867aed464b5855944cebea58d75e1e0676f4
+MD5sum: 96c3f83a3a72da218cea6b7d26dad42d
+SHA1: dd2e928d9d8a7a543ffc6122ace318eb0dc11b7a
+SHA256: 4772f75c6c905392af5d60b8d987da410c69b7cb7c686235ab3b18e607a452b5
+SHA512: 30e7de1bdf30296e7c07a28a910584d4bf3e86026828a092e46ea231084d992008dad841b2a8c60b1f293f392a3b7220442b5da1aca0b63404467f602969d766
 Homepage: https://curl.se/
 Description: Easy-to-use client-side URL transfer library
 
@@ -2810,15 +2810,15 @@ Package: libxcb
 Architecture: aarch64
 Version: 1.17.0-1
 Maintainer: @termux
-Installed-Size: 12764
+Installed-Size: 12780
 Depends: libxau, libxdmcp
 Recommends: xorg-xauth
 Filename: pool/libxcb_1.17.0-1_aarch64.deb
 Size: 920196
-MD5sum: ba2cfacfe5e6197609721da122de3427
-SHA1: 1b6a1d9817624e211216b2be0efee0bddbb402e2
-SHA256: a09f3e2d790ef29ccb68e020dab5a097006ff0e42d1548ab27a9bb60622af8a2
-SHA512: 96701e752b26fcaa99748f972b84b163dc095e38fb85b7f943d991641573b297e719e8cc6e4168a82d82b8af89935b8b5f8ed6d461d08dd72a7620ef11db4202
+MD5sum: b53d7fd5693f8677d2d1f16b2c5a2eb2
+SHA1: 4a83a399dc84e61819156143166e9159b4d6659c
+SHA256: 31f35986ab65d7de4265b67b9f94e29ab68c5c6ed8b29b5179cd0937c6cbbcef
+SHA512: c21753c0e67d82a06c93fa599d4fd760f5a03935db082eb890a53e6ef860dc04d60e991402ca2a5406137f5528938b20cc4c7794caa62a288de00adae606a8d1
 Homepage: https://xcb.freedesktop.org/
 Description: X11 client-side library
 
@@ -3183,11 +3183,11 @@ Maintainer: @termux
 Installed-Size: 784
 Depends: ncurses (= 6.6.20260307+really6.5.20250830)
 Filename: pool/ncurses-static_6.6.20260307+really6.5.20250830_aarch64.deb
-Size: 153912
-MD5sum: e8983335dfa6a96b52043bb2ac2801ba
-SHA1: 0a3e6327c4ab82d097fd8f4aa19a245cfd703e9a
-SHA256: 36aa37c609d05b3ef31736bf94a33ff75cc4ef848fabcae939a3d71c70ef9c85
-SHA512: 12d6153bfff97d2e4b3374332336941f8a4c5b798791ce3d8d525a8c5e0d829b478cf28623a316dfbbabd4448fefcf820b3ee515e046b05a2c76062836c24e00
+Size: 153944
+MD5sum: bb82caf69f822f8b0d7aa15cdd020fc5
+SHA1: 241c93e702ee83155609fff0ac3cc13d182db060
+SHA256: 7fcbbbec23565843caf85cdf5d959d5dbe53e8bf64038c1a766de9462c24f126
+SHA512: 208fc06da04130bbed59016ed65da4ee8a9e1a5e5fb0c8c4ce01820e9a7eec497cd0d401a8c66e791d402a3ed527ce8568bc91148d8fd74330d4dc4597bce862
 Homepage: https://invisible-island.net/ncurses/
 Description: Static libraries for ncurses
 
@@ -3198,11 +3198,11 @@ Maintainer: @termux
 Installed-Size: 260
 Depends: ncurses-ui-libs, ncurses (= 6.6.20260307+really6.5.20250830)
 Filename: pool/ncurses-ui-libs-static_6.6.20260307+really6.5.20250830_aarch64.deb
-Size: 39524
-MD5sum: 009c8ad552b42aab7e49c553a264bff5
-SHA1: 4750b34cc28482f20b875cc3d644fabaee601e13
-SHA256: b2d582342789b9264ce4dea96688719b814a7a481b2f7f0f39e3413f2b6032f8
-SHA512: 050629c51c05e733b566956ad29cd37b0d34be5208b1d955bd56750bfd90b8775363a44604dda65ee4499c430c0eaa58ba7e85617d712c2939182c36414a876c
+Size: 39496
+MD5sum: 1f7ad83cf2a91c392045a98e50da0b90
+SHA1: eb03c28720c205d2a16d3a1726537c4682c83e74
+SHA256: 9e1b0c631100ba7093ba3054ef36ec169f4c515ce937eb7e99fb7957ad1deab1
+SHA512: 3cd7818e00a2715d72a295b7ccae70fc361097e2799e5a9cd6437a9750eb70cf96917cd0c0f434263712af8779aff6c0fdad28bff8fafba27469f2b3343b03f0
 Homepage: https://invisible-island.net/ncurses/
 Description: Static libraries for terminal user interfaces based on ncurses
 
@@ -3490,14 +3490,14 @@ Package: perl
 Architecture: aarch64
 Version: 5.44.0-1
 Maintainer: @termux
-Installed-Size: 69824
+Installed-Size: 69820
 Depends: libandroid-utimes
 Filename: pool/perl_5.44.0-1_aarch64.deb
 Size: 15424468
-MD5sum: a3a60595bd7ba30a85fc903720f9c2e8
-SHA1: 40db832b0b54a8b32e13934c2c85c5cdac1ba3e5
-SHA256: 6d6c5c27ef1ddfef3615f7751ff03c92b785a93d25de1e901d5ce63c8445aa89
-SHA512: dfb7120e16800712ca5c1cfbfdce5d36063663161aee039c56854d3fed78366987b4b23cdf12d649181b64ead2ba3d2dca3e26cefdd65d31912f2659ebbdf6ee
+MD5sum: 2ae89eaa42d5944b45d2960ce4b7a56a
+SHA1: c7adbc4f245203190227fc424cf703762203cfa3
+SHA256: 1ef90bbf04d3b18fbc5b805c7ba6c67fd74fe0325c2713a9e2663d1f801df60c
+SHA512: 2efab6e8fc3cfea1664b32e7c906214d7e7be545a5d98494a291fc1584ff5d6b7c1959c5a99361f970ff39394d918988a0a6ecde2f8388610e33f667f5dd667c
 Homepage: https://www.perl.org/
 Description: Capable, feature-rich programming language
 
@@ -3953,16 +3953,16 @@ Package: tcl
 Architecture: aarch64
 Version: 9.1.0
 Maintainer: @termux
-Installed-Size: 8520
+Installed-Size: 8524
 Depends: zlib
 Breaks: tcl-dev, tcl-static
 Replaces: tcl-dev, tcl-static
 Filename: pool/tcl_9.1.0_aarch64.deb
 Size: 2576448
-MD5sum: 8cbe5ac9d235faf32d39eead2010a9f9
-SHA1: 66f415ca11ca4dd90f7f54c1810590d7024e3ccb
-SHA256: 321fbfd7651355e0db25ca8580fa706f4df4f95f240148aabbfc596840a411fb
-SHA512: 735c58a8760856dad9d23dfe5fbd95a09226ba8446ebd5c7eb6607df033ba61d6674dd24c66df996f2f48662e0fae525919432edc1266d5bf1d4b02007145990
+MD5sum: 61ac74e207b7bc99b77ec1e215c11056
+SHA1: 9cc6febb08e889be1f6970b667f653ea89a1dbf0
+SHA256: d0f9bb0b7d88f11d7db5bb00feef4acc630978c93ab7671b79a0ddd2732e1a3e
+SHA512: 500dc7fb7bde5942d5c395ca92094bbbccc486ad6b49ddd45f5640d5ebebcf598198ea5e2ad289bbf2c32dbad2375ad222a2d5490a5ebadf68e67cebeebbed56
 Homepage: https://www.tcl-lang.org/
 Description: Powerful but easy to learn dynamic programming language
 
@@ -4115,11 +4115,11 @@ Suggests: termux-api
 Conflicts: procps (<< 3.3.15-2)
 Breaks: termux-keyring (<< 1.9)
 Filename: pool/termux-tools_1.46.0+really1.45.0-1_aarch64.deb
-Size: 33708
-MD5sum: 6dd5eac10f59497ad5f205fabee45644
-SHA1: 363320c06fd81ffcc3fc1c8c050cd2f24f6f2d03
-SHA256: 052fff48c92189a754c14aab3b4a985570f7eae85f9a21a814a68778c44ed831
-SHA512: ceb614b5c2f845031265fa9273c4aa1a0b701915a3e8c125bb18b7793066d2cd16d53b23c6d3d3068b8220220da97de30215e4bb7f59971abb46c9009c0958df
+Size: 33720
+MD5sum: 486e9c95c55ed1592a4c10f392a6a1a4
+SHA1: 630e19e116d3b90942e750fbe944bcd08a0748c4
+SHA256: cac16e649da282329fb678e220dfe56bf19032c39117a662f0efbbbb7a74d7a4
+SHA512: c40f6b1e8774bfbd7ee9d1b16a64927ee2376f735f098ed4ccb2ff1202cc302cc2773b7446036b4986fad82ee8b3edba004ac98b8f98f5f433ae27107f9adb75
 Homepage: https://termux.dev/
 Description: Basic system tools for Termux
 

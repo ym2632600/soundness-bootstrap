@@ -1,4 +1,2 @@
-attempt 1: https://mirrors.ocf.berkeley.edu/gnu
-attempt 2: https://mirrors.ocf.berkeley.edu/gnu
-attempt 3: https://mirrors.ocf.berkeley.edu/gnu
-attempt 4: https://mirrors.ocf.berkeley.edu/gnu
+attempt 1: https://mirrors.dotsrc.org/gnu
+packages.list attempt 1: https://mirrors.ocf.berkeley.edu/gnu

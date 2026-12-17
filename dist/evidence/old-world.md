@@ -18,7 +18,7 @@ deb https://ym2632600.github.io/soundness-bootstrap/ stable main
 ```
 {
   "zip": "dist/bootstrap-aarch64.zip",
-  "zip_size_bytes": 36744986,
+  "zip_size_bytes": 36744826,
   "entries": 3689,
   "elf_files": 342,
   "text_files": 1726,
