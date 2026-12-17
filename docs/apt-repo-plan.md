@@ -1,6 +1,33 @@
 # Scoped plan: an apt repository for the Soundness prefix
 
-Status: plan only. Nothing here is built. Written 2026-12-17.
+Status: shipped 2026-12-17. Option 1 below is what was built. This file keeps the
+planning that got there, with the measured numbers filled in.
+
+## What shipped
+
+- Repository: <https://ym2632600.github.io/soundness-bootstrap/>, served from the
+  `gh-pages` branch of this repo by GitHub Pages. No credentials, no cost.
+- Index: 288 packages, `dists/stable/main/binary-aarch64/Packages`, signed
+  `Release` and `InRelease`. One RSA-4096 key, no expiry, uid
+  `Soundness Archive Signing Key`, public half shipped in the bootstrap at
+  `share/termux-keyring/soundness-archive-keyring.gpg` and symlinked into
+  `etc/apt/trusted.gpg.d` by the keyring recipe itself.
+- Package set: the bootstrap set plus the packages named in `packages.list`
+  (tranche 1: git, openssh, rsync, wget, tree, htop, tmux, jq, vim). The runtime
+  closure of `termux-tools` plus those, 79 packages, is verified to carry only
+  `/data/data/dev.soundness.harness/files/usr` and to match the index by sha256.
+- The bootstrap points at it: `etc/apt/sources.list` inside the zip is one line,
+  `deb https://ym2632600.github.io/soundness-bootstrap/ stable main`, and the
+  upstream Termux repositories are not listed.
+- Measured cost, on `ubuntu-latest`: a cold build of the repository and the zip is
+  1h 32m 18s, of which compiling is 1h 24m. A rebuild with nothing changed is
+  7m 06s, because the built packages and the vendored sources come from cache and
+  nothing is compiled. Both were verified the same way and both passed.
+- Growth: the published site is about 175 MB. Pages allows 1 GB published and
+  100 GB a month of bandwidth, so tranche 2 fits and a full mirror does not.
+
+The rest of this file is the original plan, kept because the reasoning and the
+alternatives still apply to any next tranche.
 
 ## What is wrong today
 
@@ -118,14 +145,22 @@ upstream uses (`scripts/aptly_api.sh`).
 
 ### Work to add to this repo
 
-1. A second workflow that builds the curated package set (same image, same
-   prefix patch) and keeps the `.deb` files as artifacts.
-2. A publish job: `apt-ftparchive packages . > Packages`, `Release`, sign, and
-   push to the pages repository.
-3. A patch to `packages/apt/build.sh:77` and `packages/termux-keyring/build.sh`
-   in the ephemeral clone (never upstream), so the next bootstrap points at our
-   repository and trusts our key.
-4. A rebuild of the bootstrap zip so it carries the new sources and key. That
-   rebuild is the same run as today, 45-65 minutes per ABI.
+All four are done, in one workflow (`.github/workflows/build-bootstrap-aarch64.yml`):
+
+1. The package set is built from `packages.list`, one recipe name per line, in
+   the same run as the bootstrap. Adding a package is one line.
+2. The publish job: `apt-ftparchive packages` over the debs, a `Release` with
+   Origin/Label Soundness, signed `Release.gpg` and `InRelease`, force-pushed to
+   `gh-pages` with a `.nojekyll` file.
+3. `patches/0003` adds the public key to the keyring recipe, `patches/0004`
+   rewrites the sources.list line in `packages/apt/build.sh:77`. Both are applied
+   in the ephemeral clone; nothing upstream is touched.
+4. The same run rebuilds the zip, so it carries the new sources and the key.
+
+Next tranche, if it is wanted: add recipe names to `packages.list`. Cost is the
+packages themselves plus their dependency trees, roughly the same per-package
+rate the cold build shows (288 packages and their build dependencies in about
+84 minutes of compiling on four cores). The first build after a change is a cold
+one; every build after that with the same inputs is a 7-minute rebuild.
 
 Money: zero. The only cost is CI minutes and the maintenance of a signing key.
