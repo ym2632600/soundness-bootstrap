@@ -275,6 +275,88 @@ jobs:
           docker image inspect "${BUILDER_IMAGE}" \
             --format '{{.Id}} {{index .RepoDigests 0}}' | tee dist/evidence/builder-image.txt
 
+      - name: Compute the built-package cache key
+        id: debkey
+        run: |
+          set -euo pipefail
+          mkdir -p dist/evidence
+          # The key must change exactly when the .deb output would change, and it has
+          # to be computable before anything is built. termux-packages is pinned to a
+          # commit, so that commit fixes every recipe, every source URL and every source
+          # checksum; the rest of the inputs are our own patches, the keyring, the package
+          # list, the build flags in this file, and the builder image digest.
+          {
+            echo "termux-packages commit: ${TERMUX_PACKAGES_COMMIT}"
+            echo "architectures: aarch64"
+            echo "add: libcurl liblzma"
+            echo "packages.list sha256: $(sha256sum packages.list | cut -d' ' -f1)"
+            echo "patches sha256: $(find patches -type f -name '*.patch' | sort | xargs sha256sum | sha256sum | cut -d' ' -f1)"
+            echo "keys sha256: $(find keys -type f | sort | xargs sha256sum | sha256sum | cut -d' ' -f1)"
+            echo "workflow sha256: $(sha256sum .github/workflows/build-bootstrap-aarch64.yml | cut -d' ' -f1)"
+            echo "builder image: $(cat dist/evidence/builder-image.txt)"
+          } > dist/evidence/deb-cache-inputs.txt
+          digest=$(sha256sum dist/evidence/deb-cache-inputs.txt | cut -d' ' -f1)
+          echo "digest=${digest}" >> "$GITHUB_OUTPUT"
+          echo "built-package cache key: debs-${digest}"
+          cat dist/evidence/deb-cache-inputs.txt
+
+      - name: Restore the built-package cache
+        id: debcache
+        uses: actions/cache/restore@v4
+        with:
+          path: deb-cache
+          key: debs-${{ steps.debkey.outputs.digest }}
+
+      - name: Put the cached packages where the build looks for them
+        run: |
+          set -uo pipefail
+          mkdir -p dist/evidence
+          if [ ! -d deb-cache/debs ] || [ ! -f deb-cache/deb-manifest.tsv ]; then
+            echo "cache miss: this build compiles every package" | tee dist/evidence/deb-cache.md
+            exit 0
+          fi
+          mkdir -p termux-packages/output build-state/data/.built-packages
+          restored=0; rejected=0
+          while IFS=$'\t' read -r sum pkg ver arch file; do
+            [ -n "${sum:-}" ] || continue
+            src="deb-cache/debs/$file"
+            if [ ! -f "$src" ]; then
+              echo "cached deb $file is missing from the cache"
+              rejected=$((rejected + 1)); continue
+            fi
+            if [ "$(sha256sum "$src" | cut -d' ' -f1)" != "$sum" ]; then
+              echo "cached deb $file does not match its sha256"
+              rejected=$((rejected + 1)); continue
+            fi
+            cp -f "$src" "termux-packages/output/$file"
+            restored=$((restored + 1))
+          done < deb-cache/deb-manifest.tsv
+          if [ "$rejected" != 0 ]; then
+            echo "cache rejected ($rejected bad entries): clearing it and building from source"
+            rm -f termux-packages/output/*.deb
+            {
+              echo "# Built-package cache"
+              echo
+              echo "Rejected: $rejected of $((restored + rejected)) cached debs failed their sha256."
+              echo "This build compiles every package."
+            } > dist/evidence/deb-cache.md
+            exit 0
+          fi
+          cp -f deb-cache/markers/* build-state/data/.built-packages/ 2>/dev/null || true
+          {
+            echo "# Built-package cache"
+            echo
+            echo "Hit. Key: debs-${{ steps.debkey.outputs.digest }}"
+            echo
+            echo "- debs restored into termux-packages/output: $restored"
+            echo "- build markers restored: $(ls -1 build-state/data/.built-packages | wc -l)"
+            echo "- every restored deb matched the sha256 recorded when it was built"
+            echo
+            echo "The build scripts treat a package as done when its marker holds the current"
+            echo "version, so a package restored here is skipped instead of compiled."
+          } > dist/evidence/deb-cache.md
+          cat dist/evidence/deb-cache.md
+
       - name: Build the bootstrap packages from source
         run: |
           set -uo pipefail
@@ -300,24 +382,36 @@ jobs:
           for attempt in 1 2 3 4; do
             echo "=== build attempt ${attempt} of 4 ==="
             # A mirror that worked an hour ago may not work now, so every attempt picks
-            # again instead of retrying a host that has stopped delivering.
-            if ! mirror=$(bash ../scripts/pick_gnu_mirror.sh); then
-              echo "=== no GNU mirror is delivering files; waiting before attempt ${attempt} again ==="
-              sleep 180
-              continue
+            # again instead of retrying a host that has stopped delivering. A missing
+            # mirror is not fatal any more: vendored sources need no mirror, so the build
+            # runs and anything not vendored fails with the download error in the log.
+            mirror=""
+            if mirror=$(bash ../scripts/pick_gnu_mirror.sh); then
+              echo "mirror for attempt ${attempt}: $mirror"
+              echo "attempt ${attempt}: $mirror" >> ../dist/evidence/gnu-mirror.txt
+              swap_mirror "$PLACEHOLDER" "$mirror"
+            else
+              mirror=""
+              echo "=== no GNU mirror answered; building anyway, vendored sources need none ==="
+              echo "attempt ${attempt}: none" >> ../dist/evidence/gnu-mirror.txt
             fi
-            echo "mirror for attempt ${attempt}: $mirror"
-            echo "attempt ${attempt}: $mirror" >> ../dist/evidence/gnu-mirror.txt
-            swap_mirror "$PLACEHOLDER" "$mirror"
-            if ./scripts/run-docker.sh env TERMUX_TOPDIR=/home/builder/termux-packages/output/termux-build \
+            # The build scripts record a finished package in /data/data/.built-packages
+            # inside the container, which dies with the runner. Mounting a host directory
+            # there is what lets a restored marker make a package skip instead of compile.
+            # The variable has to be set on the host side: run-docker.sh reads it when it
+            # creates the container, and setting it through `env` would only reach the
+            # inside of the container, after the mount decision was already made.
+            mkdir -p "$(cd .. && pwd)/build-state/data"
+            if TERMUX_DOCKER_RUN_EXTRA_ARGS="--volume $(cd .. && pwd)/build-state/data:/data" \
+                 ./scripts/run-docker.sh env TERMUX_TOPDIR=/home/builder/termux-packages/output/termux-build \
                  ./scripts/build-bootstraps.sh --architectures aarch64 \
                  --add libcurl --add liblzma 2>&1 | tee -a ../build.log \
                 && [ -n "$(ls output/*.deb 2>/dev/null)" ]; then
-              swap_mirror "$mirror" "$PLACEHOLDER"
+              [ -n "$mirror" ] && swap_mirror "$mirror" "$PLACEHOLDER"
               ok=1
               break
             fi
-            swap_mirror "$mirror" "$PLACEHOLDER"
+            [ -n "$mirror" ] && swap_mirror "$mirror" "$PLACEHOLDER"
             echo "=== attempt ${attempt} failed or produced no debs; retrying with the packages already built ==="
             # Long enough for a registry rate limit to clear: apt's build pulls Gradle
             # artifacts from Maven Central, which answers 429 on shared runner IPs.
@@ -345,21 +439,25 @@ jobs:
           ok=0
           for attempt in 1 2 3; do
             echo "=== packages.list build attempt ${attempt} of 3 ==="
-            if ! mirror=$(bash ../scripts/pick_gnu_mirror.sh); then
-              echo "=== no GNU mirror is delivering files; waiting before attempt ${attempt} again ==="
-              sleep 180
-              continue
+            mirror=""
+            if mirror=$(bash ../scripts/pick_gnu_mirror.sh); then
+              echo "mirror for packages.list attempt ${attempt}: $mirror"
+              echo "packages.list attempt ${attempt}: $mirror" >> ../dist/evidence/gnu-mirror.txt
+              swap_mirror "$PLACEHOLDER" "$mirror"
+            else
+              mirror=""
+              echo "=== no GNU mirror answered; building anyway, vendored sources need none ==="
+              echo "packages.list attempt ${attempt}: none" >> ../dist/evidence/gnu-mirror.txt
             fi
-            echo "mirror for packages.list attempt ${attempt}: $mirror"
-            echo "packages.list attempt ${attempt}: $mirror" >> ../dist/evidence/gnu-mirror.txt
-            swap_mirror "$PLACEHOLDER" "$mirror"
-            if ./scripts/run-docker.sh env TERMUX_TOPDIR=/home/builder/termux-packages/output/termux-build \
+            mkdir -p "$(cd .. && pwd)/build-state/data"
+            if TERMUX_DOCKER_RUN_EXTRA_ARGS="--volume $(cd .. && pwd)/build-state/data:/data" \
+                 ./scripts/run-docker.sh env TERMUX_TOPDIR=/home/builder/termux-packages/output/termux-build \
                  ./build-package.sh -a aarch64 "${pkgs[@]}" 2>&1 | tee -a ../build.log; then
-              swap_mirror "$mirror" "$PLACEHOLDER"
+              [ -n "$mirror" ] && swap_mirror "$mirror" "$PLACEHOLDER"
               ok=1
               break
             fi
-            swap_mirror "$mirror" "$PLACEHOLDER"
+            [ -n "$mirror" ] && swap_mirror "$mirror" "$PLACEHOLDER"
             sleep 180
           done
           if [ "$ok" != 1 ]; then
@@ -368,6 +466,49 @@ jobs:
           fi
           echo "debs in output: $(ls -1 output/*.deb | wc -l)"
           printf '%s\n' "${pkgs[@]}" > ../dist/evidence/packages-list.txt
+
+      - name: Record the built packages and stage them for the cache
+        run: |
+          set -euo pipefail
+          mkdir -p deb-cache/debs deb-cache/markers dist/evidence
+          rm -f deb-cache/debs/*.deb deb-cache/markers/* 2>/dev/null || true
+          : > deb-cache/deb-manifest.tsv
+          compiled=0
+          for f in termux-packages/output/*.deb; do
+            [ -e "$f" ] || continue
+            base=$(basename "$f")
+            cp -f "$f" "deb-cache/debs/$base"
+            pkg=$(dpkg-deb -f "$f" Package)
+            ver=$(dpkg-deb -f "$f" Version)
+            arch=$(dpkg-deb -f "$f" Architecture)
+            printf '%s\t%s\t%s\t%s\t%s\n' \
+              "$(sha256sum "$f" | cut -d' ' -f1)" "$pkg" "$ver" "$arch" "$base" >> deb-cache/deb-manifest.tsv
+            compiled=$((compiled + 1))
+          done
+          cp -f build-state/data/.built-packages/* deb-cache/markers/ 2>/dev/null || true
+          markers=$(ls -1 deb-cache/markers 2>/dev/null | wc -l)
+          {
+            echo "# Built packages"
+            echo
+            echo "- debs in output: $compiled"
+            echo "- build markers: $markers"
+            echo "- cache key: debs-${{ steps.debkey.outputs.digest }}"
+            echo "- cache was: ${{ steps.debcache.outputs.cache-hit == 'true' && 'hit (packages restored, not compiled)' || 'miss (packages compiled in this run)' }}"
+            echo "- build steps finished at: $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+            echo
+            echo "## packages and versions"
+            echo '```'
+            cut -f2,3,4 deb-cache/deb-manifest.tsv | sort
+            echo '```'
+          } > dist/evidence/deb-packages.md
+          head -12 dist/evidence/deb-packages.md
+
+      - name: Save the built-package cache
+        if: steps.debcache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: deb-cache
+          key: debs-${{ steps.debkey.outputs.digest }}
 
       - name: Vendor the sources this build downloaded
         env:
@@ -643,6 +784,11 @@ jobs:
             echo "## Release signature"
             echo '```'
             gpg --verify repo/dists/stable/InRelease 2>&1 | head -5
+            echo '```'
+            echo
+            echo "## build mode"
+            echo '```'
+            grep -m1 'cache was' dist/evidence/deb-packages.md || echo "no deb-packages evidence"
             echo '```'
             echo
             echo "## dependency resolution and payload check"
