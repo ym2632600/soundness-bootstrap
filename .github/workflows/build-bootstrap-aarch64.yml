@@ -146,35 +146,72 @@ jobs:
           docker image inspect "${BUILDER_IMAGE}" \
             --format '{{.Id}} {{index .RepoDigests 0}}' | tee dist/evidence/builder-image.txt
 
-      - name: Build the aarch64 bootstrap from source
+      - name: Build the bootstrap packages from source
         run: |
           set -uo pipefail
           cd termux-packages
+          # build-bootstraps.sh builds the bootstrap package list and its build
+          # dependencies. It also assembles a zip, which is not the artifact we ship:
+          # its extract step unpacks every deb in output/, including build-only
+          # dependencies (tcl, docbook-xsl, gnupg, tor...), which made a 111 MB zip.
+          # The zip we ship is assembled below by generate-bootstraps.sh from a local
+          # apt repository, so only the runtime dependency closure is included.
+          # curl, xz-utils and bzip2 are on generate-bootstraps.sh's package list and not
+          # on build-bootstraps.sh's, so they are added here.
           # A failed package build leaves the packages that already built in place, and
           # build-bootstraps.sh skips those on the next run, so an attempt resumes instead
           # of starting over. Download failures are the usual cause.
           ok=0
           for attempt in 1 2 3; do
             echo "=== build attempt ${attempt} of 3 ==="
-            if ./scripts/run-docker.sh ./scripts/build-bootstraps.sh --architectures aarch64 2>&1 | tee -a ../build.log \
-                && [ -s output/bootstrap-aarch64.zip ]; then
+            if ./scripts/run-docker.sh ./scripts/build-bootstraps.sh --architectures aarch64 \
+                 --add curl --add xz-utils --add bzip2 2>&1 | tee -a ../build.log \
+                && [ -n "$(ls output/*.deb 2>/dev/null)" ]; then
               ok=1
               break
             fi
-            echo "=== attempt ${attempt} failed or produced no zip; retrying with the packages already built ==="
+            echo "=== attempt ${attempt} failed or produced no debs; retrying with the packages already built ==="
             sleep 20
           done
           if [ "$ok" != 1 ]; then
-            echo "bootstrap build failed after 3 attempts"
+            echo "package build failed after 3 attempts"
             exit 1
           fi
-          ls -l output/bootstrap-aarch64.zip
+          ls -1 output/*.deb | wc -l
+
+      - name: Build a local apt repository from the debs
+        run: |
+          set -euo pipefail
+          command -v apt-ftparchive > /dev/null || (sudo apt-get update -qq && sudo apt-get install -y apt-utils)
+          rm -rf repo
+          mkdir -p repo/dists/stable/main/binary-aarch64
+          cp termux-packages/output/*.deb repo/
+          cd repo
+          apt-ftparchive packages . > dists/stable/main/binary-aarch64/Packages
+          gzip -kf dists/stable/main/binary-aarch64/Packages
+          echo "debs in local repo: $(ls -1 *.deb | wc -l)"
+          echo "packages in Packages index: $(grep -c '^Package:' dists/stable/main/binary-aarch64/Packages)"
+          ls -1 *.deb > ../dist/evidence/local-repo-debs.txt
+
+      - name: Assemble the bootstrap from the local repository
+        run: |
+          set -euo pipefail
+          cd termux-packages
+          # The same script Termux uses for the published bootstrap archives, pointed at
+          # the local repository. It resolves the runtime dependency closure from the
+          # Packages index and extracts only that, so the result has the package set the
+          # upstream zip has.
+          ./scripts/generate-bootstraps.sh --architectures aarch64 \
+            --repository "file://${GITHUB_WORKSPACE}/repo" 2>&1 | tee -a ../build.log
+          ls -l bootstrap-aarch64.zip
+          # A zip that big means the package set came out wrong again.
+          test "$(stat -c %s bootstrap-aarch64.zip)" -lt 95000000
 
       - name: Measure the new bootstrap
         run: |
           set -euo pipefail
           ls -1 termux-packages/output/*.deb > dist/evidence/debs.txt
-          cp termux-packages/output/bootstrap-aarch64.zip dist/bootstrap-aarch64.zip
+          cp termux-packages/bootstrap-aarch64.zip dist/bootstrap-aarch64.zip
           sha256sum dist/bootstrap-aarch64.zip | tee dist/bootstrap-aarch64.zip.sha256
           python3 scripts/verify_bootstrap.py dist/bootstrap-aarch64.zip \
             --md dist/evidence/after.md \
