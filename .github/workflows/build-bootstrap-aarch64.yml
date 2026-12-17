@@ -10,8 +10,9 @@ name: build-bootstrap-aarch64
 on:
   push:
     branches: [main]
-    paths-ignore:
-      - 'dist/**'
+    paths:
+      - 'scripts/**'
+      - '.github/workflows/**'
   workflow_dispatch:
 
 permissions:
@@ -125,6 +126,16 @@ jobs:
           done
           echo "remaining mirrors.kernel.org references:"
           grep -rn 'mirrors\.kernel\.org' packages/ root-packages/ x11-packages/ 2>/dev/null | head -20 || true
+
+          # build-bootstraps.sh moves the finished zip to the mount root, but the
+          # restricted AppArmor profile the build runs under only allows writes under
+          # termux-packages/output (scripts/profile-restricted.apparmor: "deny
+          # /home/builder/termux-packages/[^o]** wlk"). Upstream never hits this because
+          # its archive job writes the zip from the host, not from inside the container.
+          # Redirect the final move into output/.
+          sed -i 's|"$TERMUX_PACKAGES_DIRECTORY/"$|"$TERMUX_PACKAGES_DIRECTORY/output/"|' scripts/build-bootstraps.sh
+          grep -n 'TERMUX_PACKAGES_DIRECTORY/output/' scripts/build-bootstraps.sh
+
           git diff > ../dist/evidence/build-tree-patches.diff
           wc -l ../dist/evidence/build-tree-patches.diff
 
@@ -145,24 +156,25 @@ jobs:
           ok=0
           for attempt in 1 2 3; do
             echo "=== build attempt ${attempt} of 3 ==="
-            if ./scripts/run-docker.sh ./scripts/build-bootstraps.sh --architectures aarch64 2>&1 | tee -a ../build.log; then
+            if ./scripts/run-docker.sh ./scripts/build-bootstraps.sh --architectures aarch64 2>&1 | tee -a ../build.log \
+                && [ -s output/bootstrap-aarch64.zip ]; then
               ok=1
               break
             fi
-            echo "=== attempt ${attempt} failed; retrying with the packages already built ==="
+            echo "=== attempt ${attempt} failed or produced no zip; retrying with the packages already built ==="
             sleep 20
           done
           if [ "$ok" != 1 ]; then
             echo "bootstrap build failed after 3 attempts"
             exit 1
           fi
-          ls -l bootstrap-aarch64.zip
+          ls -l output/bootstrap-aarch64.zip
 
       - name: Measure the new bootstrap
         run: |
           set -euo pipefail
           ls -1 termux-packages/output/*.deb > dist/evidence/debs.txt
-          cp termux-packages/bootstrap-aarch64.zip dist/bootstrap-aarch64.zip
+          cp termux-packages/output/bootstrap-aarch64.zip dist/bootstrap-aarch64.zip
           sha256sum dist/bootstrap-aarch64.zip | tee dist/bootstrap-aarch64.zip.sha256
           python3 scripts/verify_bootstrap.py dist/bootstrap-aarch64.zip \
             --md dist/evidence/after.md \
