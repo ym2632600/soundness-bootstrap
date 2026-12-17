@@ -1,0 +1,207 @@
+name: build-bootstrap-aarch64
+
+# Rebuilds the Termux bootstrap from termux-packages source with the app prefix
+# re-pointed to /data/data/dev.soundness.harness/files/usr, then measures the
+# result and commits the zip plus the evidence under dist/.
+#
+# No releases and no tags: the artifact lives in the repo tree so it can be
+# fetched with a plain HTTPS GET.
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - 'dist/**'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-bootstrap-aarch64
+  cancel-in-progress: false
+
+env:
+  NEW_APP_PACKAGE: dev.soundness.harness
+  NEW_PREFIX: /data/data/dev.soundness.harness/files/usr
+  # termux-packages master at the time this repo was created. The build is only
+  # reproducible against this commit; bump it deliberately.
+  TERMUX_PACKAGES_COMMIT: 17e86bdd15d120aa235e9dfe049ad57a95f9284b
+  BUILDER_IMAGE: ghcr.io/termux/package-builder:latest
+  # The bootstrap the fork consumes today (app/build.gradle, packageVariant
+  # apt-android-7), used only to produce a before/after comparison.
+  UPSTREAM_BOOTSTRAP_URL: https://github.com/termux/termux-packages/releases/download/bootstrap-2026.02.12-r1%2Bapt.android-7/bootstrap-aarch64.zip
+
+jobs:
+  build:
+    name: aarch64 bootstrap for ${{ env.NEW_PREFIX }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Show runner
+        run: |
+          uname -a
+          docker --version
+          df -h /
+
+      - name: Free disk space
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc \
+            /opt/hostedtoolcache/CodeQL /usr/local/share/boost /usr/share/swift \
+            /usr/local/lib/node_modules
+          sudo docker image prune -af || true
+          df -h /
+
+      - name: Baseline - measure the upstream com.termux bootstrap
+        run: |
+          set -euo pipefail
+          mkdir -p dist/evidence
+          curl -sSL -o upstream-bootstrap-aarch64.zip "${UPSTREAM_BOOTSTRAP_URL}"
+          sha256sum upstream-bootstrap-aarch64.zip | tee dist/evidence/upstream.sha256
+          python3 scripts/verify_bootstrap.py upstream-bootstrap-aarch64.zip \
+            --md dist/evidence/before-upstream.md \
+            --json dist/evidence/before-upstream.json
+
+      - name: Fetch termux-packages at the pinned commit
+        run: |
+          set -euo pipefail
+          mkdir -p termux-packages
+          cd termux-packages
+          git init -q
+          git remote add origin https://github.com/termux/termux-packages.git
+          git fetch -q --depth 1 origin "${TERMUX_PACKAGES_COMMIT}"
+          git checkout -q FETCH_HEAD
+          echo "termux-packages commit: $(git rev-parse HEAD)"
+
+      - name: Inventory com.termux references in the build tree
+        run: |
+          set -euo pipefail
+          cd termux-packages
+          {
+            echo "# com.termux references in the termux-packages build tree"
+            echo
+            echo "## scripts/properties.sh"
+            echo '```'
+            grep -n 'com\.termux' scripts/properties.sh || true
+            echo '```'
+            echo
+            echo "## files under scripts/ mentioning com.termux: $(grep -rl 'com\.termux' scripts/ | wc -l)"
+            echo '```'
+            grep -rl 'com\.termux' scripts/ || true
+            echo '```'
+            echo
+            echo "## package recipes mentioning com.termux: $(grep -rl 'com\.termux' packages/*/build.sh 2>/dev/null | wc -l)"
+            echo '```'
+            grep -rn 'com\.termux' packages/*/build.sh 2>/dev/null | head -80 || true
+            echo '```'
+          } > ../dist/evidence/build-tree-inventory.md
+          cat ../dist/evidence/build-tree-inventory.md
+
+      - name: Point the build at the new app package
+        run: |
+          set -euo pipefail
+          cd termux-packages
+          sed -i "s|^TERMUX_APP__PACKAGE_NAME=\"com.termux\"|TERMUX_APP__PACKAGE_NAME=\"${NEW_APP_PACKAGE}\"|" scripts/properties.sh
+          grep -n '^TERMUX_APP__PACKAGE_NAME=' scripts/properties.sh
+          grep -q "^TERMUX_APP__PACKAGE_NAME=\"${NEW_APP_PACKAGE}\"$" scripts/properties.sh
+          git diff -- scripts/properties.sh > ../dist/evidence/properties-sh.diff
+          cat ../dist/evidence/properties-sh.diff
+
+      - name: Pull the package builder image
+        run: |
+          set -euo pipefail
+          docker pull "${BUILDER_IMAGE}"
+          docker image inspect "${BUILDER_IMAGE}" \
+            --format '{{.Id}} {{index .RepoDigests 0}}' | tee dist/evidence/builder-image.txt
+
+      - name: Build the aarch64 bootstrap from source
+        run: |
+          set -euo pipefail
+          cd termux-packages
+          ./scripts/run-docker.sh ./scripts/build-bootstraps.sh --architectures aarch64 2>&1 | tee ../build.log
+          ls -l bootstrap-aarch64.zip
+
+      - name: Measure the new bootstrap
+        run: |
+          set -euo pipefail
+          ls -1 termux-packages/output/*.deb > dist/evidence/debs.txt
+          cp termux-packages/bootstrap-aarch64.zip dist/bootstrap-aarch64.zip
+          sha256sum dist/bootstrap-aarch64.zip | tee dist/bootstrap-aarch64.zip.sha256
+          python3 scripts/verify_bootstrap.py dist/bootstrap-aarch64.zip \
+            --md dist/evidence/after.md \
+            --json dist/evidence/after.json
+          {
+            echo "# Build facts"
+            echo
+            echo "- target app package: ${NEW_APP_PACKAGE}"
+            echo "- target prefix: ${NEW_PREFIX}"
+            echo "- termux-packages commit: ${TERMUX_PACKAGES_COMMIT}"
+            echo "- package builder image: $(cat dist/evidence/builder-image.txt)"
+            echo "- deb packages built: $(wc -l < dist/evidence/debs.txt)"
+            echo "- zip size: $(stat -c %s dist/bootstrap-aarch64.zip) bytes"
+            echo "- zip sha256: $(cut -d' ' -f1 dist/bootstrap-aarch64.zip.sha256)"
+            echo "- zip entries: $(jq -r '.entries' dist/evidence/after.json)"
+            echo "- ELF files: $(jq -r '.elf_files' dist/evidence/after.json)"
+            echo "- com.termux occurrences remaining: $(jq -r '.total_occurrences' dist/evidence/after.json)"
+            echo "- files still containing com.termux: $(jq -r '.files_affected_total' dist/evidence/after.json)"
+          } > dist/evidence/build-facts.md
+          cat dist/evidence/build-facts.md
+          cat dist/evidence/after.md
+
+      - name: Record what still points at the old world
+        run: |
+          set -euo pipefail
+          {
+            echo "# References that are not the app prefix"
+            echo
+            echo "## apt sources shipped inside the bootstrap"
+            echo '```'
+            unzip -p dist/bootstrap-aarch64.zip etc/apt/sources.list 2>/dev/null || echo "(no etc/apt/sources.list)"
+            echo '```'
+            echo
+            echo "## bootstrap files that mention packages.termux.dev"
+            echo '```'
+            for f in $(unzip -Z1 dist/bootstrap-aarch64.zip | grep -E '^(etc/apt|var/lib/apt|etc/profile.d)'); do
+              if unzip -p dist/bootstrap-aarch64.zip "$f" 2>/dev/null | grep -q 'termux\.dev'; then
+                echo "$f"
+              fi
+            done
+            echo '```'
+            echo
+            echo "## termux.dev / termux.com counts in the new bootstrap"
+            echo '```'
+            python3 scripts/verify_bootstrap.py dist/bootstrap-aarch64.zip \
+              --needle packages.termux.dev --needle termux.dev --needle termux.com --top 10 2>/dev/null \
+              | sed -n '1,80p' || true
+            echo '```'
+          } > dist/evidence/old-world.md
+          cat dist/evidence/old-world.md
+
+      - name: Save the build log tail as evidence
+        if: always()
+        run: |
+          if [ -f build.log ]; then
+            tail -n 4000 build.log > dist/evidence/build-log-tail.txt || true
+            wc -l build.log dist/evidence/build-log-tail.txt || true
+          fi
+
+      - name: Upload artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: bootstrap-aarch64-${{ env.NEW_APP_PACKAGE }}
+          path: |
+            dist/
+            build.log
+
+      - name: Commit the artifact and the evidence
+        if: success()
+        run: |
+          set -euo pipefail
+          git config user.name "soundness-bootstrap"
+          git config user.email "ym2632600@users.noreply.github.com"
+          git add dist
+          git commit -m "bootstrap-aarch64 for ${NEW_PREFIX} (termux-packages ${TERMUX_PACKAGES_COMMIT})"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
