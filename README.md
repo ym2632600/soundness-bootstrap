@@ -81,26 +81,56 @@ loader is not the problem: the compiled-in prefix is.
 1. downloads the upstream zip and measures it (the "before" table);
 2. clones termux-packages at the pinned commit;
 3. changes one line of `scripts/properties.sh`:
-   `TERMUX_APP__PACKAGE_NAME="com.termux"` -> `TERMUX_APP__PACKAGE_NAME="dev.soundness.harness"`;
+   `TERMUX_APP__PACKAGE_NAME="com.termux"` -> `TERMUX_APP__PACKAGE_NAME="dev.soundness.harness"`,
+   and redirects `mirrors.kernel.org/gnu` downloads to `ftp.gnu.org` (that host
+   stopped answering on 2026-12-17; same files, same checksums);
 4. pulls `ghcr.io/termux/package-builder:latest` and runs
-   `./scripts/run-docker.sh ./scripts/build-bootstraps.sh --architectures aarch64`
-   inside it, which builds the ~40 bootstrap packages from source and assembles
-   the zip;
-5. measures the new zip (`scripts/verify_bootstrap.py`), records what still
+   `./scripts/run-docker.sh ./scripts/build-bootstraps.sh --architectures aarch64
+   --add curl --add xz-utils --add bzip2` inside it, which builds the bootstrap
+   packages and their build dependencies from source and leaves the `.deb` files
+   in `termux-packages/output/`;
+5. builds a local apt repository from those debs with `apt-ftparchive`, then runs
+   the script Termux uses for its own published archives,
+   `./scripts/generate-bootstraps.sh --architectures aarch64 --repository
+   file://$PWD/repo`. That resolves the runtime dependency closure from the
+   `Packages` index, so the zip carries the same package set the upstream zip
+   does, not the build-only dependencies;
+6. measures the new zip (`scripts/verify_bootstrap.py`), records what still
    points at the old world, and commits `dist/` back to the branch.
+
+Step 4's own zip is deliberately discarded: `build-bootstraps.sh` unpacks every
+`.deb` in `output/`, build-only dependencies included, and that came out at
+111 MB (over GitHub's 100 MB file limit) in the first successful run.
+
+Only aarch64 is built, because that is the phone. Adding another ABI is the same
+run with a different `--architectures` value plus a matching `--repository`
+layout (`dists/stable/main/binary-<arch>/Packages`); each ABI is a full rebuild
+of the same package set, so four ABIs is roughly four times the runner time and
+four artifacts.
 
 Nothing is published as a release or a tag. The zip is a file in the repo tree.
 
 ## Reproduce it
 
-Locally, on any x86_64 Linux with Docker:
+Locally, on any x86_64 Linux with Docker and `apt-ftparchive`:
 
 ```bash
 git clone https://github.com/termux/termux-packages
 cd termux-packages
 git checkout 17e86bdd15d120aa235e9dfe049ad57a95f9284b
 sed -i 's|^TERMUX_APP__PACKAGE_NAME="com.termux"|TERMUX_APP__PACKAGE_NAME="dev.soundness.harness"|' scripts/properties.sh
-./scripts/run-docker.sh ./scripts/build-bootstraps.sh --architectures aarch64
+grep -rl 'mirrors\.kernel\.org/gnu/' packages/ root-packages/ x11-packages/ \
+  | xargs sed -i 's|https://mirrors\.kernel\.org/gnu/|https://ftp.gnu.org/gnu/|g'
+./scripts/run-docker.sh ./scripts/build-bootstraps.sh --architectures aarch64 \
+  --add curl --add xz-utils --add bzip2
+
+# local apt repository from the built debs
+mkdir -p ../repo/dists/stable/main/binary-aarch64
+cp output/*.deb ../repo/
+(cd ../repo && apt-ftparchive packages . > dists/stable/main/binary-aarch64/Packages)
+
+# the zip, assembled from that repository
+./scripts/generate-bootstraps.sh --architectures aarch64 --repository "file://$(cd ../repo && pwd)"
 # result: ./bootstrap-aarch64.zip
 python3 /path/to/scripts/verify_bootstrap.py bootstrap-aarch64.zip
 ```
@@ -108,10 +138,8 @@ python3 /path/to/scripts/verify_bootstrap.py bootstrap-aarch64.zip
 On GitHub, push to `main` or run the `build-bootstrap-aarch64` workflow
 manually. Expect roughly an hour on a hosted runner for aarch64 alone.
 
-Other ABIs: add them to `--architectures` (`arm`, `i686`, `x86_64`). Each one is
-a full rebuild of the same package set, so four ABIs is roughly four times the
-compute and produces `bootstrap-{arm,i686,x86_64}.zip` as well. The phone is
-aarch64; the other three are only needed if the APK is distributed beyond it.
+Other ABIs: see the note under "How the build works". The phone is aarch64, and
+the app is restricted to arm64-v8a, so the other three are not built.
 
 ## What this does not fix
 
