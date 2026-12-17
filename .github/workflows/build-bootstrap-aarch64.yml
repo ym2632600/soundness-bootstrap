@@ -109,6 +109,25 @@ jobs:
           git diff -- scripts/properties.sh > ../dist/evidence/properties-sh.diff
           cat ../dist/evidence/properties-sh.diff
 
+      - name: Point GNU package downloads at ftp.gnu.org
+        run: |
+          set -euo pipefail
+          cd termux-packages
+          # mirrors.kernel.org stopped answering for /gnu on 2026-12-17: a 30s connect
+          # timeout from the runner and from an unrelated host, and 104 of the recipes
+          # in this tree download from it. ftp.gnu.org serves the same files, so every
+          # TERMUX_PKG_SHA256 still matches. This patch lives only in the ephemeral
+          # clone; nothing is pushed to the upstream repository.
+          mapfile -t files < <(grep -rl 'mirrors\.kernel\.org/gnu/' packages/ root-packages/ x11-packages/ 2>/dev/null || true)
+          echo "recipes pointing at mirrors.kernel.org/gnu: ${#files[@]}"
+          for f in "${files[@]}"; do
+            sed -i 's|https\?://mirrors\.kernel\.org/gnu/|https://ftp.gnu.org/gnu/|g' "$f"
+          done
+          echo "remaining mirrors.kernel.org references:"
+          grep -rn 'mirrors\.kernel\.org' packages/ root-packages/ x11-packages/ 2>/dev/null | head -20 || true
+          git diff > ../dist/evidence/build-tree-patches.diff
+          wc -l ../dist/evidence/build-tree-patches.diff
+
       - name: Pull the package builder image
         run: |
           set -euo pipefail
@@ -118,9 +137,25 @@ jobs:
 
       - name: Build the aarch64 bootstrap from source
         run: |
-          set -euo pipefail
+          set -uo pipefail
           cd termux-packages
-          ./scripts/run-docker.sh ./scripts/build-bootstraps.sh --architectures aarch64 2>&1 | tee ../build.log
+          # A failed package build leaves the packages that already built in place, and
+          # build-bootstraps.sh skips those on the next run, so an attempt resumes instead
+          # of starting over. Download failures are the usual cause.
+          ok=0
+          for attempt in 1 2 3; do
+            echo "=== build attempt ${attempt} of 3 ==="
+            if ./scripts/run-docker.sh ./scripts/build-bootstraps.sh --architectures aarch64 2>&1 | tee -a ../build.log; then
+              ok=1
+              break
+            fi
+            echo "=== attempt ${attempt} failed; retrying with the packages already built ==="
+            sleep 20
+          done
+          if [ "$ok" != 1 ]; then
+            echo "bootstrap build failed after 3 attempts"
+            exit 1
+          fi
           ls -l bootstrap-aarch64.zip
 
       - name: Measure the new bootstrap
@@ -197,11 +232,15 @@ jobs:
             build.log
 
       - name: Commit the artifact and the evidence
-        if: success()
+        if: always()
         run: |
           set -euo pipefail
           git config user.name "soundness-bootstrap"
           git config user.email "ym2632600@users.noreply.github.com"
-          git add dist
-          git commit -m "bootstrap-aarch64 for ${NEW_PREFIX} (termux-packages ${TERMUX_PACKAGES_COMMIT})"
+          git add -A dist
+          if git diff --cached --quiet; then
+            echo "nothing to commit"
+            exit 0
+          fi
+          git commit -m "bootstrap-aarch64 evidence for ${NEW_PREFIX} (termux-packages ${TERMUX_PACKAGES_COMMIT})"
           git push origin "HEAD:${GITHUB_REF_NAME}"
