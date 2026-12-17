@@ -124,6 +124,21 @@ jobs:
           git diff > ../dist/evidence/source-prefix-patches-applied.diff
           wc -l ../dist/evidence/source-prefix-patches-applied.diff
 
+      - name: Install the repository public key into the keyring recipe
+        run: |
+          set -euo pipefail
+          # packages/termux-keyring/build.sh (patched above) installs this file into
+          # share/termux-keyring and the recipe's own loop symlinks every *.gpg there into
+          # etc/apt/trusted.gpg.d, so apt trusts the Soundness repository with no manual
+          # step on the device.
+          gpg --dearmor < keys/soundness-archive-keyring.asc \
+            > termux-packages/packages/termux-keyring/soundness-archive-keyring.gpg
+          ls -l termux-packages/packages/termux-keyring/soundness-archive-keyring.gpg
+          gpg --show-keys --with-colons termux-packages/packages/termux-keyring/soundness-archive-keyring.gpg \
+            | grep -E '^(pub|fpr|uid)' | tee dist/evidence/repository-key.txt
+          sha256sum termux-packages/packages/termux-keyring/soundness-archive-keyring.gpg \
+            | tee dist/evidence/repository-key.sha256
+
       - name: Point GNU package downloads at ftp.gnu.org
         run: |
           set -euo pipefail
@@ -194,19 +209,81 @@ jobs:
           fi
           ls -1 output/*.deb | wc -l
 
-      - name: Build a local apt repository from the debs
+      - name: Build the packages listed in packages.list
+        run: |
+          set -uo pipefail
+          cd termux-packages
+          mapfile -t pkgs < <(grep -vE '^[[:space:]]*(#|$)' ../packages.list)
+          echo "packages from packages.list: ${pkgs[*]}"
+          ok=0
+          for attempt in 1 2 3; do
+            echo "=== packages.list build attempt ${attempt} of 3 ==="
+            if ./scripts/run-docker.sh ./build-package.sh -a aarch64 "${pkgs[@]}" 2>&1 | tee -a ../build.log; then
+              ok=1
+              break
+            fi
+            sleep 180
+          done
+          if [ "$ok" != 1 ]; then
+            echo "packages.list build failed after 3 attempts"
+            exit 1
+          fi
+          echo "debs in output: $(ls -1 output/*.deb | wc -l)"
+          printf '%s\n' "${pkgs[@]}" > ../dist/evidence/packages-list.txt
+
+      - name: Build and sign the apt repository
+        env:
+          APT_GPG_PRIVATE_KEY: ${{ secrets.APT_GPG_PRIVATE_KEY }}
         run: |
           set -euo pipefail
           command -v apt-ftparchive > /dev/null || (sudo apt-get update -qq && sudo apt-get install -y apt-utils)
           rm -rf repo
-          mkdir -p repo/dists/stable/main/binary-aarch64
-          cp termux-packages/output/*.deb repo/
-          cd repo
-          apt-ftparchive packages . > dists/stable/main/binary-aarch64/Packages
-          gzip -kf dists/stable/main/binary-aarch64/Packages
-          echo "debs in local repo: $(ls -1 *.deb | wc -l)"
-          echo "packages in Packages index: $(grep -c '^Package:' dists/stable/main/binary-aarch64/Packages)"
-          ls -1 *.deb > ../dist/evidence/local-repo-debs.txt
+          mkdir -p repo/pool repo/dists/stable/main/binary-aarch64
+          cp termux-packages/output/*.deb repo/pool/
+          ( cd repo && apt-ftparchive packages pool > dists/stable/main/binary-aarch64/Packages )
+          gzip -kf repo/dists/stable/main/binary-aarch64/Packages
+          ( cd repo && apt-ftparchive \
+              -o APT::FTPArchive::Release::Origin="Soundness" \
+              -o APT::FTPArchive::Release::Label="Soundness" \
+              -o APT::FTPArchive::Release::Suite="stable" \
+              -o APT::FTPArchive::Release::Codename="stable" \
+              -o APT::FTPArchive::Release::Architectures="aarch64" \
+              -o APT::FTPArchive::Release::Components="main" \
+              -o APT::FTPArchive::Release::Description="Termux packages rebuilt for dev.soundness.harness" \
+              release dists/stable > dists/stable/Release )
+          # Sign with the repository key held in the APT_GPG_PRIVATE_KEY secret. The public
+          # half is keys/soundness-archive-keyring.gpg and ships inside the bootstrap.
+          echo "$APT_GPG_PRIVATE_KEY" | gpg --batch --import
+          gpg --batch --yes --armor --detach-sign -o repo/dists/stable/Release.gpg repo/dists/stable/Release
+          gpg --batch --yes --clearsign -o repo/dists/stable/InRelease repo/dists/stable/Release
+          gpg --verify repo/dists/stable/Release.gpg repo/dists/stable/Release
+          gpg --verify repo/dists/stable/InRelease
+          echo "debs in repository: $(ls -1 repo/pool/*.deb | wc -l)"
+          echo "packages indexed: $(grep -c '^Package:' repo/dists/stable/main/binary-aarch64/Packages)"
+          cp repo/dists/stable/main/binary-aarch64/Packages dist/evidence/apt-Packages.txt
+          cp repo/dists/stable/Release dist/evidence/apt-Release.txt
+          cp repo/dists/stable/InRelease dist/evidence/apt-InRelease.txt
+          ls -1 repo/pool/*.deb | sed 's|.*/||' > dist/evidence/apt-pool.txt
+          du -sh repo | tee dist/evidence/apt-repository-size.txt
+
+      - name: Publish the repository to the gh-pages branch
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          pages="$RUNNER_TEMP/pages"
+          rm -rf "$pages"
+          mkdir -p "$pages"
+          cd "$pages"
+          git init -q -b gh-pages
+          git remote add origin "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          cp -a "${GITHUB_WORKSPACE}/repo/." .
+          touch .nojekyll
+          git add -A
+          git -c user.name="soundness-bootstrap" -c user.email="ym2632600@users.noreply.github.com" \
+            commit -q -m "apt repository $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+          git push -f origin gh-pages
+          echo "published $(ls -1 pool/*.deb | wc -l) debs to the gh-pages branch"
 
       - name: Assemble the bootstrap from the local repository
         run: |
@@ -248,6 +325,42 @@ jobs:
           } > dist/evidence/build-facts.md
           cat dist/evidence/build-facts.md
           cat dist/evidence/after.md
+
+      - name: Verify the repository and the bootstrap against it
+        run: |
+          set -uo pipefail
+          mapfile -t targets < <(grep -vE '^[[:space:]]*(#|$)' packages.list)
+          python3 scripts/check_repo.py repo termux-tools "${targets[@]}" > dist/evidence/repo-check.txt 2>&1
+          rc=$?
+          cat dist/evidence/repo-check.txt
+          {
+            echo "# Verification"
+            echo
+            echo "## sources.list inside the bootstrap"
+            echo '```'
+            unzip -p dist/bootstrap-aarch64.zip etc/apt/sources.list
+            echo '```'
+            echo
+            echo "## repository key inside the bootstrap"
+            echo '```'
+            unzip -Z1 dist/bootstrap-aarch64.zip | grep -E 'soundness-archive-keyring' || echo "MISSING key file"
+            unzip -p dist/bootstrap-aarch64.zip SYMLINKS.txt | grep -E 'soundness-archive-keyring' || echo "MISSING key symlink"
+            echo '```'
+            echo
+            echo "## Release signature"
+            echo '```'
+            gpg --verify repo/dists/stable/InRelease 2>&1 | head -5
+            echo '```'
+            echo
+            echo "## dependency resolution and payload check"
+            echo '```'
+            cat dist/evidence/repo-check.txt
+            echo '```'
+          } > dist/evidence/repository-verification.md
+          if [ "$rc" != 0 ]; then
+            echo "repository verification failed (see above)"
+            exit 1
+          fi
 
       - name: Record what still points at the old world
         run: |
