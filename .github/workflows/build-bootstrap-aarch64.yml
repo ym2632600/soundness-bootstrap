@@ -110,6 +110,16 @@ jobs:
           git diff -- scripts/properties.sh > ../dist/evidence/properties-sh.diff
           cat ../dist/evidence/properties-sh.diff
 
+          # Some packages hardcode the upstream app prefix in their own sources instead of
+          # using the @TERMUX_PREFIX@ substitution, so a rebuild leaves them pointing at the
+          # other app's data directory: termux-tools' scripts (bin/pkg, bin/login,
+          # bin/termux-change-repo, bin/termux-reset, ...) accounted for 107 occurrences in
+          # 24 files in the first complete build. This patch rewrites the old prefix in the
+          # extracted source of every package, before it is built.
+          git apply ../patches/0001-rewrite-hardcoded-upstream-prefix.patch
+          git diff -- scripts/build/termux_step_patch_package.sh > ../dist/evidence/source-prefix-patch-applied.diff
+          wc -l ../dist/evidence/source-prefix-patch-applied.diff
+
       - name: Point GNU package downloads at ftp.gnu.org
         run: |
           set -euo pipefail
