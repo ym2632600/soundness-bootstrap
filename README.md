@@ -4,35 +4,62 @@ Builds the Termux bootstrap archive that the Soundness app
 (`ym2632600/soundness-termux`, package id `dev.soundness.harness`) needs, and
 measures it.
 
-Status: the pipeline works end to end. Run 7 (2026-12-17) produced
-`dist/bootstrap-aarch64.zip`, 36,743,204 bytes, sha256
-`2d6ea942919c9341485aa557e1c7c2c54a0e73ecb6390afa36551cf71165ddfc`, with no
-`com.termux` left in any ELF section or symlink target. What the build measures
-is in `dist/evidence/`.
+Status: done. `dist/bootstrap-aarch64.zip` is the artifact: 36,743,191 bytes,
+sha256 `851971dc15ad9872d0841de304afa3f554a0debe5ad5fb6946fa9887ad8bb5e7`,
+built 2026-12-17 from termux-packages `17e86bdd`. Every path in it points at
+`/data/data/dev.soundness.harness/files/usr`; the only `com.termux` left in the
+whole archive is four Java class names, which must stay as they are. Evidence
+and logs are in `dist/evidence/`.
 
-## Result of the first complete build
+## Result
 
-Measured on the produced zip, against the upstream zip the app uses today:
+Measured on the produced zip against the upstream zip the app uses today:
 
 | | upstream (`com.termux`) | rebuilt (`dev.soundness.harness`) |
 |---|---|---|
-| zip size | 30,542,758 B | 36,743,204 B |
+| zip size | 30,542,758 B | 36,743,191 B |
 | entries | 3,368 | 3,688 |
 | ELF files | 326 | 342 |
 | `com.termux` in ELF `.rodata` | 443 (122 files) | 0 |
 | `com.termux` in ELF `.dynstr` | 355 (325 files) | 0 |
 | `com.termux` in symlink targets | 20 | 0 |
-| `com.termux` in text files | 9,190 (344 files) | 107 (24 files) |
+| `com.termux` in text files | 9,190 (344 files) | 4 (3 files) |
 | packages installed | 79 | 84 |
 
-The 107 text hits are not ELF and not templated: `termux-tools` (and one
-`termux-exec` header and one `termux-core` test script) hardcode literal
-`/data/data/com.termux` paths in their own sources, so building with a different
-prefix does not move them. `bin/pkg` was the worst: it sources
-`/data/data/com.termux/files/usr/bin/termux-setup-package-manager`, which does
-not exist in this app, so `pkg` would exit immediately. `patches/0001-rewrite-hardcoded-upstream-prefix.patch`
-rewrites the old prefix in each package's extracted source before it is built;
-the next build applies it and the expectation is zero.
+The four remaining occurrences are not paths: `com.termux.app.TermuxActivity` and
+`com.termux.app.TermuxService` in a termux-core test script, and
+`com.termux.termuxam.Am` in `bin/am` and `bin/termux-reset`. Those are Java class
+names inside the APK, and the identity branch keeps the Java namespace at
+`com.termux` on purpose, so they are correct.
+
+`bin/pkg`, `bin/login`, `bin/termux-change-repo`, `bin/termux-reset` and the rest
+of `termux-tools` were the hard part: they do not take the prefix from
+`@TERMUX_PREFIX@`. `termux-tools`' `configure.ac` reads `TERMUX_APP_PACKAGE`,
+`TERMUX_BASE_DIR`, `TERMUX_CACHE_DIR` and `TERMUX_ANDROID_HOME` from the
+environment and falls back to `com.termux`, and `properties.sh` defines those
+variables without exporting them. `patches/0002` exports them; `patches/0001`
+rewrites literal `/data/data/com.termux` strings in each package's extracted
+source. Without those two patches a rebuild still leaves 101 occurrences in 21
+files, `pkg` included, which is the half-broken shell this repo exists to avoid.
+
+## Consuming it
+
+The app's `downloadBootstrap` keeps a local zip whose sha256 matches the expected
+checksum and only downloads when it does not, so consuming this artifact is two
+changes in `app/build.gradle`:
+
+1. commit the zip at `app/src/main/cpp/bootstrap-aarch64.zip`;
+2. replace the aarch64 checksum on the `downloadBootstrap("aarch64", ...)` line
+   with `851971dc15ad9872d0841de304afa3f554a0debe5ad5fb6946fa9887ad8bb5e7`.
+
+`reprefixBootstraps` can stay: `tools/reprefix_bootstrap.py` only rewrites a
+`DT_RUNPATH` entry that starts with the old prefix and text that contains it, so
+on this zip it finds nothing and changes nothing. It is not a fix for anything in
+this artifact.
+
+The app must also stay restricted to `arm64-v8a`, because only aarch64 is built
+here. Adding an ABI is the same run with a different `--architectures` value and a
+matching `Packages` index for that architecture.
 
 ## The problem
 
