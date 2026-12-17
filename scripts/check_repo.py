@@ -106,7 +106,10 @@ def check_deb(path):
             if count:
                 hits += count
                 if len(samples) < 3:
-                    samples.append(member.name)
+                    at = blob.find(OLD_PREFIX)
+                    snippet = blob[max(0, at - 40):at + 60].decode("latin-1")
+                    snippet = " ".join(snippet.split())
+                    samples.append(f"{member.name} -> ...{snippet}...")
     return digest, hits, files, samples
 
 
@@ -152,7 +155,14 @@ def main():
 
     print(f"old-prefix occurrences across the closure: {total_old}")
     print(f"problems: {problems}")
-    return 1 if (problems or missing or total_old) else 0
+    failed = bool(problems or missing or total_old)
+    if failed:
+        print("RESULT: FAIL - the closure is incomplete, a package does not match the"
+              " index, or a package in the closure still carries the old prefix")
+    else:
+        print("RESULT: PASS - every package in the closure matches the index and carries"
+              " only the new prefix")
+    return 1 if failed else 0
 
 
 if __name__ == "__main__":
