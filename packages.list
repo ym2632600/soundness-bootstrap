@@ -1,0 +1,19 @@
+# Packages published in the Soundness apt repository, on top of the bootstrap set.
+#
+# One recipe name per line. Blank lines and lines starting with # are ignored. The
+# workflow builds each one with its dependencies for aarch64, then indexes every
+# .deb it produced into the repository, so adding a package here is the only change
+# needed to publish it.
+#
+# Tranche 1 (2026-12-17): a shell that can be lived in, kept deliberately light so
+# the first repository is correct rather than large. Everything below pulls only
+# small dependencies. Tranche 2 candidates and their cost are in docs/apt-repo-plan.md.
+git
+openssh
+rsync
+wget
+tree
+htop
+tmux
+jq
+vim
