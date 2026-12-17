@@ -1,0 +1,54 @@
+diff --git a/scripts/build/termux_step_patch_package.sh b/scripts/build/termux_step_patch_package.sh
+index 8d114c8..7a75fe1 100644
+--- a/scripts/build/termux_step_patch_package.sh
++++ b/scripts/build/termux_step_patch_package.sh
+@@ -34,4 +34,21 @@ termux_step_patch_package() {
+ 			"$patch" | patch --silent -p1
+ 	done
+ 	shopt -u nullglob
++
++	# Soundness: some packages hardcode the upstream app prefix in their own sources
++	# instead of using the @TERMUX_PREFIX@ substitution above. termux-tools' scripts
++	# (bin/pkg, bin/login, bin/termux-change-repo, bin/termux-reset, ...) are the main
++	# case: they carry literal /data/data/com.termux paths, so a rebuild for a different
++	# app id leaves them pointing at the other app's data directory. Rewrite the old
++	# prefix in the extracted source, which is where those scripts come from.
++	if [ -n "${TERMUX_PKG_SRCDIR:-}" ] && [ -d "$TERMUX_PKG_SRCDIR" ]; then
++		local prefix_files
++		prefix_files=$(grep -rl --binary-files=without-match -F '/data/data/com.termux' "$TERMUX_PKG_SRCDIR" 2>/dev/null || true)
++		if [ -n "$prefix_files" ]; then
++			echo "[*] Rewriting the upstream app prefix in $(echo "$prefix_files" | wc -l) source file(s) for '$TERMUX_PKG_NAME'"
++			echo "$prefix_files" | while read -r f; do
++				sed -i "s|/data/data/com\.termux|${TERMUX_APP__DATA_DIR}|g" "$f"
++			done
++		fi
++	fi
+ }
+diff --git a/scripts/properties.sh b/scripts/properties.sh
+index 53b8797..bb324f6 100644
+--- a/scripts/properties.sh
++++ b/scripts/properties.sh
+@@ -464,7 +464,7 @@ TERMUX__REPOS_HOST_ORG_URL="https://github.com/$TERMUX__REPOS_HOST_ORG_NAME"
+ #
+ # Default value: `com.termux`
+ ##
+-TERMUX_APP__PACKAGE_NAME="com.termux"
++TERMUX_APP__PACKAGE_NAME="dev.soundness.harness"
+ TERMUX_APP_PACKAGE="$TERMUX_APP__PACKAGE_NAME" # Deprecated alternative variable for `TERMUX_APP__PACKAGE_NAME`
+ 
+ __termux_build_props__add_variables_validator_actions "TERMUX_APP__PACKAGE_NAME" "app_package_name"
+@@ -956,6 +956,14 @@ fi
+ 
+ TERMUX_PREFIX="$TERMUX__PREFIX" # Deprecated alternative variable for `TERMUX__PREFIX`
+ 
++# Soundness: packages that take the app identity from the environment rather than from
++# @TERMUX_PREFIX@ (termux-tools' configure.ac reads TERMUX_APP_PACKAGE, TERMUX_BASE_DIR,
++# TERMUX_CACHE_DIR and TERMUX_ANDROID_HOME, and falls back to com.termux when they are not
++# set) only see the new app id if these are exported. properties.sh defines them but does
++# not export them, so a build for another app id leaves those scripts pointing at the other
++# app's data directory.
++export TERMUX_APP_PACKAGE TERMUX_BASE_DIR TERMUX_CACHE_DIR TERMUX_ANDROID_HOME
++
+ 
+ 
+ ##

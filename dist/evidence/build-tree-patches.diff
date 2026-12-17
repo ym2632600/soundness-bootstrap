@@ -1294,7 +1294,7 @@ index 8d114c8..7a75fe1 100644
 +	fi
  }
 diff --git a/scripts/properties.sh b/scripts/properties.sh
-index 53b8797..89e3b81 100644
+index 53b8797..bb324f6 100644
 --- a/scripts/properties.sh
 +++ b/scripts/properties.sh
 @@ -464,7 +464,7 @@ TERMUX__REPOS_HOST_ORG_URL="https://github.com/$TERMUX__REPOS_HOST_ORG_NAME"
@@ -1306,6 +1306,21 @@ index 53b8797..89e3b81 100644
  TERMUX_APP_PACKAGE="$TERMUX_APP__PACKAGE_NAME" # Deprecated alternative variable for `TERMUX_APP__PACKAGE_NAME`
  
  __termux_build_props__add_variables_validator_actions "TERMUX_APP__PACKAGE_NAME" "app_package_name"
+@@ -956,6 +956,14 @@ fi
+ 
+ TERMUX_PREFIX="$TERMUX__PREFIX" # Deprecated alternative variable for `TERMUX__PREFIX`
+ 
++# Soundness: packages that take the app identity from the environment rather than from
++# @TERMUX_PREFIX@ (termux-tools' configure.ac reads TERMUX_APP_PACKAGE, TERMUX_BASE_DIR,
++# TERMUX_CACHE_DIR and TERMUX_ANDROID_HOME, and falls back to com.termux when they are not
++# set) only see the new app id if these are exported. properties.sh defines them but does
++# not export them, so a build for another app id leaves those scripts pointing at the other
++# app's data directory.
++export TERMUX_APP_PACKAGE TERMUX_BASE_DIR TERMUX_CACHE_DIR TERMUX_ANDROID_HOME
++
+ 
+ 
+ ##
 diff --git a/x11-packages/emacs-exwm/build.sh b/x11-packages/emacs-exwm/build.sh
 index 0c7a46c..eec0026 100644
 --- a/x11-packages/emacs-exwm/build.sh
