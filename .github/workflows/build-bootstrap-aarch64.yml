@@ -175,8 +175,8 @@ jobs:
           # from libcurl, xz-utils from liblzma, and bzip2 from libbz2 (already on the list),
           # so the parent packages are what gets built here.
           ok=0
-          for attempt in 1 2 3; do
-            echo "=== build attempt ${attempt} of 3 ==="
+          for attempt in 1 2 3 4; do
+            echo "=== build attempt ${attempt} of 4 ==="
             if ./scripts/run-docker.sh ./scripts/build-bootstraps.sh --architectures aarch64 \
                  --add libcurl --add liblzma 2>&1 | tee -a ../build.log \
                 && [ -n "$(ls output/*.deb 2>/dev/null)" ]; then
@@ -184,7 +184,9 @@ jobs:
               break
             fi
             echo "=== attempt ${attempt} failed or produced no debs; retrying with the packages already built ==="
-            sleep 20
+            # Long enough for a registry rate limit to clear: apt's build pulls Gradle
+            # artifacts from Maven Central, which answers 429 on shared runner IPs.
+            sleep 180
           done
           if [ "$ok" != 1 ]; then
             echo "package build failed after 3 attempts"
