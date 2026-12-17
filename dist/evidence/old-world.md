@@ -17,7 +17,7 @@ etc/apt/sources.list
 ```
 {
   "zip": "dist/bootstrap-aarch64.zip",
-  "zip_size_bytes": 36743204,
+  "zip_size_bytes": 36743213,
   "entries": 3688,
   "elf_files": 342,
   "text_files": 1726,

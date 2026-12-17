@@ -1267,6 +1267,32 @@ index ed77176..5a277bf 100755
  
  	echo "[*] Finished successfully (${1})."
  
+diff --git a/scripts/build/termux_step_patch_package.sh b/scripts/build/termux_step_patch_package.sh
+index 8d114c8..7a75fe1 100644
+--- a/scripts/build/termux_step_patch_package.sh
++++ b/scripts/build/termux_step_patch_package.sh
+@@ -34,4 +34,21 @@ termux_step_patch_package() {
+ 			"$patch" | patch --silent -p1
+ 	done
+ 	shopt -u nullglob
++
++	# Soundness: some packages hardcode the upstream app prefix in their own sources
++	# instead of using the @TERMUX_PREFIX@ substitution above. termux-tools' scripts
++	# (bin/pkg, bin/login, bin/termux-change-repo, bin/termux-reset, ...) are the main
++	# case: they carry literal /data/data/com.termux paths, so a rebuild for a different
++	# app id leaves them pointing at the other app's data directory. Rewrite the old
++	# prefix in the extracted source, which is where those scripts come from.
++	if [ -n "${TERMUX_PKG_SRCDIR:-}" ] && [ -d "$TERMUX_PKG_SRCDIR" ]; then
++		local prefix_files
++		prefix_files=$(grep -rl --binary-files=without-match -F '/data/data/com.termux' "$TERMUX_PKG_SRCDIR" 2>/dev/null || true)
++		if [ -n "$prefix_files" ]; then
++			echo "[*] Rewriting the upstream app prefix in $(echo "$prefix_files" | wc -l) source file(s) for '$TERMUX_PKG_NAME'"
++			echo "$prefix_files" | while read -r f; do
++				sed -i "s|/data/data/com\.termux|${TERMUX_APP__DATA_DIR}|g" "$f"
++			done
++		fi
++	fi
+ }
 diff --git a/scripts/properties.sh b/scripts/properties.sh
 index 53b8797..89e3b81 100644
 --- a/scripts/properties.sh

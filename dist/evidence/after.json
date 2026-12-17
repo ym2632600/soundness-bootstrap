@@ -1,6 +1,6 @@
 {
   "zip": "dist/bootstrap-aarch64.zip",
-  "zip_size_bytes": 36743204,
+  "zip_size_bytes": 36743213,
   "entries": 3688,
   "elf_files": 342,
   "text_files": 1726,
@@ -15,18 +15,18 @@
     "com.termux"
   ],
   "totals_by_bucket": {
-    "text": 107
+    "text": 101
   },
   "totals_per_needle": {
     "com.termux": {
-      "text": 107
+      "text": 101
     }
   },
-  "total_occurrences": 107,
+  "total_occurrences": 101,
   "files_affected_by_bucket": {
-    "text": 24
+    "text": 21
   },
-  "files_affected_total": 24,
+  "files_affected_total": 21,
   "elf_interp_values": {
     "/system/bin/linker64": 212
   },
@@ -64,12 +64,6 @@
     {
       "count": 5,
       "file": "etc/profile.d/init-termux-properties.sh",
-      "bucket": "text",
-      "needle": "com.termux"
-    },
-    {
-      "count": 4,
-      "file": "include/termux-exec/termux/termux_exec__nos__c/v1/termux/api/termux_exec/service/ld_preload/direct/exec/ExecIntercept.h",
       "bucket": "text",
       "needle": "com.termux"
     },
@@ -118,6 +112,12 @@
     {
       "count": 2,
       "file": "bin/termux-reload-settings",
+      "bucket": "text",
+      "needle": "com.termux"
+    },
+    {
+      "count": 2,
+      "file": "bin/termux-open",
       "bucket": "text",
       "needle": "com.termux"
     }
