@@ -1,32 +1,32 @@
 {
   "zip": "dist/bootstrap-aarch64.zip",
-  "zip_size_bytes": 36743191,
-  "entries": 3688,
+  "zip_size_bytes": 36744826,
+  "entries": 3689,
   "elf_files": 342,
   "text_files": 1726,
-  "binary_nonelf_files": 1619,
+  "binary_nonelf_files": 1620,
   "file_types": {
     "text": 1727,
     "elf": 342,
-    "binary": 1619
+    "binary": 1620
   },
-  "symlink_lines": 1218,
+  "symlink_lines": 1220,
   "needles": [
     "com.termux"
   ],
   "totals_by_bucket": {
-    "text": 4
+    "text": 5
   },
   "totals_per_needle": {
     "com.termux": {
-      "text": 4
+      "text": 5
     }
   },
-  "total_occurrences": 4,
+  "total_occurrences": 5,
   "files_affected_by_bucket": {
-    "text": 3
+    "text": 4
   },
-  "files_affected_total": 3,
+  "files_affected_total": 4,
   "elf_interp_values": {
     "/system/bin/linker64": 212
   },
@@ -34,6 +34,12 @@
     {
       "count": 2,
       "file": "libexec/installed-tests/termux-core/app/main/termux-core-tests",
+      "bucket": "text",
+      "needle": "com.termux"
+    },
+    {
+      "count": 1,
+      "file": "etc/apt/sources.list",
       "bucket": "text",
       "needle": "com.termux"
     },

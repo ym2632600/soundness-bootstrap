@@ -1,0 +1,9 @@
+git
+openssh
+rsync
+wget
+tree
+htop
+tmux
+jq
+vim
