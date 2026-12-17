@@ -1317,6 +1317,25 @@ index ed77176..5a277bf 100755
  
  	echo "[*] Finished successfully (${1})."
  
+diff --git a/scripts/build/termux_download.sh b/scripts/build/termux_download.sh
+index b3205cd..7c8432c 100755
+--- a/scripts/build/termux_download.sh
++++ b/scripts/build/termux_download.sh
+@@ -9,6 +9,14 @@ termux_download() {
+ 	local DESTINATION="$2"
+ 	local CHECKSUM="${3:-SKIP_CHECKSUM}"
+ 
++	# Soundness: record every source this build asks for, so the tarballs can be
++	# vendored as release assets and pre-seeded on later builds instead of being
++	# fetched from a mirror that may not answer. This runs before the cache check
++	# so the log is the full inventory of the build, not only its network fetches.
++	if [[ -n "${TERMUX_TOPDIR:-}" ]]; then
++		printf '%s\t%s\t%s\n' "${CHECKSUM}" "${DESTINATION}" "${URL}" >> "${TERMUX_TOPDIR}/sources-downloaded.tsv"
++	fi
++
+ 	if [[ "$URL" =~ ^file://(/[^/]+)+$ ]]; then
+ 		local source="${URL:7}" # Remove `file://` prefix
+ 
 diff --git a/scripts/build/termux_step_patch_package.sh b/scripts/build/termux_step_patch_package.sh
 index 8d114c8..7a75fe1 100644
 --- a/scripts/build/termux_step_patch_package.sh
