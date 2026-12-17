@@ -139,22 +139,46 @@ jobs:
           sha256sum termux-packages/packages/termux-keyring/soundness-archive-keyring.gpg \
             | tee dist/evidence/repository-key.sha256
 
-      - name: Point GNU package downloads at ftp.gnu.org
+      - name: Point GNU package downloads at a reachable mirror
         run: |
           set -euo pipefail
           cd termux-packages
-          # mirrors.kernel.org stopped answering for /gnu on 2026-12-17: a 30s connect
-          # timeout from the runner and from an unrelated host, and 104 of the recipes
-          # in this tree download from it. ftp.gnu.org serves the same files, so every
-          # TERMUX_PKG_SHA256 still matches. This patch lives only in the ephemeral
-          # clone; nothing is pushed to the upstream repository.
-          mapfile -t files < <(grep -rl 'mirrors\.kernel\.org/gnu/' packages/ root-packages/ x11-packages/ 2>/dev/null || true)
-          echo "recipes pointing at mirrors.kernel.org/gnu: ${#files[@]}"
-          for f in "${files[@]}"; do
-            sed -i 's|https\?://mirrors\.kernel\.org/gnu/|https://ftp.gnu.org/gnu/|g' "$f"
+          # 104 recipes in this tree download from mirrors.kernel.org, which stopped
+          # answering for /gnu on 2026-12-17. ftp.gnu.org answered for a while and then
+          # timed out too, so the rewrite target is probed instead of assumed: take the
+          # first GNU mirror that serves a real file, then point every recipe at it.
+          # Checksums are unchanged because every mirror serves the same tarballs.
+          MIRRORS=(
+            "https://ftp.gnu.org/gnu"
+            "https://ftpmirror.gnu.org/gnu"
+            "https://mirrors.dotsrc.org/gnu"
+            "https://mirror.dogado.de/gnu"
+            "https://ftp.nluug.nl/pub/gnu"
+            "https://mirrors.ocf.berkeley.edu/gnu"
+            "https://mirror.us.leaseweb.net/gnu"
+            "https://mirrors.kernel.org/gnu"
+          )
+          chosen=""
+          for m in "${MIRRORS[@]}"; do
+            code=$(curl -s -m 20 -r 0-0 -o /dev/null -w '%{http_code}' "$m/gmp/gmp-6.3.0.tar.xz" || true)
+            echo "probe $m -> $code"
+            if [ "$code" = "200" ] || [ "$code" = "206" ]; then
+              chosen="$m"
+              break
+            fi
           done
-          echo "remaining mirrors.kernel.org references:"
-          grep -rn 'mirrors\.kernel\.org' packages/ root-packages/ x11-packages/ 2>/dev/null | head -20 || true
+          if [ -z "$chosen" ]; then
+            echo "no GNU mirror answered; refusing to start a build that cannot fetch sources"
+            exit 1
+          fi
+          echo "using GNU mirror: $chosen"
+          echo "$chosen" > ../dist/evidence/gnu-mirror.txt
+          mapfile -t files < <(grep -rl 'mirrors\.kernel\.org/gnu/' packages/ root-packages/ x11-packages/ 2>/dev/null || true)
+          echo "recipes rewritten: ${#files[@]}"
+          for f in "${files[@]}"; do
+            sed -i "s|https\?://mirrors\.kernel\.org/gnu/|${chosen}/|g" "$f"
+          done
+          grep -rn 'mirrors\.kernel\.org' packages/ root-packages/ x11-packages/ 2>/dev/null | head -5 || true
 
           # build-bootstraps.sh moves the finished zip to the mount root, but the
           # restricted AppArmor profile the build runs under only allows writes under
