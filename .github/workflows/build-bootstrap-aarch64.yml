@@ -156,16 +156,15 @@ jobs:
           # dependencies (tcl, docbook-xsl, gnupg, tor...), which made a 111 MB zip.
           # The zip we ship is assembled below by generate-bootstraps.sh from a local
           # apt repository, so only the runtime dependency closure is included.
-          # curl, xz-utils and bzip2 are on generate-bootstraps.sh's package list and not
-          # on build-bootstraps.sh's, so they are added here.
-          # A failed package build leaves the packages that already built in place, and
-          # build-bootstraps.sh skips those on the next run, so an attempt resumes instead
-          # of starting over. Download failures are the usual cause.
+          # curl, xz-utils and bzip2 are on generate-bootstraps.sh's package list and not on
+          # build-bootstraps.sh's. They are subpackages, not package directories: curl comes
+          # from libcurl, xz-utils from liblzma, and bzip2 from libbz2 (already on the list),
+          # so the parent packages are what gets built here.
           ok=0
           for attempt in 1 2 3; do
             echo "=== build attempt ${attempt} of 3 ==="
             if ./scripts/run-docker.sh ./scripts/build-bootstraps.sh --architectures aarch64 \
-                 --add curl --add xz-utils --add bzip2 2>&1 | tee -a ../build.log \
+                 --add libcurl --add liblzma 2>&1 | tee -a ../build.log \
                 && [ -n "$(ls output/*.deb 2>/dev/null)" ]; then
               ok=1
               break
@@ -292,4 +291,8 @@ jobs:
             exit 0
           fi
           git commit -m "bootstrap-aarch64 evidence for ${NEW_PREFIX} (termux-packages ${TERMUX_PACKAGES_COMMIT})"
+          # Another commit can land on main while this job runs; rebase onto it rather
+          # than failing the push and losing the evidence with the runner.
+          git fetch --quiet origin "${GITHUB_REF_NAME}"
+          git rebase "origin/${GITHUB_REF_NAME}"
           git push origin "HEAD:${GITHUB_REF_NAME}"
